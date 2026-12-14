@@ -11,7 +11,7 @@ En un día de pista la cámara nunca para. Aprieto grabar en mi GoPro MAX 2 ante
 
 El video ya lo sabe. Cada archivo original de GoPro trae un track GPS, con muchas muestras por segundo, guardado en un stream de metadatos llamado GPMF. Simplemente no se ve en el video.
 
-Así que escribí un script para leerlo. Se llama [gopro-laptimes](https://github.com/felipecabargas/gopro-laptimes), es open source, y convierte una carpeta de archivos `.360` en tiempos de vuelta por manga, la mejor vuelta y un CSV.
+Así que diseñé un script para extraer los datos. Se llama [gopro-laptimes](https://github.com/felipecabargas/gopro-laptimes), es open source, y convierte una carpeta de archivos `.360` en tiempos de vuelta por manga, la mejor vuelta y un CSV.
 
 ## Qué hace
 

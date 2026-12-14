@@ -14,7 +14,7 @@ On a track day the camera never stops. I press record on my GoPro MAX 2 before t
 
 The footage already knows. Every raw GoPro file carries a GPS track, sampled many times per second, tucked into a metadata stream called GPMF. You just can't see it in the video.
 
-So I wrote a script to read it. It's called [gopro-laptimes](https://github.com/felipecabargas/gopro-laptimes), it's open source, and it turns a folder of `.360` files into lap times per heat, a best lap, and a CSV.
+So I designed a script to extract the data. It's called [gopro-laptimes](https://github.com/felipecabargas/gopro-laptimes), it's open source, and it turns a folder of `.360` files into lap times per heat, a best lap, and a CSV.
 
 ## What it does
 
