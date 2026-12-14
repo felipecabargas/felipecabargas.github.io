@@ -85,7 +85,7 @@
     <div class="article-body">
       <p>On a track day the camera never stops. I press record on my GoPro MAX 2 before the first heat and it keeps going: the grid, the laps, the walk back to the pits, the wait, the next heat. At the end of the day I have a pile of chapter files and one question. How fast was I, lap by lap?</p>
 <p>The footage already knows. Every raw GoPro file carries a GPS track, sampled many times per second, tucked into a metadata stream called GPMF. You just can&#39;t see it in the video.</p>
-<p>So I wrote a script to read it. It&#39;s called <a href="https://github.com/felipecabargas/gopro-laptimes">gopro-laptimes</a>, it&#39;s open source, and it turns a folder of <code>.360</code> files into lap times per heat, a best lap, and a CSV.</p>
+<p>So I designed a script to extract the data. It&#39;s called <a href="https://github.com/felipecabargas/gopro-laptimes">gopro-laptimes</a>, it&#39;s open source, and it turns a folder of <code>.360</code> files into lap times per heat, a best lap, and a CSV.</p>
 <h2>What it does</h2>
 <p>You point it at a folder. It groups the chapter files that belong to the same recording, pulls the GPS samples out with <code>exiftool</code>, and splits the day into heats and laps.</p>
 <pre><code>gopro-laptimes.py ~/Desktop/track-day --start-lat 55.687760 --start-lon 11.693634
@@ -154,7 +154,7 @@
     <div class="article-body">
       <p>En un día de pista la cámara nunca para. Aprieto grabar en mi GoPro MAX 2 antes de la primera manga y sigue corriendo: la grilla, las vueltas, la caminata de vuelta a los pits, la espera, la siguiente manga. Al final del día tengo un montón de archivos de capítulos y una sola pregunta. ¿Qué tan rápido fui, vuelta por vuelta?</p>
 <p>El video ya lo sabe. Cada archivo original de GoPro trae un track GPS, con muchas muestras por segundo, guardado en un stream de metadatos llamado GPMF. Simplemente no se ve en el video.</p>
-<p>Así que escribí un script para leerlo. Se llama <a href="https://github.com/felipecabargas/gopro-laptimes">gopro-laptimes</a>, es open source, y convierte una carpeta de archivos <code>.360</code> en tiempos de vuelta por manga, la mejor vuelta y un CSV.</p>
+<p>Así que diseñé un script para extraer los datos. Se llama <a href="https://github.com/felipecabargas/gopro-laptimes">gopro-laptimes</a>, es open source, y convierte una carpeta de archivos <code>.360</code> en tiempos de vuelta por manga, la mejor vuelta y un CSV.</p>
 <h2>Qué hace</h2>
 <p>Le indicas una carpeta. Agrupa los capítulos que pertenecen a la misma grabación, saca las muestras GPS con <code>exiftool</code> y divide el día en mangas y vueltas.</p>
 <pre><code>gopro-laptimes.py ~/Desktop/track-day --start-lat 55.687760 --start-lon 11.693634
