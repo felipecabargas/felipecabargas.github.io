@@ -129,7 +129,7 @@ a { color: inherit; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 160px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; z-index: 0; }
 .hero-inner { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 140px var(--pad) clamp(56px, 9vh, 96px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .hero-copy { max-width: 780px; }
-.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 8.4vw, 104px); line-height: .95; letter-spacing: -.02em; margin: 14px 0 0; text-shadow: 0 2px 40px rgba(0,0,0,.35); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 8.4vw, 104px); line-height: .95; letter-spacing: -.02em; margin: 0; text-shadow: 0 2px 40px rgba(0,0,0,.35); }
 .hero h1 em { color: var(--hero-em, #9df5c8); transition: color 1.2s; }
 .hero p { font-size: clamp(17px, 1.6vw, 20px); color: #cfd0cc; max-width: 560px; margin: 22px 0 30px; }
 .hero .eyebrow { color: rgba(236,236,232,.7); }
