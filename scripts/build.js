@@ -17,6 +17,21 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
+// Topic → display name and gradient preset ("Two hemispheres" design)
+const TOPICS = {
+  ai:          { en: 'AI',          es: 'IA',          preset: 'aurora' },
+  governance:  { en: 'Governance',  es: 'Gobernanza',  preset: 'halo' },
+  product:     { en: 'Product',     es: 'Producto',    preset: 'ribbon' },
+  policy:      { en: 'Policy',      es: 'Política',    preset: 'tide' },
+  startups:    { en: 'Startups',    es: 'Startups',    preset: 'bloom' },
+  engineering: { en: 'Engineering', es: 'Ingeniería',  preset: 'beams' },
+};
+// The article's main topic: its first specific topic with a gradient. Almost every
+// essay is tagged "ai", so AI is used only when nothing more specific is listed.
+function primaryTopic(topics = []) {
+  return topics.find(t => TOPICS[t] && t !== 'ai') || 'ai';
+}
+
 function buildArticleContent(slug, frontmatter, bodyHTML, lang, originalLang) {
   const { title, date, readtime, tags = [], excerpt, type } = frontmatter;
   const isNote = type === 'note';
@@ -43,11 +58,11 @@ function buildArticleContent(slug, frontmatter, bodyHTML, lang, originalLang) {
       }
     </div>` : '';
 
-  return `
-  <article class="article">
+  const header = `
     <header class="article-header">
       <div class="article-eyebrow">
         <span class="article-type ${typeClass}">${typeLabel}</span>
+        <span class="dot-sep">·</span>
         <span class="article-date">${escapeAttr(date)}</span>
         <span class="dot-sep">·</span>
         <span class="article-readtime">${escapeAttr(readtime)}</span>
@@ -56,7 +71,10 @@ function buildArticleContent(slug, frontmatter, bodyHTML, lang, originalLang) {
       <div class="article-topic-tags">
         ${tagPills}
       </div>
-    </header>
+    </header>`;
+
+  const article = `
+  <article class="article">
 ${translationNotice}
 ${noteBanner}
     <div class="article-body">
@@ -94,6 +112,8 @@ ${noteBanner}
       <a class="cta-btn" href="https://cabargas.consulting" target="_blank" rel="noopener">${lang === 'es' ? 'Trabaja conmigo ↗' : 'Work with me ↗'}</a>
     </div>
   </article>`;
+
+  return { header, article };
 }
 
 // esData is null when no es.md exists; populated when both language files are present
@@ -114,6 +134,8 @@ function buildPageHTML(slug, enData, esData) {
   const enContent = buildArticleContent(slug, enFm, enData.bodyHTML, 'en', originalLang);
   const esContent = hasEs ? buildArticleContent(slug, esData.frontmatter, esData.bodyHTML, 'es', originalLang) : '';
 
+  const preset = TOPICS[primaryTopic(enFm.topics)].preset;
+
   const hreflangEs = hasEs ? `\n  <link rel="alternate" hreflang="es" href="${articleUrl}?lang=es">` : '';
 
   return `<!DOCTYPE html>
@@ -133,6 +155,9 @@ function buildPageHTML(slug, enData, esData) {
   <link rel="alternate" hreflang="en" href="${articleUrl}">${hreflangEs}
   <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07080a">
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -140,16 +165,26 @@ function buildPageHTML(slug, enData, esData) {
 <nav class="site-nav">
   <a class="site-name" href="/">Felipe Cabargas</a>
   <div class="nav-links">
-    <a href="/" class="back-link">← All writing</a>
+    <a href="/#writing" class="back-link">← All writing</a>
     <a href="/about">About</a>
     <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>${langSwitcher}
+    <button class="theme-btn" type="button" aria-label="Switch to light mode">☀</button>
   </div>
 </nav>
 
-<main class="page">
-  <div class="lang-content" data-lang="en">${enContent}
+<div class="article-hero" data-article-sky="${preset}">
+  <div class="article-hero-inner">
+    <div class="lang-content" data-lang="en">${enContent.header}
+    </div>${hasEs ? `
+    <div class="lang-content" data-lang="es" hidden>${esContent.header}
+    </div>` : ''}
+  </div>
+</div>
+
+<main class="page narrow">
+  <div class="lang-content" data-lang="en">${enContent.article}
   </div>${hasEs ? `
-  <div class="lang-content" data-lang="es" hidden>${esContent}
+  <div class="lang-content" data-lang="es" hidden>${esContent.article}
   </div>` : ''}
 </main>
 
@@ -162,6 +197,8 @@ function buildPageHTML(slug, enData, esData) {
   </div>
 </footer>
 
+<script src="/js/grain-gradient.js"></script>
+<script src="/js/site.js"></script>
 <script>
   (function () {
     var hasEs = ${hasEs ? 'true' : 'false'};
@@ -255,45 +292,43 @@ ${items}
   console.log('Generated feed.xml');
 }
 
+function bilingual(en, es, hasEs) {
+  return hasEs
+    ? `<span data-lang="en">${escapeAttr(en)}</span><span data-lang="es" hidden>${escapeAttr(es)}</span>`
+    : escapeAttr(en);
+}
+
 function buildArticleItem(frontmatter, hasEs, esFrontmatter) {
-  const { title, type, topics = [], tags = [], slug, date, excerpt } = frontmatter;
-  const typeClass = type === 'note' ? 'type-note' : 'type-essay';
+  const { title, type, topics = [], slug, date, excerpt } = frontmatter;
   const typeLabel = type === 'note' ? 'Note' : 'Essay';
   const typeLabelEs = type === 'note' ? 'Nota' : 'Ensayo';
-  const topicsAttr = topics.join(' ');
-  const tagPills = tags.map(t => `          <span class="article-tag">${escapeAttr(t)}</span>`).join('\n');
-  const esBadge = '';
+  const es = esFrontmatter || {};
+  const topic = primaryTopic(topics);
 
-  const esTitle = esFrontmatter ? esFrontmatter.title : title;
-  const esExcerpt = esFrontmatter ? esFrontmatter.excerpt : excerpt;
-  const esDate = esFrontmatter ? esFrontmatter.date : date;
+  return `    <a class="article-item c-${topic} reveal" data-topics="${escapeAttr(topics.join(' '))}" href="/articles/${slug}">
+      <span class="article-date">${bilingual(date, es.date || date, hasEs)}</span>
+      <span class="article-main">
+        <span class="article-title">${bilingual(title, es.title || title, hasEs)}</span>
+        <span class="article-excerpt">${bilingual(excerpt, es.excerpt || excerpt, hasEs)}</span>
+      </span>
+      <span class="article-topic"><i></i>${bilingual(TOPICS[topic].en, TOPICS[topic].es, true)}</span>
+      <span class="article-type">${bilingual(typeLabel, typeLabelEs, true)}</span>
+    </a>`;
+}
 
-  const titleHtml = hasEs
-    ? `<span data-lang="en">${escapeAttr(title)}</span><span data-lang="es" hidden>${escapeAttr(esTitle)}</span>`
-    : escapeAttr(title);
-  const excerptHtml = hasEs
-    ? `<span data-lang="en">${escapeAttr(excerpt)}</span><span data-lang="es" hidden>${escapeAttr(esExcerpt)}</span>`
-    : escapeAttr(excerpt);
-  const dateHtml = hasEs
-    ? `<span data-lang="en">${escapeAttr(date)}</span><span data-lang="es" hidden>${escapeAttr(esDate)}</span>`
-    : escapeAttr(date);
-  const typeLabelHtml = hasEs
-    ? `<span data-lang="en">${typeLabel}</span><span data-lang="es" hidden>${typeLabelEs}</span>`
-    : typeLabel;
-
-  return `    <div class="article-item" data-topics="${escapeAttr(topicsAttr)}">
-      <div class="article-left">
-        <a class="article-title" href="/articles/${slug}">${titleHtml}</a>${esBadge}
-        <div class="article-excerpt">${excerptHtml}</div>
-        <div class="article-tags">
-${tagPills}
-        </div>
-      </div>
-      <div class="article-meta">
-        <span class="article-type ${typeClass}">${typeLabelHtml}</span>
-        <span class="article-date">${dateHtml}</span>
-      </div>
-    </div>`;
+// The newest article, shown large on the homepage with its topic gradient
+function buildFeatured(a) {
+  const { title, type, topics = [], slug, date, excerpt } = a.frontmatter;
+  const es = a.esFrontmatter || {};
+  const topic = primaryTopic(topics);
+  const typeLabel = type === 'note' ? 'Note' : 'Essay';
+  const typeLabelEs = type === 'note' ? 'Nota' : 'Ensayo';
+  return `<a class="featured grain" href="/articles/${slug}">
+      <div class="tg tg-${TOPICS[topic].preset}"></div>
+      <span class="eyebrow">${bilingual(typeLabel, typeLabelEs, true)} · ${bilingual(TOPICS[topic].en, TOPICS[topic].es, true)} · ${bilingual(date, es.date || date, a.hasEs)}</span>
+      <h3>${bilingual(title, es.title || title, a.hasEs)}</h3>
+      <p>${bilingual(excerpt, es.excerpt || excerpt, a.hasEs)}</p>
+    </a>`;
 }
 
 function updateIndex(articles) {
@@ -301,6 +336,10 @@ function updateIndex(articles) {
   const items = articles.map(a => buildArticleItem(a.frontmatter, a.hasEs, a.esFrontmatter)).join('\n\n');
   const replacement = `<!-- ARTICLES START -->\n${items}\n\n    <!-- ARTICLES END -->`;
   html = html.replace(/<!-- ARTICLES START -->[\s\S]*?<!-- ARTICLES END -->/, replacement);
+  if (articles.length) {
+    html = html.replace(/<!-- FEATURED START -->[\s\S]*?<!-- FEATURED END -->/,
+      `<!-- FEATURED START -->\n    ${buildFeatured(articles[0])}\n    <!-- FEATURED END -->`);
+  }
   fs.writeFileSync(INDEX_HTML, html);
 }
 

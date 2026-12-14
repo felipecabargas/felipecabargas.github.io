@@ -16,6 +16,9 @@
   <link rel="alternate" hreflang="es" href="https://cabargas.com/articles/camara-chilena-ia?lang=es">
   <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07080a">
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -23,7 +26,7 @@
 <nav class="site-nav">
   <a class="site-name" href="/">Felipe Cabargas</a>
   <div class="nav-links">
-    <a href="/" class="back-link">← All writing</a>
+    <a href="/#writing" class="back-link">← All writing</a>
     <a href="/about">About</a>
     <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>
   <div class="lang-switcher">
@@ -31,15 +34,17 @@
     <span class="lang-sep">·</span>
     <button class="lang-btn" data-lang="es">ES</button>
   </div>
+    <button class="theme-btn" type="button" aria-label="Switch to light mode">☀</button>
   </div>
 </nav>
 
-<main class="page">
-  <div class="lang-content" data-lang="en">
-  <article class="article">
+<div class="article-hero" data-article-sky="halo">
+  <div class="article-hero-inner">
+    <div class="lang-content" data-lang="en">
     <header class="article-header">
       <div class="article-eyebrow">
         <span class="article-type type-essay">Essay</span>
+        <span class="dot-sep">·</span>
         <span class="article-date">May 15, 2026</span>
         <span class="dot-sep">·</span>
         <span class="article-readtime">4 min read</span>
@@ -52,6 +57,31 @@
         <span class="article-topic-tag">Policy</span>
       </div>
     </header>
+    </div>
+    <div class="lang-content" data-lang="es" hidden>
+    <header class="article-header">
+      <div class="article-eyebrow">
+        <span class="article-type type-essay">Ensayo</span>
+        <span class="dot-sep">·</span>
+        <span class="article-date">15 de mayo de 2026</span>
+        <span class="dot-sep">·</span>
+        <span class="article-readtime">4 min de lectura</span>
+      </div>
+      <h1 class="article-title">Por qué me uní a la Cámara Chilena de Inteligencia Artificial (y por qué importa)</h1>
+      <div class="article-topic-tags">
+        <span class="article-topic-tag">AI</span>
+        <span class="article-topic-tag">Gobernanza</span>
+        <span class="article-topic-tag">Chile</span>
+        <span class="article-topic-tag">Política</span>
+      </div>
+    </header>
+    </div>
+  </div>
+</div>
+
+<main class="page narrow">
+  <div class="lang-content" data-lang="en">
+  <article class="article">
 
     <div class="translation-notice">
       Originally written in Spanish. English translation by AI.
@@ -112,21 +142,6 @@
   </div>
   <div class="lang-content" data-lang="es" hidden>
   <article class="article">
-    <header class="article-header">
-      <div class="article-eyebrow">
-        <span class="article-type type-essay">Ensayo</span>
-        <span class="article-date">15 de mayo de 2026</span>
-        <span class="dot-sep">·</span>
-        <span class="article-readtime">4 min de lectura</span>
-      </div>
-      <h1 class="article-title">Por qué me uní a la Cámara Chilena de Inteligencia Artificial (y por qué importa)</h1>
-      <div class="article-topic-tags">
-        <span class="article-topic-tag">AI</span>
-        <span class="article-topic-tag">Gobernanza</span>
-        <span class="article-topic-tag">Chile</span>
-        <span class="article-topic-tag">Política</span>
-      </div>
-    </header>
 
 
     <div class="article-body">
@@ -193,6 +208,8 @@
   </div>
 </footer>
 
+<script src="/js/grain-gradient.js"></script>
+<script src="/js/site.js"></script>
 <script>
   (function () {
     var hasEs = true;
