@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Felipe Cabargas</title>
   <meta name="description" content="Thinking out loud on product, AI, and what it means to build responsibly.">
-  <meta name="theme-color" content="#07080a">
+  
   <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <link rel="preload" href="/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -21,7 +20,7 @@
     <a href="#writing"><span data-lang="en">Writing</span><span data-lang="es" hidden>Escritura</span></a>
     <a href="/projects"><span data-lang="en">Projects</span><span data-lang="es" hidden>Proyectos</span></a>
     <a href="/about"><span data-lang="en">About</span><span data-lang="es" hidden>Sobre mí</span></a>
-    <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>
+    <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting</a>
     <div class="lang-switcher">
       <button class="lang-btn" data-lang="en">EN</button>
       <span class="lang-sep">·</span>
@@ -36,8 +35,8 @@
   <div class="hero-inner">
     <div class="hero-copy">
       <h1>
-        <span data-lang="en">Building <em>responsibly</em>,<br>between two hemispheres.</span>
-        <span data-lang="es" hidden>Construir con <em>responsabilidad</em>,<br>entre dos hemisferios.</span>
+        <span data-lang="en">Building responsibly,<br>between two hemispheres.</span>
+        <span data-lang="es" hidden>Construir con responsabilidad,<br>entre dos hemisferios.</span>
       </h1>
       <p>
         <span data-lang="en">Thinking out loud on product, AI, and what it means to build responsibly, from Copenhagen and Santiago.</span>
@@ -45,15 +44,15 @@
       </p>
       <div class="actions">
         <a class="btn primary" href="#writing"><span data-lang="en">Read the essays</span><span data-lang="es" hidden>Leer los ensayos</span></a>
-        <a class="btn" href="https://cabargas.consulting" target="_blank" rel="noopener"><span data-lang="en">Work with me ↗</span><span data-lang="es" hidden>Trabaja conmigo ↗</span></a>
+        <a class="btn" href="https://cabargas.consulting" target="_blank" rel="noopener"><span data-lang="en">Work with me</span><span data-lang="es" hidden>Trabaja conmigo</span></a>
       </div>
     </div>
     <div class="hero-side">
-      <div class="clock">COPENHAGEN<strong data-tz="Europe/Copenhagen">--:--</strong></div>
-      <div class="clock">SANTIAGO<strong data-tz="America/Santiago">--:--</strong></div>
+      <div class="clock">Copenhagen<strong data-tz="Europe/Copenhagen">--:--</strong></div>
+      <div class="clock">Santiago<strong data-tz="America/Santiago">--:--</strong></div>
       <div class="sky-toggle" role="group" aria-label="Sky">
-        <button type="button" data-sky="borealis" aria-pressed="true">BOREALIS</button>
-        <button type="button" data-sky="australis" aria-pressed="false">AUSTRALIS</button>
+        <button type="button" data-sky="borealis" aria-pressed="true">Borealis</button>
+        <button type="button" data-sky="australis" aria-pressed="false">Australis</button>
       </div>
     </div>
   </div>
@@ -61,12 +60,11 @@
 
 <main class="page">
 
-  <section class="section reveal">
+  <section class="section">
     <div class="section-head"><h2><span data-lang="en">Featured</span><span data-lang="es" hidden>Destacado</span></h2></div>
     <!-- FEATURED START -->
-    <a class="featured grain" href="/articles/gopro-laptimes">
-      <div class="tg tg-beams"></div>
-      <span class="eyebrow"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span> · <span data-lang="en">Engineering</span><span data-lang="es" hidden>Ingeniería</span> · <span data-lang="en">December 14, 2026</span><span data-lang="es" hidden>14 de diciembre de 2026</span></span>
+    <a class="featured c-engineering" href="/articles/gopro-laptimes">
+      <span class="featured-meta"><i></i><span data-lang="en">December 14, 2026</span><span data-lang="es" hidden>14 de diciembre de 2026</span></span>
       <h3><span data-lang="en">Lap Times From a GoPro: No Transponder Needed</span><span data-lang="es" hidden>Tiempos de Vuelta Desde una GoPro: Sin Transponder</span></h3>
       <p><span data-lang="en">I wrote a small open-source script that pulls lap times out of the GPS track hidden in GoPro MAX files. Checked against a real timing sheet, most laps land within a few hundredths of a second.</span><span data-lang="es" hidden>Escribí un pequeño script open source que saca los tiempos de vuelta del track GPS escondido en los archivos de la GoPro MAX. Comparado con una planilla de cronometraje real, la mayoría de las vueltas calzan con unas pocas centésimas de diferencia.</span></p>
     </a>
@@ -74,9 +72,9 @@
   </section>
 
   <section class="section" id="writing">
-    <div class="section-head reveal"><h2><span data-lang="en">Writing</span><span data-lang="es" hidden>Escritura</span></h2><a href="/feed.xml">RSS</a></div>
+    <div class="section-head"><h2><span data-lang="en">Writing</span><span data-lang="es" hidden>Escritura</span></h2><a href="/feed.xml">RSS</a></div>
 
-    <div class="filter-tabs reveal" role="tablist">
+    <div class="filter-tabs" role="tablist">
       <button class="tab active" role="tab" aria-selected="true" onclick="filterArticles('all', this)"><span data-lang="en">All</span><span data-lang="es" hidden>Todo</span></button>
       <button class="tab" role="tab" aria-selected="false" onclick="filterArticles('ai', this)"><span data-lang="en">AI</span><span data-lang="es" hidden>IA</span></button>
       <button class="tab" role="tab" aria-selected="false" onclick="filterArticles('product', this)"><span data-lang="en">Product</span><span data-lang="es" hidden>Producto</span></button>
@@ -88,84 +86,76 @@
 
     <div class="article-list">
     <!-- ARTICLES START -->
-    <a class="article-item c-engineering reveal" data-topics="engineering tools" href="/articles/gopro-laptimes">
+    <a class="article-item c-engineering" data-topics="engineering tools" href="/articles/gopro-laptimes">
       <span class="article-date"><span data-lang="en">December 14, 2026</span><span data-lang="es" hidden>14 de diciembre de 2026</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">Lap Times From a GoPro: No Transponder Needed</span><span data-lang="es" hidden>Tiempos de Vuelta Desde una GoPro: Sin Transponder</span></span>
         <span class="article-excerpt"><span data-lang="en">I wrote a small open-source script that pulls lap times out of the GPS track hidden in GoPro MAX files. Checked against a real timing sheet, most laps land within a few hundredths of a second.</span><span data-lang="es" hidden>Escribí un pequeño script open source que saca los tiempos de vuelta del track GPS escondido en los archivos de la GoPro MAX. Comparado con una planilla de cronometraje real, la mayoría de las vueltas calzan con unas pocas centésimas de diferencia.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Engineering</span><span data-lang="es" hidden>Ingeniería</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
-    <a class="article-item c-product reveal" data-topics="ai product tools" href="/articles/introducing-gambit">
+    <a class="article-item c-product" data-topics="ai product tools" href="/articles/introducing-gambit">
       <span class="article-date"><span data-lang="en">June 26, 2026</span><span data-lang="es" hidden>26 de junio de 2026</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">Introducing Gambit: PM Skills That Actually QA Themselves</span><span data-lang="es" hidden>Presentando Gambit: Skills de PM que se Verifican Solas</span></span>
         <span class="article-excerpt"><span data-lang="en">I built an open-source library of PM skills for AI assistants. Not to make PMs faster, but to make AI outputs less likely to quietly fail them.</span><span data-lang="es" hidden>Construí una librería open source de skills de PM para asistentes de IA. No para que los PMs sean más rápidos, sino para que los outputs de IA fallen con menos silencio.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Product</span><span data-lang="es" hidden>Producto</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
-    <a class="article-item c-governance reveal" data-topics="ai governance policy" href="/articles/camara-chilena-ia">
+    <a class="article-item c-governance" data-topics="ai governance policy" href="/articles/camara-chilena-ia">
       <span class="article-date"><span data-lang="en">May 15, 2026</span><span data-lang="es" hidden>15 de mayo de 2026</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">Why I Joined the Chilean Chamber of Artificial Intelligence (and Why It Matters)</span><span data-lang="es" hidden>Por qué me uní a la Cámara Chilena de Inteligencia Artificial (y por qué importa)</span></span>
         <span class="article-excerpt"><span data-lang="en">AI governance in Chile needs diverse voices — especially from product. Here's why I joined the Chilean Chamber of Artificial Intelligence and what I hope to contribute.</span><span data-lang="es" hidden>La gobernanza de la IA en Chile necesita voces diversas — especialmente desde el producto. Por qué me uní a la CCHIA y qué espero aportar.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Governance</span><span data-lang="es" hidden>Gobernanza</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
-    <a class="article-item c-governance reveal" data-topics="ai governance startups" href="/articles/efficiency-paradox">
+    <a class="article-item c-governance" data-topics="ai governance startups" href="/articles/efficiency-paradox">
       <span class="article-date"><span data-lang="en">May 14, 2026</span><span data-lang="es" hidden>14 de mayo de 2026</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">The Efficiency Paradox: Burnout in the Agentic Era</span><span data-lang="es" hidden>La Paradoja de la Eficiencia: el Burnout en la Era Agéntica</span></span>
         <span class="article-excerpt"><span data-lang="en">AI agents promise infinite productivity — but constant supervision, hallucination debugging, and non-deterministic output may be creating a new kind of burnout faster than any manual process did before.</span><span data-lang="es" hidden>Los agentes de IA prometen productividad infinita — pero la supervisión constante, la depuración de alucinaciones y los resultados no deterministas pueden estar generando un nuevo tipo de burnout más rápido que cualquier proceso manual anterior.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Governance</span><span data-lang="es" hidden>Gobernanza</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
-    <a class="article-item c-governance reveal" data-topics="governance policy ai" href="/articles/chile-data-privacy-law-2026">
+    <a class="article-item c-governance" data-topics="governance policy ai" href="/articles/chile-data-privacy-law-2026">
       <span class="article-date"><span data-lang="en">May 1, 2026</span><span data-lang="es" hidden>1 de mayo de 2026</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">Chile's Privacy Law Deadline Is Closer Than You Think — And Your Legal Team Can't Fix This Alone</span><span data-lang="es" hidden>La Ley de Privacidad en Chile: el Plazo Está Más Cerca de lo que Crees — Y Tu Equipo Legal No Puede Resolverlo Solo</span></span>
         <span class="article-excerpt"><span data-lang="en">Ley Nº 21.719 becomes fully enforceable on December 1, 2026. Most organizations doing business in Chile are delegating this to their legal departments — the same mistake European companies made before GDPR hit.</span><span data-lang="es" hidden>La Ley Nº 21.719 entra en plena vigencia el 1 de diciembre de 2026. La mayoría de las organizaciones están delegando el cumplimiento en sus departamentos legales — el mismo error que cometieron las empresas europeas antes del GDPR.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Governance</span><span data-lang="es" hidden>Gobernanza</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
-    <a class="article-item c-product reveal" data-topics="ai product governance" href="/articles/product-teams-losing-the-ai-race">
+    <a class="article-item c-product" data-topics="ai product governance" href="/articles/product-teams-losing-the-ai-race">
       <span class="article-date"><span data-lang="en">April 15, 2026</span><span data-lang="es" hidden>15 de abril de 2026</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">Product Teams Are Losing the AI Race — And It's Not About Budget</span><span data-lang="es" hidden>Los Equipos de Producto Están Perdiendo la Carrera de la IA — Y No Es una Cuestión de Presupuesto</span></span>
         <span class="article-excerpt"><span data-lang="en">The gap isn't budget or leadership buy-in. It's a technical understanding gap that's quietly becoming an abyss — and most product teams don't see it coming.</span><span data-lang="es" hidden>La brecha no es de presupuesto ni de apoyo directivo. Es una brecha de comprensión técnica que se está convirtiendo silenciosamente en un abismo — y la mayoría de los equipos de producto no lo ven venir.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Product</span><span data-lang="es" hidden>Producto</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
-    <a class="article-item c-product reveal" data-topics="ai product startups" href="/articles/feature-saas-vs-smart-saas">
+    <a class="article-item c-product" data-topics="ai product startups" href="/articles/feature-saas-vs-smart-saas">
       <span class="article-date"><span data-lang="en">September 11, 2025</span><span data-lang="es" hidden>11 de septiembre de 2025</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">It's 2007 All Over Again: Feature-SaaS vs. Smart-SaaS</span><span data-lang="es" hidden>Estamos en 2007 Otra Vez: Feature-SaaS vs. Smart-SaaS</span></span>
         <span class="article-excerpt"><span data-lang="en">AI adoption in SaaS is echoing the shift from feature phones to smartphones. The winners won't be those who ship the most AI features — they'll be the ones who bet on data.</span><span data-lang="es" hidden>La adopción de IA en SaaS está repitiendo el cambio de los feature phones a los smartphones. Los ganadores no serán quienes lancen más funcionalidades de IA — sino quienes apuesten por los datos.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Product</span><span data-lang="es" hidden>Producto</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
-    <a class="article-item c-product reveal" data-topics="ai product governance" href="/articles/the-hate-on-vibe-coding">
+    <a class="article-item c-product" data-topics="ai product governance" href="/articles/the-hate-on-vibe-coding">
       <span class="article-date"><span data-lang="en">September 3, 2025</span><span data-lang="es" hidden>3 de septiembre de 2025</span></span>
       <span class="article-main">
         <span class="article-title"><span data-lang="en">The Hate on Vibe-Coding, and Why It's an Overreaction</span><span data-lang="es" hidden>El Odio al Vibe-Coding, y Por Qué Es una Reacción Exagerada</span></span>
         <span class="article-excerpt"><span data-lang="en">AI-driven 'vibe-coding' isn't the threat people think it is — and the outrage reveals more about the industry's anxieties than any real technical risk.</span><span data-lang="es" hidden>El 'vibe-coding' impulsado por IA no es la amenaza que la gente cree — y la indignación revela más sobre las ansiedades de la industria que sobre cualquier riesgo técnico real.</span></span>
       </span>
       <span class="article-topic"><i></i><span data-lang="en">Product</span><span data-lang="es" hidden>Producto</span></span>
-      <span class="article-type"><span data-lang="en">Essay</span><span data-lang="es" hidden>Ensayo</span></span>
     </a>
 
     <!-- ARTICLES END -->
@@ -178,34 +168,16 @@
   </section>
 
   <section class="section">
-    <div class="section-head reveal"><h2><span data-lang="en">Projects</span><span data-lang="es" hidden>Proyectos</span></h2><a href="/projects"><span data-lang="en">All projects →</span><span data-lang="es" hidden>Todos los proyectos →</span></a></div>
-    <div class="bento">
-      <a class="tile big w2 h2 grain reveal" href="https://github.com/felipecabargas/gambit" target="_blank" rel="noopener">
-        <div class="tg tg-ribbon"></div>
-        <span class="eyebrow"><span data-lang="en">Active · Open source</span><span data-lang="es" hidden>Activo · Código abierto</span></span>
-        <h4>Gambit</h4>
-        <p><span data-lang="en">PM skills and workflow agents for Claude and Gemini, covering the full product lifecycle.</span><span data-lang="es" hidden>Skills y agentes de PM para Claude y Gemini, que cubren todo el ciclo de producto.</span></p>
-      </a>
-      <a class="tile w2 grain reveal" href="https://github.com/felipecabargas/gopro-laptimes" target="_blank" rel="noopener">
-        <div class="tg tg-beams"></div>
-        <span class="eyebrow"><span data-lang="en">Motorsport · Telemetry</span><span data-lang="es" hidden>Automovilismo · Telemetría</span></span>
-        <h4><span data-lang="en">Karting telemetry</span><span data-lang="es" hidden>Telemetría de karting</span></h4>
-        <p><span data-lang="en">Lap times from GoPro footage and pit-wall dashboards.</span><span data-lang="es" hidden>Tiempos de vuelta desde video GoPro y dashboards de pit wall.</span></p>
-      </a>
-      <a class="tile grain reveal" href="https://github.com/felipecabargas/parcel-tracking-mcp" target="_blank" rel="noopener">
-        <div class="tg tg-bloom"></div>
-        <span class="eyebrow">MCP</span>
-        <h4>Parcel Tracking MCP</h4>
-      </a>
-      <a class="tile grain reveal" href="/gpmf-studio-site/">
-        <div class="tg tg-tide"></div>
-        <span class="eyebrow"><span data-lang="en">Free · Desktop app</span><span data-lang="es" hidden>Gratis · App de escritorio</span></span>
-        <h4>GPMF Studio</h4>
-      </a>
-    </div>
+    <div class="section-head"><h2><span data-lang="en">Projects</span><span data-lang="es" hidden>Proyectos</span></h2><a href="/projects"><span data-lang="en">All projects</span><span data-lang="es" hidden>Todos los proyectos</span></a></div>
+    <ul class="project-rows">
+      <li><a href="https://github.com/felipecabargas/gambit" target="_blank" rel="noopener"><span class="pr-name">Gambit</span><span class="pr-desc"><span data-lang="en">PM skills and workflow agents for Claude and Gemini, covering the full product lifecycle.</span><span data-lang="es" hidden>Skills y agentes de PM para Claude y Gemini, que cubren todo el ciclo de producto.</span></span></a></li>
+      <li><a href="/gpmf-studio-site/"><span class="pr-name">GPMF Studio</span><span class="pr-desc"><span data-lang="en">A free desktop app that gets the GPS and sensor data out of GoPro videos.</span><span data-lang="es" hidden>Una app de escritorio gratuita que saca los datos GPS y de sensores de los videos de GoPro.</span></span></a></li>
+      <li><a href="https://github.com/felipecabargas/gopro-laptimes" target="_blank" rel="noopener"><span class="pr-name"><span data-lang="en">Karting telemetry</span><span data-lang="es" hidden>Telemetría de karting</span></span><span class="pr-desc"><span data-lang="en">Lap times from GoPro footage and pit-wall dashboards.</span><span data-lang="es" hidden>Tiempos de vuelta desde video GoPro y dashboards de pit wall.</span></span></a></li>
+      <li><a href="https://github.com/felipecabargas/parcel-tracking-mcp" target="_blank" rel="noopener"><span class="pr-name">Parcel Tracking MCP</span><span class="pr-desc"><span data-lang="en">Track parcels from any MCP-compatible AI assistant.</span><span data-lang="es" hidden>Rastrea paquetes desde cualquier asistente de IA compatible con MCP.</span></span></a></li>
+    </ul>
   </section>
 
-  <section class="section about-teaser reveal">
+  <section class="section about-teaser">
     <p class="serif">
       <span data-lang="en">A product professional working across Chile and Denmark: two markets, two risk appetites, one question about how to build well.</span>
       <span data-lang="es" hidden>Profesional de producto entre Chile y Dinamarca: dos mercados, dos apetitos de riesgo, una pregunta sobre cómo construir bien.</span>
@@ -217,8 +189,8 @@
       </p>
       <div class="actions">
         <a class="btn primary" href="/about"><span data-lang="en">More about me</span><span data-lang="es" hidden>Más sobre mí</span></a>
-        <a class="btn" href="https://cabargas.consulting" target="_blank" rel="noopener">cabargas.consulting ↗</a>
-        <a class="btn" href="https://calendar.app.google/xSEioGnYZp1zk3Ra6" target="_blank" rel="noopener"><span data-lang="en">Book a call ↗</span><span data-lang="es" hidden>Reservar llamada ↗</span></a>
+        <a class="btn" href="https://cabargas.consulting" target="_blank" rel="noopener">cabargas.consulting</a>
+        <a class="btn" href="https://calendar.app.google/xSEioGnYZp1zk3Ra6" target="_blank" rel="noopener"><span data-lang="en">Book a call</span><span data-lang="es" hidden>Reservar llamada</span></a>
       </div>
     </div>
   </section>
