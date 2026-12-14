@@ -17,7 +17,7 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-// Topic display name and gradient preset ("Two hemispheres" design)
+// Topic → display name and gradient preset ("Two hemispheres" design)
 const TOPICS = {
   ai:          { en: 'AI',          es: 'IA',          preset: 'aurora' },
   governance:  { en: 'Governance',  es: 'Gobernanza',  preset: 'halo' },
@@ -60,7 +60,13 @@ function buildArticleContent(slug, frontmatter, bodyHTML, lang, originalLang) {
 
   const header = `
     <header class="article-header">
-      <p class="article-eyebrow">${escapeAttr(date)}, ${escapeAttr(readtime)}</p>
+      <div class="article-eyebrow">
+        <span class="article-type ${typeClass}">${typeLabel}</span>
+        <span class="dot-sep">·</span>
+        <span class="article-date">${escapeAttr(date)}</span>
+        <span class="dot-sep">·</span>
+        <span class="article-readtime">${escapeAttr(readtime)}</span>
+      </div>
       <h1 class="article-title">${escapeAttr(title)}</h1>
       <div class="article-topic-tags">
         ${tagPills}
@@ -103,7 +109,7 @@ ${noteBanner}
           : 'I work with startups on product, AI readiness, and governance.'
         }
       </div>
-      <a class="cta-btn" href="https://cabargas.consulting" target="_blank" rel="noopener">${lang === 'es' ? 'Trabaja conmigo' : 'Work with me'}</a>
+      <a class="cta-btn" href="https://cabargas.consulting" target="_blank" rel="noopener">${lang === 'es' ? 'Trabaja conmigo ↗' : 'Work with me ↗'}</a>
     </div>
   </article>`;
 
@@ -149,9 +155,9 @@ function buildPageHTML(slug, enData, esData) {
   <link rel="alternate" hreflang="en" href="${articleUrl}">${hreflangEs}
   <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  
-  <link rel="preload" href="/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta name="theme-color" content="#07080a">
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -159,9 +165,9 @@ function buildPageHTML(slug, enData, esData) {
 <nav class="site-nav">
   <a class="site-name" href="/">Felipe Cabargas</a>
   <div class="nav-links">
-    <a href="/#writing" class="back-link">All writing</a>
+    <a href="/#writing" class="back-link">← All writing</a>
     <a href="/about">About</a>
-    <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting</a>${langSwitcher}
+    <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>${langSwitcher}
     <button class="theme-btn" type="button" aria-label="Switch to light mode">☀</button>
   </div>
 </nav>
@@ -299,13 +305,14 @@ function buildArticleItem(frontmatter, hasEs, esFrontmatter) {
   const es = esFrontmatter || {};
   const topic = primaryTopic(topics);
 
-  return `    <a class="article-item c-${topic}" data-topics="${escapeAttr(topics.join(' '))}" href="/articles/${slug}">
+  return `    <a class="article-item c-${topic} reveal" data-topics="${escapeAttr(topics.join(' '))}" href="/articles/${slug}">
       <span class="article-date">${bilingual(date, es.date || date, hasEs)}</span>
       <span class="article-main">
         <span class="article-title">${bilingual(title, es.title || title, hasEs)}</span>
         <span class="article-excerpt">${bilingual(excerpt, es.excerpt || excerpt, hasEs)}</span>
       </span>
       <span class="article-topic"><i></i>${bilingual(TOPICS[topic].en, TOPICS[topic].es, true)}</span>
+      <span class="article-type">${bilingual(typeLabel, typeLabelEs, true)}</span>
     </a>`;
 }
 
@@ -316,8 +323,9 @@ function buildFeatured(a) {
   const topic = primaryTopic(topics);
   const typeLabel = type === 'note' ? 'Note' : 'Essay';
   const typeLabelEs = type === 'note' ? 'Nota' : 'Ensayo';
-  return `<a class="featured c-${topic}" href="/articles/${slug}">
-      <span class="featured-meta"><i></i>${bilingual(date, es.date || date, a.hasEs)}</span>
+  return `<a class="featured grain" href="/articles/${slug}">
+      <div class="tg tg-${TOPICS[topic].preset}"></div>
+      <span class="eyebrow">${bilingual(typeLabel, typeLabelEs, true)} · ${bilingual(TOPICS[topic].en, TOPICS[topic].es, true)} · ${bilingual(date, es.date || date, a.hasEs)}</span>
       <h3>${bilingual(title, es.title || title, a.hasEs)}</h3>
       <p>${bilingual(excerpt, es.excerpt || excerpt, a.hasEs)}</p>
     </a>`;
