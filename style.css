@@ -142,11 +142,6 @@ a { color: inherit; }
 .sky-toggle button { background: none; border: 0; color: rgba(236,236,232,.65); font: 12px var(--mono); letter-spacing: .06em; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .sky-toggle button[aria-pressed="true"] { background: rgba(255,255,255,.14); color: #fff; }
 
-/* ── NOW STRIP ── */
-.now { max-width: var(--max); margin: 0 auto; padding: 20px var(--pad); display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
-.now .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); margin-right: 8px; vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .45; } }
-
 /* ── TOPIC GRADIENTS (CSS stand-ins for the WebGL presets) ── */
 .tg { position: absolute; inset: -40px; z-index: -2; filter: blur(26px); background-color: #07080a; }
 .tg-ribbon { background: radial-gradient(120% 90% at 105% 110%, transparent 52%, #ff5a2a 60%, #5b8cff 66%, transparent 74%), #07080a; }
@@ -315,7 +310,6 @@ a { color: inherit; }
   .article-item { grid-template-columns: 1fr; }
   .article-topic { order: 3; }
   .intro { flex-direction: column; align-items: flex-start; }
-  .now { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
