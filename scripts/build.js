@@ -168,7 +168,7 @@ function buildPageHTML(slug, enData, esData) {
     <a href="/#writing" class="back-link">← All writing</a>
     <a href="/about">About</a>
     <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>${langSwitcher}
-    <button class="theme-btn" type="button" aria-label="Switch to light mode">☀</button>
+    <button class="theme-btn" type="button"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button>
   </div>
 </nav>
 

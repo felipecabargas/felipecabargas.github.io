@@ -5,14 +5,28 @@
   var root = document.documentElement;
 
   // ── Theme (dark default, light reading mode) ──
+  // The button names the mode it switches to, in words, so it's clear without the icon.
+  function isSpanish() {
+    return /[?&]lang=es\b/.test(location.search) ||
+      !!document.querySelector('.lang-btn.active[data-lang="es"]');
+  }
+  function labelTheme() {
+    var light = root.dataset.theme === "light", es = isSpanish();
+    document.querySelectorAll(".theme-btn").forEach(function (b) {
+      var icon = b.querySelector(".theme-icon"), label = b.querySelector(".theme-label");
+      if (icon) icon.textContent = light ? "☾" : "☀";
+      if (label) label.textContent = light ? (es ? "Modo oscuro" : "Dark mode") : (es ? "Modo claro" : "Light mode");
+      b.title = light ? (es ? "Cambiar a modo oscuro" : "Switch to dark mode") : (es ? "Cambiar a modo claro" : "Switch to light mode");
+    });
+  }
   function setTheme(t) {
     if (t === "light") root.dataset.theme = "light"; else delete root.dataset.theme;
     try { localStorage.setItem("theme", t); } catch (e) {}
-    document.querySelectorAll(".theme-btn").forEach(function (b) {
-      b.textContent = t === "light" ? "☾" : "☀";
-      b.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
-    });
+    labelTheme();
   }
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { setTimeout(labelTheme, 0); });
+  });
   setTheme(root.dataset.theme === "light" ? "light" : "dark");
   document.querySelectorAll(".theme-btn").forEach(function (b) {
     b.addEventListener("click", function () { setTheme(root.dataset.theme === "light" ? "dark" : "light"); });
