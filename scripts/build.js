@@ -7,6 +7,17 @@ const SITE_URL = 'https://cabargas.com';
 const ARTICLES_SRC = path.join(__dirname, '..', '_articles');
 const ARTICLES_OUT = path.join(__dirname, '..', 'articles');
 const INDEX_HTML = path.join(__dirname, '..', 'index.html');
+const ROOT = path.join(__dirname, '..');
+
+// Cache-busting: a short hash of the shared CSS and JS, added as ?v= to every
+// link, so browsers fetch the new files as soon as they change.
+const ASSET_V = require('crypto').createHash('sha1')
+  .update(['style.css', 'js/site.js', 'js/grain-gradient.js', 'js/lap-player.js']
+    .map(f => { try { return fs.readFileSync(path.join(ROOT, f)); } catch (e) { return ''; } }).join(''))
+  .digest('hex').slice(0, 8);
+function versionAssets(html) {
+  return html.replace(/(["'])(\/style\.css|\/js\/[\w-]+\.js)(\?v=\w+)?\1/g, `$1$2?v=${ASSET_V}$1`);
+}
 
 // Fix 1: escapeAttr helper for safe HTML attribute / title injection
 function escapeAttr(str) {
@@ -340,7 +351,11 @@ function updateIndex(articles) {
     html = html.replace(/<!-- FEATURED START -->[\s\S]*?<!-- FEATURED END -->/,
       `<!-- FEATURED START -->\n    ${buildFeatured(articles[0])}\n    <!-- FEATURED END -->`);
   }
-  fs.writeFileSync(INDEX_HTML, html);
+  fs.writeFileSync(INDEX_HTML, versionAssets(html));
+  ['about.html', 'projects.html'].forEach(f => {
+    const fp = path.join(ROOT, f);
+    if (fs.existsSync(fp)) fs.writeFileSync(fp, versionAssets(fs.readFileSync(fp, 'utf8')));
+  });
 }
 
 function main() {
@@ -390,7 +405,7 @@ function main() {
     const es = readLang(slugDir, 'es');
     const pageHTML = buildPageHTML(slug, en, es);
     const outFile = path.join(ARTICLES_OUT, `${slug}.html`);
-    fs.writeFileSync(outFile, pageHTML);
+    fs.writeFileSync(outFile, versionAssets(pageHTML));
     console.log(`Built: articles/${slug}.html`);
 
     articles.push({ frontmatter: en.frontmatter, hasEs: !!es, esFrontmatter: es ? es.frontmatter : null });
