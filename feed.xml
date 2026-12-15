@@ -6,7 +6,7 @@
     <description>Thinking out loud on product, AI, and what it means to build responsibly.</description>
     <atom:link href="https://cabargas.com/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:03:24 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 06:31:01 GMT</lastBuildDate>
     <item>
       <title>What Else Is Hiding in Your GoPro Footage</title>
       <link>https://cabargas.com/articles/whats-hiding-in-your-gopro</link>
@@ -20,6 +20,13 @@
       <description>I wrote a small open-source script that pulls lap times out of the GPS track hidden in GoPro MAX files. Checked against a real timing sheet, most laps land within a few hundredths of a second.</description>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="true">https://cabargas.com/articles/gopro-laptimes</guid>
+    </item>
+    <item>
+      <title>Two Hemispheres: Redesigning This Site</title>
+      <link>https://cabargas.com/articles/redesigning-cabargas-com</link>
+      <description>This site used to be a white page with a list of links. Now it has an aurora, two clocks and the real stars over Copenhagen and Santiago. It&apos;s still plain HTML, and it&apos;s still fast.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://cabargas.com/articles/redesigning-cabargas-com</guid>
     </item>
     <item>
       <title>Introducing Gambit: PM Skills That Actually QA Themselves</title>
