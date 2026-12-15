@@ -13,6 +13,7 @@
   <meta name="twitter:title" content="What Else Is Hiding in Your GoPro Footage">
   <meta name="twitter:description" content="Lap times were one question. The GoPro file has answers to a lot more: where you braked, how hard you cornered, how fast you really went. I built GPMF Studio to read all of it.">
   <link rel="alternate" hreflang="en" href="https://cabargas.com/articles/whats-hiding-in-your-gopro">
+  <link rel="alternate" hreflang="es" href="https://cabargas.com/articles/whats-hiding-in-your-gopro?lang=es">
   <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#07080a">
@@ -28,6 +29,11 @@
     <a href="/#writing" class="back-link">← All writing</a>
     <a href="/about">About</a>
     <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>
+  <div class="lang-switcher">
+    <button class="lang-btn" data-lang="en" aria-label="Read in English" title="Read in English">EN</button>
+    <span class="lang-sep">·</span>
+    <button class="lang-btn" data-lang="es" lang="es" aria-label="Leer en español" title="Leer en español">ES</button>
+  </div>
     <button class="theme-btn" type="button"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button>
   </div>
 </nav>
@@ -48,6 +54,23 @@
         <span class="article-topic-tag">Engineering</span>
         <span class="article-topic-tag">Motorsport</span>
         <span class="article-topic-tag">Product</span>
+      </div>
+    </header>
+    </div>
+    <div class="lang-content" data-lang="es" hidden>
+    <header class="article-header">
+      <div class="article-eyebrow">
+        <span class="article-type type-essay">Ensayo</span>
+        <span class="dot-sep">·</span>
+        <span class="article-date">15 de diciembre de 2026</span>
+        <span class="dot-sep">·</span>
+        <span class="article-readtime">6 min de lectura</span>
+      </div>
+      <h1 class="article-title">Qué Más Se Esconde en tus Videos de GoPro</h1>
+      <div class="article-topic-tags">
+        <span class="article-topic-tag">Ingeniería</span>
+        <span class="article-topic-tag">Automovilismo</span>
+        <span class="article-topic-tag">Producto</span>
       </div>
     </header>
     </div>
@@ -136,6 +159,90 @@
     </div>
   </article>
   </div>
+  <div class="lang-content" data-lang="es" hidden>
+  <article class="article">
+
+    <div class="translation-notice">
+      Escrito originalmente en inglés. Traducción al español por IA.
+    </div>
+
+    <div class="article-body">
+      <p>El 29 de octubre manejé un F4 en la Nürburgring Driving Academy, en el circuito Müllenbach. Mi GoPro MAX grabó toda la sesión.</p>
+<p>Esta es la vuelta 7. Duró 53,2 segundos. Llegué a 177 km/h en la recta y bajé a 36 km/h en la curva más lenta. Ninguno de esos números salió de mirar el video. Salieron de datos que la cámara escribió al lado.</p>
+<figure class="lap-player" data-lap-src="/data/nurburgring-f4-lap7.json">
+<figcaption>Vuelta 7, F4 en el circuito Müllenbach de Nürburgring, 29 de octubre de 2026. GPS a 10 muestras por segundo, leído directo del archivo de la GoPro. El color de la pista muestra la velocidad, de azul (lento) a rojo (rápido). La g lateral se calcula a partir del trazado GPS.</figcaption>
+</figure>
+
+<script src="/js/lap-player.js" defer></script>
+
+<h2>Tu cámara graba más que video</h2>
+<p>Todas las GoPro desde la HERO5 escriben una pista de telemetría llamada GPMF, junto al video y el audio. Los reproductores la ignoran, así que la mayoría de la gente nunca sabe que está ahí.</p>
+<p>En mi cámara guarda:</p>
+<ul>
+<li><strong>GPS</strong>: posición, altitud y velocidad, 10 veces por segundo.</li>
+<li><strong>Acelerómetro</strong>: unas 200 lecturas por segundo. Frenadas, curvas, cada salto.</li>
+<li><strong>Giroscopio</strong>: cómo rotó la cámara.</li>
+<li><strong>Vector de gravedad</strong>: hacia dónde está el suelo.</li>
+</ul>
+<p>Esta es la parte que me gusta. El archivo de Nürburgring pesa 11 GB de video. La pista de telemetría que lleva adentro pesa menos de 10 MB. Menos de una décima de por ciento del archivo, y es la parte que cuenta lo que realmente pasó.</p>
+<h2>Los tiempos de vuelta eran una pregunta</h2>
+<p>Ayer escribí sobre <a href="/articles/gopro-laptimes?lang=es">gopro-laptimes</a>, un script que convierte ese track GPS en tiempos de vuelta. Responde bien una pregunta: ¿qué tan rápida fue cada vuelta?</p>
+<p>Pero es un script. Lo corres en una terminal, te acuerdas de los parámetros y obtienes un CSV. Eso sirve cuando la pregunta es fija y eres el único que la hace.</p>
+<p>La mayoría de mis preguntas no son así. ¿Dónde frené en esa vuelta? ¿Cuánta carga lateral llevé en la curva rápida? ¿La segunda sesión se vio distinta a la primera? Cada pregunta nueva significaba otro script u otro parser, y otra noche arreglando casos borde antes de poder ver algo.</p>
+<p><strong>No necesitaba más scripts. Necesitaba ver los datos primero, y decidir qué preguntar después.</strong></p>
+<h2>Así que construí GPMF Studio</h2>
+<p><a href="/gpmf-studio-site/">GPMF Studio</a> es una app de escritorio gratuita para macOS, Windows y Linux. Arrastras un archivo de GoPro y te muestra todo lo que grabó la cámara:</p>
+<ul>
+<li>cada stream de telemetría del archivo, con su frecuencia de muestreo y duración</li>
+<li>el track GPS en un mapa</li>
+<li>gráficos del acelerómetro y del giroscopio</li>
+<li>exportación a GPX, KML, CSV o JSON</li>
+</ul>
+<p>La vuelta de arriba pasó por el mismo parser que usa la app. Nada en ese reproductor es simulado.</p>
+<h2>Las decisiones que importaron</h2>
+<p>La mayor parte del trabajo no estuvo en las funciones. Estuvo en un puñado de decisiones que marcan la diferencia entre una herramienta que usas una vez y una que dejas abierta.</p>
+<p><strong>Nunca tocar el video.</strong> Lo ingenuo es decodificar el archivo completo. GPMF Studio le pide a ffmpeg que copie solo la pista de telemetría y deja el video tranquilo. El archivo de 11 GB solo entrega sus 10 MB.</p>
+<p><strong>Mantener viva la ventana.</strong> El análisis corre en un proceso aparte, así que la app no se congela mientras lee una sesión larga.</p>
+<p><strong>Encargarse de los capítulos.</strong> GoPro divide las grabaciones largas en varios archivos. Mi sesión en Nürburgring salió en dos. La app detecta los capítulos y ofrece unirlos, así una sesión es una sesión y no un montón de pedazos.</p>
+<p><strong>Exportar a formatos que otras herramientas ya entienden.</strong> GPX va a Strava o Google Earth. CSV va a una planilla. JSON va a cualquier código que escribas después. La app no intenta ser el último paso.</p>
+<p><strong>Nada sale de tu computador.</strong> Sin cuenta, sin subidas, sin analítica. Son tus datos de manejo. Deberían quedarse en tu máquina.</p>
+<h2>Lo que cuenta una vuelta</h2>
+<p>Volvamos a la vuelta 7. Incluso sin el video, los datos cuentan la historia.</p>
+<p>La vuelta parte a fondo a 176 km/h, y siete segundos después voy a 78. Esa es la zona de frenado, y en el gráfico es un precipicio. El punto más lento es 36 km/h, unos 29 segundos adentro. En las curvas más rápidas la carga lateral anda entre 1,4 y 1,5 g. Y el GPS muestra 37 metros de desnivel en una vuelta de cerca de 1,5 km.</p>
+<p>Es una vuelta, de un archivo que ya había grabado para un video. No agregué ningún sensor. No compré un logger. Solo leí lo que ya estaba ahí.</p>
+<h2>El punto</h2>
+<p>Los tiempos de vuelta fueron la primera pregunta que le hice a mis videos. No deberían ser la última.</p>
+<p>Si grabas cualquier cosa con una GoPro (un día de pista, una salida en bici, un trekking, una bajada en esquí), los datos están en tus archivos ahora mismo. <a href="/gpmf-studio-site/">GPMF Studio</a> es como leo los míos.</p>
+<p><strong>La cámara lo estaba grabando todo. La mayoría simplemente nunca miró.</strong></p>
+
+    </div>
+
+    <hr class="article-divider">
+
+    <div class="share-label">Compartir este ensayo</div>
+    <div class="share-links">
+      <a class="share-btn share-linkedin" data-title="Qué Más Se Esconde en tus Videos de GoPro" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <a class="share-btn share-x" data-title="Qué Más Se Esconde en tus Videos de GoPro" target="_blank" rel="noopener">Share on X</a>
+      <a class="share-btn" href="#" onclick="navigator.clipboard.writeText(location.href); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy link',2000); return false;">Copy link</a>
+    </div>
+
+    <div class="author-bio">
+      <div class="author-avatar" aria-hidden="true">FC</div>
+      <div class="author-info">
+        <div class="author-name">Felipe Cabargas</div>
+        <div class="author-desc">Profesional de producto con +10 años impulsando crecimiento, cumplimiento normativo y estrategia de IA. Entre Santiago y Copenhague.</div>
+      </div>
+    </div>
+
+    <div class="consulting-cta">
+      <div class="cta-text">
+        <strong>¿Necesitas estrategia, no solo opiniones?</strong>
+        Trabajo con startups en producto, preparación para IA y gobernanza.
+      </div>
+      <a class="cta-btn" href="https://cabargas.consulting" target="_blank" rel="noopener">Trabaja conmigo ↗</a>
+    </div>
+  </article>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -151,7 +258,7 @@
 <script src="/js/site.js"></script>
 <script>
   (function () {
-    var hasEs = false;
+    var hasEs = true;
     function detect() {
       var param = new URLSearchParams(location.search).get('lang');
       if (param === 'en' || param === 'es') return hasEs ? param : 'en';

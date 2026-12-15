@@ -13,6 +13,7 @@
   <meta name="twitter:title" content="Two Hemispheres: Redesigning This Site">
   <meta name="twitter:description" content="This site used to be a white page with a list of links. Now it has an aurora, two clocks and the real stars over Copenhagen and Santiago. It's still plain HTML, and it's still fast.">
   <link rel="alternate" hreflang="en" href="https://cabargas.com/articles/redesigning-cabargas-com">
+  <link rel="alternate" hreflang="es" href="https://cabargas.com/articles/redesigning-cabargas-com?lang=es">
   <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#07080a">
@@ -28,6 +29,11 @@
     <a href="/#writing" class="back-link">← All writing</a>
     <a href="/about">About</a>
     <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>
+  <div class="lang-switcher">
+    <button class="lang-btn" data-lang="en" aria-label="Read in English" title="Read in English">EN</button>
+    <span class="lang-sep">·</span>
+    <button class="lang-btn" data-lang="es" lang="es" aria-label="Leer en español" title="Leer en español">ES</button>
+  </div>
     <button class="theme-btn" type="button"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button>
   </div>
 </nav>
@@ -47,6 +53,23 @@
       <div class="article-topic-tags">
         <span class="article-topic-tag">Engineering</span>
         <span class="article-topic-tag">Design</span>
+        <span class="article-topic-tag">Web</span>
+      </div>
+    </header>
+    </div>
+    <div class="lang-content" data-lang="es" hidden>
+    <header class="article-header">
+      <div class="article-eyebrow">
+        <span class="article-type type-essay">Ensayo</span>
+        <span class="dot-sep">·</span>
+        <span class="article-date">14 de diciembre de 2026</span>
+        <span class="dot-sep">·</span>
+        <span class="article-readtime">5 min de lectura</span>
+      </div>
+      <h1 class="article-title">Dos Hemisferios: Rediseñando Este Sitio</h1>
+      <div class="article-topic-tags">
+        <span class="article-topic-tag">Ingeniería</span>
+        <span class="article-topic-tag">Diseño</span>
         <span class="article-topic-tag">Web</span>
       </div>
     </header>
@@ -115,6 +138,69 @@
     </div>
   </article>
   </div>
+  <div class="lang-content" data-lang="es" hidden>
+  <article class="article">
+
+    <div class="translation-notice">
+      Escrito originalmente en inglés. Traducción al español por IA.
+    </div>
+
+    <div class="article-body">
+      <p>Hasta esta semana, cabargas.com era una página blanca con una columna de links. Fuente del sistema, 680 píxeles de ancho, nada en movimiento. Cargaba rápido y no decía casi nada de quién escribía.</p>
+<p>Eso estaba bien para un puñado de ensayos. Ahora hay diez, más proyectos que de verdad quiero que la gente vea. Una lista plana hacía que todo pareciera un detalle de último minuto.</p>
+<h2>La idea: dos hemisferios</h2>
+<p>Divido mi vida entre Copenhague y Santiago. Un cielo tiene las auroras boreales, el otro las australes. Ese se volvió todo el concepto.</p>
+<p>La página de inicio abre con una aurora. Los dos relojes muestran la hora en ambas ciudades, porque así es mi día. Siempre hay alguien durmiendo.</p>
+<p>La aurora partió como un proyecto paralelo chiquito. Vi un degradado animado con grano en Threads y quise saber si podía rehacerlo sin una librería. Pude, y después lo hice más suave, más parecido a una aurora de verdad. Terminó como una pieza pequeña y reutilizable que ahora también le da a cada artículo su propio encabezado, con un degradado distinto por tema.</p>
+<h2>El cielo real</h2>
+<p>Lo más nuevo es lo que más me gusta. Cada cielo ahora tiene sus propias estrellas, y son reales.</p>
+<p>Elige boreal y ves a Polaris y la Osa Mayor. Elige austral y ves la Cruz del Sur (<a href="/images/karting-helmet.jpg">como en mi casco de karting</a>) y los dos punteros, Alfa y Beta Centauri, con las Nubes de Magallanes como manchas tenues. No son decoración puesta en cualquier parte. La página calcula el tiempo sidéreo en Copenhague o Santiago y gira cada constelación a donde está en ese cielo ahora mismo. Vuelve en seis horas y la Osa Mayor se habrá movido.</p>
+<p>En tu primera visita ves el cielo de tu propio hemisferio, según tu zona horaria. Entra desde Chile y verás la Cruz.</p>
+<h2>Rápido es una función</h2>
+<p>No quería que nada de esto hiciera lento el sitio. Un sitio personal que tarda tres segundos en mostrar un titular es peor que uno simple.</p>
+<p>Así que hay algunas reglas:</p>
+<ul>
+<li><strong>Sin framework.</strong> Todo el JavaScript de la página de inicio pesa unos 25 KB sin comprimir, más de la mitad es el shader.</li>
+<li><strong>El shader tiene un límite.</strong> Nunca renderiza sobre 1,5× de densidad de píxeles, ni siquiera en una pantalla retina. Con ese grano nadie nota la diferencia.</li>
+<li><strong>Las estrellas no se animan.</strong> Se dibujan una vez como un SVG pequeño y se reorientan una vez por minuto. Sin loop de animación, nada que el navegador tenga que repintar a 60 cuadros por segundo.</li>
+</ul>
+<p>También hay un modo claro para leer (esquina superior derecha), y el movimiento respeta la configuración de movimiento reducido de tu sistema.</p>
+<h2>Lo que saqué</h2>
+<p>Un rediseño es más que nada borrar. El sitio antiguo tenía una barra &quot;Now&quot;, una franja de estado sobre lo que estaba haciendo esa semana. Envejeció mal y nadie la necesita en una página de inicio. Fuera.</p>
+<p>Mucho del diseño web de hoy tiene las mismas huellas: las mismas manchas de degradado, los mismos rótulos de tres palabras, las mismas tarjetas redondeadas con un emoji en la esquina. No están mal. Son simplemente lo que sale cuando nadie tomó una decisión. Así que anoté las señales que pude reconocer y las convertí en una lista de chequeo que reviso antes de publicar cualquier cambio.</p>
+<p>Después aprendí la otra mitad de la lección. Pasé la lista sobre el diseño nuevo y &quot;arregló&quot; cosas que había elegido a propósito. Cambió la fuente de mis titulares, aclaró el tema y aplanó las tarjetas de proyectos en filas. Todo era técnicamente menos &quot;con cara de IA&quot;. Todo era peor. Lo revertí.</p>
+<p><strong>Una lista de chequeo no sabe lo que quisiste decir.</strong></p>
+<h2>Lo demás</h2>
+<p>También cambiaron cosas más chicas. Los artículos ahora pueden llevar piezas interactivas, como el reproductor de vueltas en mi <a href="/articles/whats-hiding-in-your-gopro?lang=es">ensayo sobre la GoPro</a>, que repite una vuelta real en Nürburgring a partir de datos GPS. Los <a href="/projects?lang=es">proyectos</a> tienen sus propias tarjetas, con la telemetría de karting y GPMF Studio junto a las herramientas de IA. Todo sigue funcionando en inglés y español.</p>
+
+    </div>
+
+    <hr class="article-divider">
+
+    <div class="share-label">Compartir este ensayo</div>
+    <div class="share-links">
+      <a class="share-btn share-linkedin" data-title="Dos Hemisferios: Rediseñando Este Sitio" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <a class="share-btn share-x" data-title="Dos Hemisferios: Rediseñando Este Sitio" target="_blank" rel="noopener">Share on X</a>
+      <a class="share-btn" href="#" onclick="navigator.clipboard.writeText(location.href); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy link',2000); return false;">Copy link</a>
+    </div>
+
+    <div class="author-bio">
+      <div class="author-avatar" aria-hidden="true">FC</div>
+      <div class="author-info">
+        <div class="author-name">Felipe Cabargas</div>
+        <div class="author-desc">Profesional de producto con +10 años impulsando crecimiento, cumplimiento normativo y estrategia de IA. Entre Santiago y Copenhague.</div>
+      </div>
+    </div>
+
+    <div class="consulting-cta">
+      <div class="cta-text">
+        <strong>¿Necesitas estrategia, no solo opiniones?</strong>
+        Trabajo con startups en producto, preparación para IA y gobernanza.
+      </div>
+      <a class="cta-btn" href="https://cabargas.consulting" target="_blank" rel="noopener">Trabaja conmigo ↗</a>
+    </div>
+  </article>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -130,7 +216,7 @@
 <script src="/js/site.js"></script>
 <script>
   (function () {
-    var hasEs = false;
+    var hasEs = true;
     function detect() {
       var param = new URLSearchParams(location.search).get('lang');
       if (param === 'en' || param === 'es') return hasEs ? param : 'en';
