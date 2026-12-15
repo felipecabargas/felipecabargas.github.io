@@ -126,9 +126,9 @@ function buildPageHTML(slug, enData, esData) {
 
   const langSwitcher = hasEs ? `
   <div class="lang-switcher">
-    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="en" aria-label="Read in English" title="Read in English">EN</button>
     <span class="lang-sep">·</span>
-    <button class="lang-btn" data-lang="es">ES</button>
+    <button class="lang-btn" data-lang="es" lang="es" aria-label="Leer en español" title="Leer en español">ES</button>
   </div>` : '';
 
   const enContent = buildArticleContent(slug, enFm, enData.bodyHTML, 'en', originalLang);

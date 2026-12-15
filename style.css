@@ -101,10 +101,11 @@ a { color: inherit; }
 .nav-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; }
 .consulting-link { opacity: 1 !important; }
 .back-link { font-size: 13px; }
-.lang-switcher { display: flex; align-items: center; gap: 6px; margin-left: 4px; }
-.lang-sep { opacity: .35; font-size: 12px; }
+.lang-switcher { display: flex; align-items: center; gap: 2px; margin-left: 4px; padding: 3px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 999px; }
+.lang-sep { display: none; }
 .lang-btn, .theme-btn { background: none; border: none; cursor: pointer; font-family: var(--mono); font-size: 12px; color: inherit; opacity: .55; padding: 2px; }
-.lang-btn.active { opacity: 1; }
+.lang-switcher .lang-btn { min-height: 28px; min-width: 36px; padding: 4px 10px; border-radius: 999px; opacity: .7; letter-spacing: .06em; }
+.lang-btn.active { opacity: 1; background: color-mix(in srgb, currentColor 18%, transparent); }
 .lang-btn:hover, .theme-btn:hover { opacity: 1; }
 .theme-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 13px; margin-left: 4px;
   border: 1px solid currentColor; border-radius: 999px; opacity: .8; font-size: 12px; letter-spacing: .04em; line-height: 1; white-space: nowrap; }
