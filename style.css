@@ -340,3 +340,12 @@ a { color: inherit; }
 .lap-player .lp-legend .lp-hint::before { display: none; }
 .lap-player figcaption { padding: 10px 18px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 @media (max-width: 720px) { .lap-player { margin: 2em 0; } .lap-player .lp-hint { display: none; } }
+
+/* ── HERO STARS ── */
+.hero-stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
+.hero-stars g { opacity: 0; transition: opacity 1.4s ease; }
+.hero-stars g.on { opacity: 1; }
+.hero-stars text { fill: rgba(236,236,232,.42); font: 10px/1 var(--mono, ui-monospace, monospace); letter-spacing: .14em; }
+.hero .sky-note { margin: 12px 0 0 auto; max-width: 230px; font: 11px/1.5 var(--mono); letter-spacing: .02em; color: rgba(236,236,232,.55); }
+@media (max-width: 719px) { .hero .sky-note { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-stars g { transition: none; } }
