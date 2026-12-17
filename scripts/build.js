@@ -56,7 +56,7 @@ function buildArticleContent(slug, frontmatter, bodyHTML, lang, originalLang) {
     <div class="note-banner">
       ${lang === 'es'
         ? 'Esta es una nota, por tanto más breve.'
-        : 'This is a <strong>note</strong> — a shorter, quicker take. <a href="/">Essays</a> go deeper.'
+        : 'This is a note, so it\'s shorter.'
       }
     </div>` : '';
 
