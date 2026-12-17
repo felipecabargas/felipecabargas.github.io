@@ -354,3 +354,8 @@ a { color: inherit; }
 .hero .sky-note { margin: 12px 0 0 auto; max-width: 230px; font: 11px/1.5 var(--mono); letter-spacing: .02em; color: rgba(236,236,232,.55); }
 @media (max-width: 719px) { .hero .sky-note { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-stars g { transition: none; } }
+
+/* ── ARTICLE VIDEO CLIP ── */
+.article-body figure.clip { margin: 2em auto; max-width: 360px; }
+.article-body figure.clip video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--bg-2); }
+.article-body figure.clip figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: color-mix(in srgb, var(--fg) 60%, var(--bg)); text-align: center; }

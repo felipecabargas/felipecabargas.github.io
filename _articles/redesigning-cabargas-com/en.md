@@ -6,35 +6,35 @@ type: essay
 topics: [engineering, product]
 tags: [Engineering, Design, Web]
 excerpt: "This site used to be a white page with a list of links. Now it has an aurora, two clocks and the real stars over Copenhagen and Santiago. It's still plain HTML, and it's still fast."
-readtime: "5 min read"
+readtime: "4 min read"
 slug: redesigning-cabargas-com
 ---
 
 Until this week, cabargas.com was a white page with a column of links. System font, 680 pixels wide, nothing moving. It loaded fast and said almost nothing about who was writing.
 
-That was fine for a handful of essays. There are ten now, plus projects I actually want people to look at. A plain list was making all of it feel like an afterthought.
+That was fine for a handful of essays. Now there are more than ten, plus projects I actually want people to see, and a plain list made all of it feel like an afterthought.
 
 ## The idea: two hemispheres
 
 I split my life between Copenhagen and Santiago. One sky has the northern lights, the other has the southern ones. That became the whole concept.
 
-The homepage opens on an aurora. The two clocks show the time in both cities, because that's my actual day. Someone is always asleep.
+The homepage opens on an aurora, with a clock for each city, because that's my actual day. Someone is always asleep.
 
-The aurora started as a tiny side quest. I saw a grainy animated gradient on Threads and wanted to know if I could rebuild it without a library. I could, and then I made it smoother, closer to real northern lights. It ended up as a small reusable piece that now also gives every article its own header, with a different gradient per topic.
+The aurora started as a side quest. I saw a grainy animated gradient on Threads and wanted to know if I could rebuild it without a library. I could. It became a small reusable piece that also gives every article its own header, one gradient per topic.
 
-## The real sky
+## A real sky
 
-The newest part is the one I like most. Each sky now has its own stars, and they're real.
+This is the part I like most. Each sky has its own stars, and they're real.
 
 Pick borealis and you get Polaris and the Big Dipper. Pick australis and you get the Southern Cross ([like in my karting helmet](/images/karting-helmet.jpg)) and the two pointers, Alpha and Beta Centauri, with the Magellanic Clouds as faint smudges. They're not decoration in a random spot. The page works out the sidereal time in Copenhagen or Santiago and turns each constellation to where it actually sits in that sky right now. Come back in six hours and the Dipper has moved.
 
 On your first visit you get the sky of your own hemisphere, guessed from your time zone. Visit from Chile and you see the Cross.
 
+The aurora got the same treatment. My first version looked nice from far away, but the edges were lumpy and the rays looked like blocks. So I did some research on how real auroras are shaped, and used that to prompt Claude to rebuild it with the proper math. Now it hangs like the real thing: one long curtain, a sharp lower edge, light fading upward.
+
 ## Fast is a feature
 
-I didn't want any of this to make the site slow. A personal site that takes three seconds to show a headline is worse than a plain one.
-
-So there are a few rules:
+None of this was allowed to make the site slow. A personal site that takes three seconds to show a headline is worse than a plain one. So there are a few rules:
 
 - **No framework.** All the JavaScript on the homepage is about 25 KB before compression, more than half of it the shader.
 - **The shader is capped.** It never renders above 1.5× pixel density, even on a retina screen. Nobody can see the difference at that grain.
@@ -54,4 +54,4 @@ Then I learned the other half of the lesson. I ran the checklist on the new desi
 
 ## The rest
 
-Smaller things changed too. Articles can now carry interactive pieces, like the lap player in my [GoPro essay](/articles/whats-hiding-in-your-gopro), which replays a real Nürburgring lap from GPS data. [Projects](/projects) got their own cards, with the karting telemetry and GPMF Studio next to the AI tools. Everything still works in English and Spanish.
+Articles can now carry interactive pieces, like the lap player in my [GoPro essay](/articles/whats-hiding-in-your-gopro), which replays a real Nürburgring lap from GPS data. [Projects](/projects) got their own cards, with the karting telemetry and GPMF Studio next to the AI tools. Everything still works in English and Spanish.
