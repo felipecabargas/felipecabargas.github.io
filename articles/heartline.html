@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What My Heart Was Doing at 176 km/h — Felipe Cabargas</title>
+  <meta name="description" content="My GoPro knows how fast I went. My watch knows how hard my heart was working. heartline puts both in one file, so a video can show them together.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What My Heart Was Doing at 176 km/h">
+  <meta property="og:description" content="My GoPro knows how fast I went. My watch knows how hard my heart was working. heartline puts both in one file, so a video can show them together.">
+  <meta property="og:url" content="https://cabargas.com/articles/heartline">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What My Heart Was Doing at 176 km/h">
+  <meta name="twitter:description" content="My GoPro knows how fast I went. My watch knows how hard my heart was working. heartline puts both in one file, so a video can show them together.">
+  <link rel="alternate" hreflang="en" href="https://cabargas.com/articles/heartline">
+  <link rel="alternate" hreflang="es" href="https://cabargas.com/articles/heartline?lang=es">
+  <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07080a">
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css?v=f8c93d71">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="site-name" href="/">Felipe Cabargas</a>
+  <div class="nav-links">
+    <a href="/#writing" class="back-link">← All writing</a>
+    <a href="/about">About</a>
+    <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>
+  <div class="lang-switcher">
+    <button class="lang-btn" data-lang="en" aria-label="Read in English" title="Read in English">EN</button>
+    <span class="lang-sep">·</span>
+    <button class="lang-btn" data-lang="es" lang="es" aria-label="Leer en español" title="Leer en español">ES</button>
+  </div>
+    <button class="theme-btn" type="button"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button>
+  </div>
+</nav>
+
+<div class="article-hero" data-article-sky="beams">
+  <div class="article-hero-inner">
+    <div class="lang-content" data-lang="en">
+    <header class="article-header">
+      <div class="article-eyebrow">
+        <span class="article-type type-note">Note</span>
+        <span class="dot-sep">·</span>
+        <span class="article-date">December 16, 2026</span>
+        <span class="dot-sep">·</span>
+        <span class="article-readtime">4 min read</span>
+      </div>
+      <h1 class="article-title">What My Heart Was Doing at 176 km/h</h1>
+      <div class="article-topic-tags">
+        <span class="article-topic-tag">Engineering</span>
+        <span class="article-topic-tag">Motorsport</span>
+        <span class="article-topic-tag">Open Source</span>
+      </div>
+    </header>
+    </div>
+    <div class="lang-content" data-lang="es" hidden>
+    <header class="article-header">
+      <div class="article-eyebrow">
+        <span class="article-type type-note">Nota</span>
+        <span class="dot-sep">·</span>
+        <span class="article-date">16 de diciembre de 2026</span>
+        <span class="dot-sep">·</span>
+        <span class="article-readtime">4 min de lectura</span>
+      </div>
+      <h1 class="article-title">Qué Hacía mi Corazón a 176 km/h</h1>
+      <div class="article-topic-tags">
+        <span class="article-topic-tag">Ingeniería</span>
+        <span class="article-topic-tag">Automovilismo</span>
+        <span class="article-topic-tag">Código Abierto</span>
+      </div>
+    </header>
+    </div>
+  </div>
+</div>
+
+<main class="page narrow">
+  <div class="lang-content" data-lang="en">
+  <article class="article">
+
+
+    <div class="note-banner">
+      This is a <strong>note</strong> — a shorter, quicker take. <a href="/">Essays</a> go deeper.
+    </div>
+    <div class="article-body">
+      <p>At the Nürburgring in October, my heart averaged 136 bpm on the slow parts of the lap. Above 100 km/h it averaged 148. The peak was 163.</p>
+<p>I know that because two files finally agreed on what time it was.</p>
+<figure class="clip">
+<video src="/images/heartline-demo.mp4" poster="/images/heartline-demo.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="676"></video>
+<figcaption>F4 at the Nürburgring, October 2026. Speed and track map from the GoPro's GPS, heart rate from my Fitbit.</figcaption>
+</figure>
+
+<h2>Two devices, two files</h2>
+<p>My GoPro records GPS. My Fitbit records heart rate. Neither knows the other exists.</p>
+<p>Overlay tools want one file. Most of them read a single data source, so you pick: speed and a track map, or heart rate. Not both. For a racing video that&#39;s exactly the wrong choice. The interesting part is the two together, the heart climbing as the speed does.</p>
+<p>So I wrote <a href="https://github.com/felipecabargas/heartline">heartline</a>. You give it the GPS track and the heart-rate export, and it gives you back one GPX with heart rate and speed on every point.</p>
+<pre><code>heartline track.gpx heart.tcx -o merged.gpx
+</code></pre>
+<p>One Python file, nothing to install beyond Python itself. It&#39;s open source, MIT license.</p>
+<h2>The boring parts that matter</h2>
+<p>Merging two files sounds trivial. It mostly is, except for three things.</p>
+<p><strong>The clocks don&#39;t match.</strong> The GoPro&#39;s GPS time is UTC. The Fitbit exports local time with an offset. heartline puts both on the same clock, and if your watch drifted, you can shift it by a few seconds.</p>
+<p><strong>Watches don&#39;t sample every second.</strong> Heart rate arrives every few seconds, GPS ten times a second. Between two heart-rate readings, heartline fills the gap smoothly, so the number on screen changes like a real heart instead of jumping.</p>
+<p><strong>Missing data stays missing.</strong> I started the watch five minutes after the camera. Those five minutes have no heart rate in the merged file, and the same goes for any gap longer than ten seconds. Nothing is made up. On the Nürburgring session, 7,788 of 10,486 GPS points got a heart rate, and every one of them is real.</p>
+<h2>Getting it into a video</h2>
+<p>The merged file works with the overlay tools people already use, like Telemetry Overlay and OVRLEY, and it uploads to Strava or Garmin Connect if you just want the chart.</p>
+<p>I edit in DaVinci Resolve, so I also wrote a script for it. It reads the merged file and builds the overlay right in Resolve: a red heart that beats at your actual heart rate, the number, and a small BPM, the same layout as my reels. It works on the free version and runs on what Resolve already has, so there&#39;s nothing else to install. It&#39;s still experimental, so expect rough edges.</p>
+<p>You still need the GPS track as a GPX. If it&#39;s on your GoPro, <a href="/gpmf-studio-site/">GPMF Studio</a> exports one, which is how this whole thing started: first <a href="/articles/gopro-laptimes">lap times</a>, then <a href="/articles/whats-hiding-in-your-gopro">everything else in the file</a>, now the part my wrist was recording.</p>
+<p><strong>Both devices were recording the whole time. They just weren&#39;t talking to each other.</strong></p>
+
+    </div>
+
+    <hr class="article-divider">
+
+    <div class="share-label">Share this note</div>
+    <div class="share-links">
+      <a class="share-btn share-linkedin" data-title="What My Heart Was Doing at 176 km/h" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <a class="share-btn share-x" data-title="What My Heart Was Doing at 176 km/h" target="_blank" rel="noopener">Share on X</a>
+      <a class="share-btn" href="#" onclick="navigator.clipboard.writeText(location.href); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy link',2000); return false;">Copy link</a>
+    </div>
+
+    <div class="author-bio">
+      <div class="author-avatar" aria-hidden="true">FC</div>
+      <div class="author-info">
+        <div class="author-name">Felipe Cabargas</div>
+        <div class="author-desc">Product professional with 10+ years driving growth, compliance, and AI strategy. Based between Santiago and Copenhagen.</div>
+      </div>
+    </div>
+
+    <div class="consulting-cta">
+      <div class="cta-text">
+        <strong>Need a strategy, not just an opinion?</strong>
+        I work with startups on product, AI readiness, and governance.
+      </div>
+      <a class="cta-btn" href="https://cabargas.consulting" target="_blank" rel="noopener">Work with me ↗</a>
+    </div>
+  </article>
+  </div>
+  <div class="lang-content" data-lang="es" hidden>
+  <article class="article">
+
+    <div class="translation-notice">
+      Escrito originalmente en inglés. Traducción al español por IA.
+    </div>
+
+    <div class="note-banner">
+      Esta es una <strong>nota</strong> — una reflexión breve. Los <a href="/">ensayos</a> son más extensos.
+    </div>
+    <div class="article-body">
+      <p>En Nürburgring en octubre, mi corazón promedió 136 lpm en las partes lentas de la vuelta. Sobre 100 km/h promedió 148. El máximo fue 163.</p>
+<p>Lo sé porque dos archivos por fin se pusieron de acuerdo en qué hora era.</p>
+<figure class="clip">
+<video src="/images/heartline-demo.mp4" poster="/images/heartline-demo.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="676"></video>
+<figcaption>F4 en Nürburgring, octubre de 2026. Velocidad y mapa de la pista desde el GPS de la GoPro, frecuencia cardíaca desde mi Fitbit.</figcaption>
+</figure>
+
+<h2>Dos aparatos, dos archivos</h2>
+<p>Mi GoPro graba GPS. Mi Fitbit graba frecuencia cardíaca. Ninguno sabe que el otro existe.</p>
+<p>Las herramientas de overlay quieren un solo archivo. La mayoría lee una sola fuente de datos, así que eliges: velocidad y mapa de la pista, o frecuencia cardíaca. No ambas. Para un video de carreras es justo la elección equivocada. Lo interesante es ver las dos juntas, el corazón subiendo a la par de la velocidad.</p>
+<p>Así que escribí <a href="https://github.com/felipecabargas/heartline">heartline</a>. Le das el track GPS y la exportación de frecuencia cardíaca, y te devuelve un GPX con frecuencia cardíaca y velocidad en cada punto.</p>
+<pre><code>heartline track.gpx heart.tcx -o merged.gpx
+</code></pre>
+<p>Un solo archivo de Python, nada que instalar aparte de Python. Es de código abierto, con licencia MIT.</p>
+<h2>Las partes aburridas que importan</h2>
+<p>Juntar dos archivos suena trivial. Casi lo es, salvo por tres cosas.</p>
+<p><strong>Los relojes no coinciden.</strong> La hora del GPS de la GoPro está en UTC. El Fitbit exporta hora local con un desfase. heartline pone ambos en el mismo reloj, y si tu reloj se desfasó, puedes moverlo unos segundos.</p>
+<p><strong>Los relojes no miden cada segundo.</strong> La frecuencia cardíaca llega cada pocos segundos, el GPS diez veces por segundo. Entre dos lecturas, heartline rellena el espacio de forma suave, así el número en pantalla cambia como un corazón real en vez de saltar.</p>
+<p><strong>Los datos que faltan siguen faltando.</strong> Partí el reloj cinco minutos después de la cámara. Esos cinco minutos no tienen frecuencia cardíaca en el archivo combinado, y lo mismo pasa con cualquier hueco de más de diez segundos. Nada es inventado. En la sesión de Nürburgring, 7.788 de 10.486 puntos GPS recibieron frecuencia cardíaca, y cada uno es real.</p>
+<h2>Llevarlo a un video</h2>
+<p>El archivo combinado funciona con las herramientas de overlay que la gente ya usa, como Telemetry Overlay y OVRLEY, y se puede subir a Strava o Garmin Connect si solo quieres el gráfico.</p>
+<p>Yo edito en DaVinci Resolve, así que también escribí un script para eso. Lee el archivo combinado y arma el overlay directo en Resolve: un corazón rojo que late a tu frecuencia cardíaca real, el número y un BPM chico, el mismo diseño de mis reels. Funciona en la versión gratuita y corre con lo que Resolve ya trae, así que no hay nada más que instalar. Todavía es experimental, así que espera algunos detalles.</p>
+<p>Igual necesitas el track GPS como GPX. Si está en tu GoPro, <a href="/gpmf-studio-site/">GPMF Studio</a> lo exporta, que es como empezó todo esto: primero los <a href="/articles/gopro-laptimes?lang=es">tiempos de vuelta</a>, después <a href="/articles/whats-hiding-in-your-gopro?lang=es">todo lo demás que hay en el archivo</a>, y ahora lo que estaba grabando mi muñeca.</p>
+<p><strong>Los dos aparatos estuvieron grabando todo el tiempo. Solo que no se hablaban.</strong></p>
+
+    </div>
+
+    <hr class="article-divider">
+
+    <div class="share-label">Compartir esta nota</div>
+    <div class="share-links">
+      <a class="share-btn share-linkedin" data-title="Qué Hacía mi Corazón a 176 km/h" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <a class="share-btn share-x" data-title="Qué Hacía mi Corazón a 176 km/h" target="_blank" rel="noopener">Share on X</a>
+      <a class="share-btn" href="#" onclick="navigator.clipboard.writeText(location.href); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy link',2000); return false;">Copy link</a>
+    </div>
+
+    <div class="author-bio">
+      <div class="author-avatar" aria-hidden="true">FC</div>
+      <div class="author-info">
+        <div class="author-name">Felipe Cabargas</div>
+        <div class="author-desc">Profesional de producto con +10 años impulsando crecimiento, cumplimiento normativo y estrategia de IA. Entre Santiago y Copenhague.</div>
+      </div>
+    </div>
+
+    <div class="consulting-cta">
+      <div class="cta-text">
+        <strong>¿Necesitas estrategia, no solo opiniones?</strong>
+        Trabajo con startups en producto, preparación para IA y gobernanza.
+      </div>
+      <a class="cta-btn" href="https://cabargas.consulting" target="_blank" rel="noopener">Trabaja conmigo ↗</a>
+    </div>
+  </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Felipe Cabargas</span>
+  <div class="social-links">
+    <a href="https://linkedin.com/in/cabargas" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/felipecabargas" target="_blank" rel="noopener">GitHub</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</footer>
+
+<script src="/js/grain-gradient.js?v=f8c93d71"></script>
+<script src="/js/site.js?v=f8c93d71"></script>
+<script>
+  (function () {
+    var hasEs = true;
+    function detect() {
+      var param = new URLSearchParams(location.search).get('lang');
+      if (param === 'en' || param === 'es') return hasEs ? param : 'en';
+      if (hasEs && (navigator.language || '').toLowerCase().startsWith('es')) return 'es';
+      return 'en';
+    }
+    function apply(lang) {
+      document.querySelectorAll('.lang-content').forEach(function (el) {
+        el.hidden = el.dataset.lang !== lang;
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      var url = new URL(location.href);
+      lang === 'en' ? url.searchParams.delete('lang') : url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+      document.documentElement.lang = lang;
+      var encoded = encodeURIComponent(location.href);
+      document.querySelectorAll('.share-linkedin').forEach(function (el) {
+        el.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encoded;
+      });
+      document.querySelectorAll('.share-x').forEach(function (el) {
+        el.href = 'https://x.com/intent/tweet?url=' + encoded + '&text=' + encodeURIComponent(el.dataset.title || '');
+      });
+    }
+    apply(detect());
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { apply(btn.dataset.lang); });
+    });
+  })();
+</script>
+
+</body>
+</html>

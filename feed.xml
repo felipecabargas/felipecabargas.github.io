@@ -6,7 +6,14 @@
     <description>Thinking out loud on product, AI, and what it means to build responsibly.</description>
     <atom:link href="https://cabargas.com/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 01:02:45 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 02:29:35 GMT</lastBuildDate>
+    <item>
+      <title>What My Heart Was Doing at 176 km/h</title>
+      <link>https://cabargas.com/articles/heartline</link>
+      <description>My GoPro knows how fast I went. My watch knows how hard my heart was working. heartline puts both in one file, so a video can show them together.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://cabargas.com/articles/heartline</guid>
+    </item>
     <item>
       <title>What Else Is Hiding in Your GoPro Footage</title>
       <link>https://cabargas.com/articles/whats-hiding-in-your-gopro</link>

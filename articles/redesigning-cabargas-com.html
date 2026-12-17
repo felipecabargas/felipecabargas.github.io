@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#07080a">
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-  <link rel="stylesheet" href="/style.css?v=00345914">
+  <link rel="stylesheet" href="/style.css?v=f8c93d71">
 </head>
 <body>
 
@@ -47,7 +47,7 @@
         <span class="dot-sep">·</span>
         <span class="article-date">December 14, 2026</span>
         <span class="dot-sep">·</span>
-        <span class="article-readtime">5 min read</span>
+        <span class="article-readtime">4 min read</span>
       </div>
       <h1 class="article-title">Two Hemispheres: Redesigning This Site</h1>
       <div class="article-topic-tags">
@@ -64,7 +64,7 @@
         <span class="dot-sep">·</span>
         <span class="article-date">14 de diciembre de 2026</span>
         <span class="dot-sep">·</span>
-        <span class="article-readtime">5 min de lectura</span>
+        <span class="article-readtime">4 min de lectura</span>
       </div>
       <h1 class="article-title">Dos Hemisferios: Rediseñando Este Sitio</h1>
       <div class="article-topic-tags">
@@ -84,18 +84,18 @@
 
     <div class="article-body">
       <p>Until this week, cabargas.com was a white page with a column of links. System font, 680 pixels wide, nothing moving. It loaded fast and said almost nothing about who was writing.</p>
-<p>That was fine for a handful of essays. There are ten now, plus projects I actually want people to look at. A plain list was making all of it feel like an afterthought.</p>
+<p>That was fine for a handful of essays. Now there are more than ten, plus projects I actually want people to see, and a plain list made all of it feel like an afterthought.</p>
 <h2>The idea: two hemispheres</h2>
 <p>I split my life between Copenhagen and Santiago. One sky has the northern lights, the other has the southern ones. That became the whole concept.</p>
-<p>The homepage opens on an aurora. The two clocks show the time in both cities, because that&#39;s my actual day. Someone is always asleep.</p>
-<p>The aurora started as a tiny side quest. I saw a grainy animated gradient on Threads and wanted to know if I could rebuild it without a library. I could, and then I made it smoother, closer to real northern lights. It ended up as a small reusable piece that now also gives every article its own header, with a different gradient per topic.</p>
-<h2>The real sky</h2>
-<p>The newest part is the one I like most. Each sky now has its own stars, and they&#39;re real.</p>
+<p>The homepage opens on an aurora, with a clock for each city, because that&#39;s my actual day. Someone is always asleep.</p>
+<p>The aurora started as a side quest. I saw a grainy animated gradient on Threads and wanted to know if I could rebuild it without a library. I could. It became a small reusable piece that also gives every article its own header, one gradient per topic.</p>
+<h2>A real sky</h2>
+<p>This is the part I like most. Each sky has its own stars, and they&#39;re real.</p>
 <p>Pick borealis and you get Polaris and the Big Dipper. Pick australis and you get the Southern Cross (<a href="/images/karting-helmet.jpg">like in my karting helmet</a>) and the two pointers, Alpha and Beta Centauri, with the Magellanic Clouds as faint smudges. They&#39;re not decoration in a random spot. The page works out the sidereal time in Copenhagen or Santiago and turns each constellation to where it actually sits in that sky right now. Come back in six hours and the Dipper has moved.</p>
 <p>On your first visit you get the sky of your own hemisphere, guessed from your time zone. Visit from Chile and you see the Cross.</p>
+<p>The aurora got the same treatment. My first version looked nice from far away, but the edges were lumpy and the rays looked like blocks. So I did some research on how real auroras are shaped, and used that to prompt Claude to rebuild it with the proper math. Now it hangs like the real thing: one long curtain, a sharp lower edge, light fading upward.</p>
 <h2>Fast is a feature</h2>
-<p>I didn&#39;t want any of this to make the site slow. A personal site that takes three seconds to show a headline is worse than a plain one.</p>
-<p>So there are a few rules:</p>
+<p>None of this was allowed to make the site slow. A personal site that takes three seconds to show a headline is worse than a plain one. So there are a few rules:</p>
 <ul>
 <li><strong>No framework.</strong> All the JavaScript on the homepage is about 25 KB before compression, more than half of it the shader.</li>
 <li><strong>The shader is capped.</strong> It never renders above 1.5× pixel density, even on a retina screen. Nobody can see the difference at that grain.</li>
@@ -108,7 +108,7 @@
 <p>Then I learned the other half of the lesson. I ran the checklist on the new design, and it &quot;fixed&quot; things I had chosen on purpose. It swapped my headline font, brightened the theme, and flattened the project cards into rows. All of it was technically less &quot;AI-looking&quot;. All of it was worse. I rolled it back.</p>
 <p><strong>A checklist can&#39;t tell you what you meant.</strong></p>
 <h2>The rest</h2>
-<p>Smaller things changed too. Articles can now carry interactive pieces, like the lap player in my <a href="/articles/whats-hiding-in-your-gopro">GoPro essay</a>, which replays a real Nürburgring lap from GPS data. <a href="/projects">Projects</a> got their own cards, with the karting telemetry and GPMF Studio next to the AI tools. Everything still works in English and Spanish.</p>
+<p>Articles can now carry interactive pieces, like the lap player in my <a href="/articles/whats-hiding-in-your-gopro">GoPro essay</a>, which replays a real Nürburgring lap from GPS data. <a href="/projects">Projects</a> got their own cards, with the karting telemetry and GPMF Studio next to the AI tools. Everything still works in English and Spanish.</p>
 
     </div>
 
@@ -147,18 +147,18 @@
 
     <div class="article-body">
       <p>Hasta esta semana, cabargas.com era una página blanca con una columna de links. Fuente del sistema, 680 píxeles de ancho, nada en movimiento. Cargaba rápido y no decía casi nada de quién escribía.</p>
-<p>Eso estaba bien para un puñado de ensayos. Ahora hay diez, más proyectos que de verdad quiero que la gente vea. Una lista plana hacía que todo pareciera un detalle de último minuto.</p>
+<p>Eso estaba bien para un puñado de ensayos. Ahora hay más de diez, más proyectos que de verdad quiero que la gente vea, y una lista plana hacía que todo pareciera un detalle de último minuto.</p>
 <h2>La idea: dos hemisferios</h2>
 <p>Divido mi vida entre Copenhague y Santiago. Un cielo tiene las auroras boreales, el otro las australes. Ese se volvió todo el concepto.</p>
-<p>La página de inicio abre con una aurora. Los dos relojes muestran la hora en ambas ciudades, porque así es mi día. Siempre hay alguien durmiendo.</p>
-<p>La aurora partió como un proyecto paralelo chiquito. Vi un degradado animado con grano en Threads y quise saber si podía rehacerlo sin una librería. Pude, y después lo hice más suave, más parecido a una aurora de verdad. Terminó como una pieza pequeña y reutilizable que ahora también le da a cada artículo su propio encabezado, con un degradado distinto por tema.</p>
-<h2>El cielo real</h2>
-<p>Lo más nuevo es lo que más me gusta. Cada cielo ahora tiene sus propias estrellas, y son reales.</p>
+<p>La página de inicio abre con una aurora, con un reloj para cada ciudad, porque así es mi día. Siempre hay alguien durmiendo.</p>
+<p>La aurora partió como un proyecto paralelo. Vi un degradado animado con grano en Threads y quise saber si podía rehacerlo sin una librería. Pude. Se convirtió en una pieza pequeña y reutilizable que también le da a cada artículo su propio encabezado, un degradado por tema.</p>
+<h2>Un cielo real</h2>
+<p>Esta es la parte que más me gusta. Cada cielo tiene sus propias estrellas, y son reales.</p>
 <p>Elige boreal y ves a Polaris y la Osa Mayor. Elige austral y ves la Cruz del Sur (<a href="/images/karting-helmet.jpg">como en mi casco de karting</a>) y los dos punteros, Alfa y Beta Centauri, con las Nubes de Magallanes como manchas tenues. No son decoración puesta en cualquier parte. La página calcula el tiempo sidéreo en Copenhague o Santiago y gira cada constelación a donde está en ese cielo ahora mismo. Vuelve en seis horas y la Osa Mayor se habrá movido.</p>
 <p>En tu primera visita ves el cielo de tu propio hemisferio, según tu zona horaria. Entra desde Chile y verás la Cruz.</p>
+<p>La aurora recibió el mismo trato. Mi primera versión se veía bien de lejos, pero los bordes eran irregulares y los rayos parecían bloques. Así que investigué cómo se forman las auroras reales y usé eso para pedirle a Claude que la rehiciera con las matemáticas correctas. Ahora cuelga como la de verdad: una cortina larga, un borde inferior marcado y una luz que se desvanece hacia arriba.</p>
 <h2>Rápido es una función</h2>
-<p>No quería que nada de esto hiciera lento el sitio. Un sitio personal que tarda tres segundos en mostrar un titular es peor que uno simple.</p>
-<p>Así que hay algunas reglas:</p>
+<p>Nada de esto podía hacer lento el sitio. Un sitio personal que tarda tres segundos en mostrar un titular es peor que uno simple. Así que hay algunas reglas:</p>
 <ul>
 <li><strong>Sin framework.</strong> Todo el JavaScript de la página de inicio pesa unos 25 KB sin comprimir, más de la mitad es el shader.</li>
 <li><strong>El shader tiene un límite.</strong> Nunca renderiza sobre 1,5× de densidad de píxeles, ni siquiera en una pantalla retina. Con ese grano nadie nota la diferencia.</li>
@@ -171,7 +171,7 @@
 <p>Después aprendí la otra mitad de la lección. Pasé la lista sobre el diseño nuevo y &quot;arregló&quot; cosas que había elegido a propósito. Cambió la fuente de mis titulares, aclaró el tema y aplanó las tarjetas de proyectos en filas. Todo era técnicamente menos &quot;con cara de IA&quot;. Todo era peor. Lo revertí.</p>
 <p><strong>Una lista de chequeo no sabe lo que quisiste decir.</strong></p>
 <h2>Lo demás</h2>
-<p>También cambiaron cosas más chicas. Los artículos ahora pueden llevar piezas interactivas, como el reproductor de vueltas en mi <a href="/articles/whats-hiding-in-your-gopro?lang=es">ensayo sobre la GoPro</a>, que repite una vuelta real en Nürburgring a partir de datos GPS. Los <a href="/projects?lang=es">proyectos</a> tienen sus propias tarjetas, con la telemetría de karting y GPMF Studio junto a las herramientas de IA. Todo sigue funcionando en inglés y español.</p>
+<p>Los artículos ahora pueden llevar piezas interactivas, como el reproductor de vueltas en mi <a href="/articles/whats-hiding-in-your-gopro?lang=es">ensayo sobre la GoPro</a>, que repite una vuelta real en Nürburgring a partir de datos GPS. Los <a href="/projects?lang=es">proyectos</a> tienen sus propias tarjetas, con la telemetría de karting y GPMF Studio junto a las herramientas de IA. Todo sigue funcionando en inglés y español.</p>
 
     </div>
 
@@ -212,8 +212,8 @@
   </div>
 </footer>
 
-<script src="/js/grain-gradient.js?v=00345914"></script>
-<script src="/js/site.js?v=00345914"></script>
+<script src="/js/grain-gradient.js?v=f8c93d71"></script>
+<script src="/js/site.js?v=f8c93d71"></script>
 <script>
   (function () {
     var hasEs = true;
