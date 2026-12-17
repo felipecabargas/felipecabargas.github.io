@@ -116,29 +116,44 @@ vec3 beams(vec2 p, float t){
   return vec3(core, edge, exp(-r*r*3.)*.8);
 }
 
+// ── Aurora, modelled on the real thing ──
+// A curtain is a thin sheet hanging along the magnetic field, folded in long smooth waves.
+// Brightness with height follows how incoming electrons deposit energy in the air: a
+// Chapman profile, with a sharp lower border (~100 km), a peak, and a long fade upward.
+// Colour follows altitude: a thin N2 fringe at the bottom (uC), the 557.7 nm oxygen green
+// in the main band (uA), and the diffuse 630 nm oxygen glow high above it (uB).
+// Rays are field-aligned, so they vary along the curtain but not up it; brighter rays reach higher.
+float n1(float x){ float i = floor(x), f = fract(x); float u = f*f*f*(f*(f*6.-15.)+10.);
+  return mix(hash(vec2(i, 3.7)), hash(vec2(i+1., 3.7)), u); }
+float chapman(float z){ return exp(1. - z - exp(-z)); }          // peaks at 1 when z = 0
 vec3 aurora(vec2 p, float t){
-  float core = 0., edge = 0., hot = 0.;
+  float green = 0., high = 0., fringe = 0.;
   for (int i=0; i<3; i++){
     float fi = float(i);
-    float x  = p.x*(.6 + fi*.15) + fi*3.1;
-    // folded curtain line: slow large waves + gentle drift
-    float y0 = -.35 + fi*.22
-             + .45*sin(x*1.1 + t*.08 + fi*2.) * (.6 + .4*sin(t*.05 + fi))
-             + .50*(fbm(vec2(x*.6 + t*.025, fi*7.)) - .5);
-    float d  = p.y - y0;
-    // soft vertical rays that slide sideways
-    float ray = noise(vec2(p.x*(7.+fi*3.) - t*(.15+fi*.05) + 2.*fbm(vec2(p.x*1.4, t*.03)), fi*11.));
-    ray = mix(.45, 1., smoothstep(.05, 1., ray));
-    float lower = exp(-pow(min(d,0.)/.05, 2.));
-    float rise  = exp(-max(d,0.)*(2.6 - fi*.5));
-    float side  = smoothstep(.35, .7, fbm(vec2(x*.5 - t*.02, fi*3.3)));   // gaps between curtains
-    float c = lower*rise*ray*side*(1. - fi*.25);
-    float h = 1. - exp(-max(d,0.)*3.);
-    core += c*(1.-h);
-    edge += c*h*.55;
-    hot  += exp(-pow(d/.04,2.))*ray*side*.25;
+    float depth = 1. - fi*.28;                                   // farther curtains: lower, flatter, dimmer
+    float x = p.x + fi*4.3;
+    // the fold: two long waves plus a slow wander, nothing finer
+    float fold = .55*sin(x*.9 + t*.06 + fi*1.7)
+               + .25*sin(x*1.9 - t*.045 + fi*4.1)
+               + .35*(n1(x*.55 + t*.03 + fi*9.) - .5);
+    float base = -.30 + fi*.20 + fold*.42*depth;
+    float d = (p.y - base) / depth;                              // height above the lower border
+    // field-aligned rays: smooth bands along the curtain that drift sideways
+    float s = x*(4.5 + fi*1.5) - t*(.10 + fi*.03) + .8*sin(x*.7 + t*.05);
+    float ray = .55*n1(s) + .30*n1(s*2.13 + 5.) + .15*n1(s*4.31 + 9.);
+    ray = smoothstep(.15, .85, ray);
+    float reach = .55 + .75*ray;                                 // bright rays stand taller
+    // the curtain fades in and out along its length, softly
+    float env = smoothstep(.15, .75, n1(x*.35 - t*.015 + fi*13.));
+    float w = env*(1. - fi*.22);
+    // below the border the fall-off is the same everywhere (the atmosphere stops the electrons);
+    // above it, each ray sets how far the light reaches
+    float H = d < 0. ? .035 + fi*.045 : .085*reach;       // farther curtains: softer border (more air in between)
+    green  += chapman(d/H - .35) * (.55 + .45*ray) * w;
+    high   += chapman((d - .32*reach)/(.20*reach)) * (.30 + .20*ray) * w;
+    fringe += exp(-pow((d - .02)/.035, 2.)) * (.3 + .7*ray) * w * .32 * depth*depth;
   }
-  return vec3(core*1.4, edge, hot);
+  return vec3(green*1.25, high*.8, fringe);
 }
 
 vec3 shade(float mode, vec2 p, float t){
