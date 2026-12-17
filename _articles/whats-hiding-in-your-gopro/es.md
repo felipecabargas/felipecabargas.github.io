@@ -63,20 +63,6 @@ La mayor parte del trabajo no estuvo en las funciones. Estuvo en un puñado de d
 
 **Exportar a formatos que otras herramientas ya entienden.** GPX va a Strava o Google Earth. CSV va a una planilla. JSON va a cualquier código que escribas después. La app no intenta ser el último paso.
 
-**Nada sale de tu computador.** Sin cuenta, sin subidas, sin analítica. Son tus datos de manejo. Deberían quedarse en tu máquina.
+**Nada sale de tu computador.** Sin cuenta, sin subidas, sin analítica. Son tus datos... Deberían quedarse en tu máquina.
 
-## Lo que cuenta una vuelta
-
-Volvamos a la vuelta 7. Incluso sin el video, los datos cuentan la historia.
-
-La vuelta parte a fondo a 176 km/h, y siete segundos después voy a 78. Esa es la zona de frenado, y en el gráfico es un precipicio. El punto más lento es 36 km/h, unos 29 segundos adentro. En las curvas más rápidas la carga lateral anda entre 1,4 y 1,5 g. Y el GPS muestra 37 metros de desnivel en una vuelta de cerca de 1,5 km.
-
-Es una vuelta, de un archivo que ya había grabado para un video. No agregué ningún sensor. No compré un logger. Solo leí lo que ya estaba ahí.
-
-## El punto
-
-Los tiempos de vuelta fueron la primera pregunta que le hice a mis videos. No deberían ser la última.
-
-Si grabas cualquier cosa con una GoPro (un día de pista, una salida en bici, un trekking, una bajada en esquí), los datos están en tus archivos ahora mismo. [GPMF Studio](/gpmf-studio-site/) es como leo los míos.
-
-**La cámara lo estaba grabando todo. La mayoría simplemente nunca miró.**
+Si grabas cualquier cosa con una GoPro (un día de pista, una salida en bici, un trekking, una bajada en esquí), ¡¡¡hay un montón de datos en tus archivos ahora mismo!!! [GPMF Studio](https://cabargas.com/gpmf-studio-site/) es mi respuesta para aprovecharlos, ¡espero que te guste!

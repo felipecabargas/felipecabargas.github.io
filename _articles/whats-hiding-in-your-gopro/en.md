@@ -66,20 +66,6 @@ Most of the work wasn't in the features. It was in a handful of choices that mak
 
 **Export to formats other tools already speak.** GPX goes into Strava or Google Earth. CSV goes into a spreadsheet. JSON goes into whatever code you write next. The app doesn't try to be the last step.
 
-**Nothing leaves your computer.** No account, no upload, no analytics. It's your driving data. It should stay on your machine.
+**Nothing leaves your computer.** No account, no upload, no analytics. It's your data... It should stay on your machine.
 
-## What one lap tells you
-
-Back to lap 7. Even without the video, the data tells the story.
-
-The lap starts flat out at 176 km/h, and seven seconds later I'm down to 78. That's the braking zone, and on the chart it's a cliff. The slowest point is 36 km/h, about 29 seconds in. In the faster corners the lateral load sits around 1.4 to 1.5 g. And the GPS shows 37 metres of elevation change over a lap of about 1.5 km.
-
-That's one lap, from one file I'd already filmed for a video. I didn't add a sensor. I didn't buy a logger. I just read what was already there.
-
-## The point
-
-Lap times were the first question I asked of my footage. They shouldn't be the last one.
-
-If you film anything with a GoPro (a track day, a ride, a hike, a ski run), the data is in your files right now. [GPMF Studio](/gpmf-studio-site/) is how I read mine.
-
-**The camera was recording all of it. Most of us just never looked.**
+If you film anything with a GoPro (a track day, a ride, a hike, a ski run), a bunch of data is in your files right now!!! [GPMF Studio](https://cabargas.com/gpmf-studio-site/) is my answer to leverage it, hope you like it!
