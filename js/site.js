@@ -27,6 +27,8 @@
   document.querySelectorAll(".lang-btn").forEach(function (b) {
     b.addEventListener("click", function () { setTimeout(labelTheme, 0); });
   });
+  // the page's language script runs after this file: label again once it has
+  document.addEventListener("DOMContentLoaded", labelTheme);
   setTheme(root.dataset.theme === "light" ? "light" : "dark");
   document.querySelectorAll(".theme-btn").forEach(function (b) {
     b.addEventListener("click", function () { setTheme(root.dataset.theme === "light" ? "dark" : "light"); });

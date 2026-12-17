@@ -359,3 +359,27 @@ a { color: inherit; }
 .article-body figure.clip { margin: 2em auto; max-width: 360px; }
 .article-body figure.clip video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--bg-2); }
 .article-body figure.clip figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: color-mix(in srgb, var(--fg) 60%, var(--bg)); text-align: center; }
+
+/* ── CONSENT BAR ── */
+.consent-bar { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; margin: 0 auto; max-width: 640px;
+  display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; padding: 14px 16px 14px 20px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); border-radius: 14px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.consent-bar[hidden] { display: none; }
+.consent-bar p { flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.5; }
+.consent-bar a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.consent-actions { display: flex; gap: 8px; }
+.consent-actions button { min-height: 36px; padding: 8px 16px; border-radius: 999px; font: 500 13px/1 var(--sans, inherit);
+  border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); background: transparent; color: var(--fg); cursor: pointer; }
+.consent-actions button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.consent-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-footer .footer-legal { display: flex; gap: 16px; }
+
+/* ── PRIVACY PAGE ── */
+.privacy h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 72px); line-height: 1; margin: 40px 0 8px; }
+.privacy .updated { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; opacity: .6; margin-bottom: 32px; }
+.privacy h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 40px 0 10px; }
+.privacy p { font-size: 17px; line-height: 1.7; margin: 0 0 14px; color: color-mix(in srgb, var(--fg) 88%, var(--bg)); }
+.privacy a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.privacy code { font-family: var(--mono); font-size: .85em; background: var(--bg-2); padding: 2px 6px; border-radius: 4px; }

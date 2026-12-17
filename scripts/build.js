@@ -172,6 +172,7 @@ function buildPageHTML(slug, enData, esData) {
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
   <link rel="stylesheet" href="/style.css">
+  <script src="/js/analytics.js" data-ga="G-LCHNL5N7R4" defer></script>
 </head>
 <body>
 
@@ -207,6 +208,10 @@ function buildPageHTML(slug, enData, esData) {
     <a href="https://linkedin.com/in/cabargas" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/felipecabargas" target="_blank" rel="noopener">GitHub</a>
     <a href="/feed.xml">RSS</a>
+  </div>
+  <div class="footer-legal">
+    <a href="/privacy">Privacy</a>
+    <a href="#" data-consent-settings>Cookie settings</a>
   </div>
 </footer>
 
@@ -360,7 +365,7 @@ function updateIndex(articles) {
       `<!-- FEATURED START -->\n    ${buildFeatured(articles[0])}\n    <!-- FEATURED END -->`);
   }
   fs.writeFileSync(INDEX_HTML, versionAssets(html));
-  ['about.html', 'projects.html'].forEach(f => {
+  ['about.html', 'projects.html', 'privacy.html', '404.html'].forEach(f => {
     const fp = path.join(ROOT, f);
     if (fs.existsSync(fp)) fs.writeFileSync(fp, versionAssets(fs.readFileSync(fp, 'utf8')));
   });
