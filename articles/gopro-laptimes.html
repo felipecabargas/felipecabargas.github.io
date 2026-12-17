@@ -16,6 +16,8 @@
   <link rel="alternate" hreflang="es" href="https://cabargas.com/articles/gopro-laptimes?lang=es">
   <link rel="alternate" type="application/rss+xml" title="Felipe Cabargas" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#07080a">
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
@@ -232,7 +234,13 @@
     function detect() {
       var param = new URLSearchParams(location.search).get('lang');
       if (param === 'en' || param === 'es') return hasEs ? param : 'en';
+      try { var saved = localStorage.getItem('lang'); if (saved === 'en' || saved === 'es') return hasEs ? saved : 'en'; } catch (e) {}
       if (hasEs && (navigator.language || '').toLowerCase().startsWith('es')) return 'es';
+      // Spanish-speaking Latin America (not Brazil), by time zone
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (hasEs && /^(America\/(Santiago|Punta_Arenas|Argentina\/\w+|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Montevideo|Asuncion|La_Paz|Lima|Guayaquil|Bogota|Caracas|Panama|Costa_Rica|Managua|Tegucigalpa|El_Salvador|Guatemala|Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Hermosillo|Mazatlan|Bahia_Banderas|Tijuana|Havana|Santo_Domingo|Puerto_Rico)|Pacific\/(Easter|Galapagos))$/.test(tz)) return 'es';
+      } catch (e) {}
       return 'en';
     }
     function apply(lang) {
@@ -256,7 +264,7 @@
     }
     apply(detect());
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () { apply(btn.dataset.lang); });
+      btn.addEventListener('click', function () { try { localStorage.setItem('lang', btn.dataset.lang); } catch (e) {} apply(btn.dataset.lang); });
     });
   })();
 </script>
