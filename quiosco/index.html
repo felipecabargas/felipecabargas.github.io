@@ -121,13 +121,13 @@ footer textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace
     <p>Si la foto no lee el código, escribe los números que aparecen bajo las barras en el buscador.</p>
     <details>
       <summary>Respaldo (copiar lista)</summary>
-      <p>La lista se guarda en este teléfono. Copia este respaldo de vez en cuando y guárdalo (por ejemplo en WhatsApp). Formato: código;nombre;precio</p>
+      <p>La lista se guarda en línea y la ven todos los teléfonos. Este respaldo es solo por si acaso. Formato: código;nombre;precio</p>
       <textarea id="respaldo" readonly aria-label="Respaldo de productos"></textarea>
       <div class="row"><button id="copiar" class="sec" type="button">Copiar</button></div>
     </details>
     <details>
-      <summary>Pasar lista desde otro teléfono</summary>
-      <p>Pega aquí un respaldo copiado de otro teléfono (código;nombre;precio, uno por línea). Los productos con el mismo código se actualizan.</p>
+      <summary>Cargar muchos productos de una vez</summary>
+      <p>Pega una lista con un producto por línea: código;nombre;precio. Los productos con el mismo código se actualizan.</p>
       <textarea id="importar" aria-label="Pegar respaldo"></textarea>
       <div class="row"><button id="btnImportar" class="pri" type="button">Cargar lista</button><button id="salir" class="sec" type="button">Cerrar sesión</button></div>
       <p class="msg" id="impMsg"></p>
@@ -145,25 +145,57 @@ const idDe = code => String(code).trim().replace(/[^A-Za-z0-9_-]/g, '_');
 const LS = 'kiosko-productos';
 
 let productos = {};   // id -> {codigo, nombre, precio, actualizado}
-let db = null, nube = false;
+// Google Apps Script web app (backend in the "Precios del quiosco" Google Sheet)
+const API = 'https://script.google.com/macros/s/AKfycby0vS3kRigbpf_BKBdPDwRgKCdjg0pWz_7ve7EYU1wg8Pf_83NhwbdqYoUeRVLohC0/exec';
+let cred = null;   // {usuario, clave}
+let errTimer = null;
 
-/* ---------- almacenamiento ---------- */
+/* ---------- almacenamiento (Google Sheet + copia local para mostrar rápido) ---------- */
 function leerLocal(){ try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch(e){ return {}; } }
 function guardarLocal(){ try { localStorage.setItem(LS, JSON.stringify(productos)); } catch(e){} }
+function estado(t){ $('estado').textContent = t; }
 
+async function api(accion, extra, c){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({accion, ...(c || cred), ...extra}), signal: ctl.signal});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'error');
+    return j;
+  } finally { clearTimeout(t); }
+}
+function aplicar(lista){
+  const nuevo = {};
+  for (const v of lista) nuevo[idDe(v.codigo)] = v;
+  productos = nuevo; guardarLocal(); pintarLista();
+  estado('Guardado en línea ✓ · ' + new Date().toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit'}));
+}
+function fallo(err){
+  if (err && err.message === 'login'){ salir(); return; }
+  estado('Sin conexión: mostrando la última lista descargada');
+}
+async function sincronizar(){
+  if (!cred || document.hidden) return;
+  try { aplicar((await api('listar')).productos); } catch(e){ fallo(e); }
+}
 async function guardar(p){
   const id = idDe(p.codigo);
-  productos[id] = {codigo: String(p.codigo), nombre: p.nombre, precio: p.precio, actualizado: Date.now()};
-  guardarLocal(); pintarLista();
+  const doc = {codigo: String(p.codigo), nombre: p.nombre, precio: p.precio, actualizado: Date.now()};
+  productos[id] = doc; pintarLista(); estado('Guardando…');
+  try { aplicar((await api('guardar', {producto: doc})).productos); }
+  catch(e){ fallo(e); sincronizar(); throw e; }
 }
 async function borrar(codigo){
-  delete productos[idDe(codigo)]; guardarLocal(); pintarLista();
+  delete productos[idDe(codigo)]; pintarLista(); estado('Guardando…');
+  try { aplicar((await api('borrar', {codigo: String(codigo)})).productos); }
+  catch(e){ fallo(e); sincronizar(); throw e; }
 }
-function estado(t){ $('estado').textContent = t; }
 function iniciar(){
   productos = leerLocal(); pintarLista();
-  try { localStorage.setItem('kiosko-test','1'); estado('Guardado en este teléfono'); }
-  catch(e){ estado('Ojo: este navegador no guarda datos (modo incógnito)'); }
+  estado('Conectando…');
+  sincronizar();
+  setInterval(sincronizar, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); });
 }
 
 /* ---------- lista ---------- */
@@ -249,7 +281,7 @@ function formulario(p){
     const doc = {codigo, nombre, precio};
     mostrar(doc);
     try { await guardar(doc); }
-    catch(err){}
+    catch(err){ $('res').insertAdjacentHTML('beforeend', '<p class="msg err">No se pudo guardar. Revisa el internet e inténtalo de nuevo.</p>'); }
   };
 }
 
@@ -361,35 +393,42 @@ $('camCerrar').addEventListener('click', cerrarCam);
 document.addEventListener('visibilitychange', () => { if (document.hidden && stream) cerrarCam(); });
 
 /* ---------- importar ---------- */
-$('btnImportar').addEventListener('click', () => {
-  let n = 0;
+$('btnImportar').addEventListener('click', async () => {
+  const lista = [];
   for (const linea of $('importar').value.split(/\r?\n/)){
     const [codigo, nombre, precio] = linea.split(';').map(x => (x || '').trim());
     const pr = parseInt(String(precio).replace(/\D/g, ''), 10);
     if (!codigo || !nombre || !(pr >= 0)) continue;
-    productos[idDe(codigo)] = {codigo, nombre, precio: pr, actualizado: Date.now()}; n++;
+    lista.push({codigo, nombre, precio: pr});
   }
-  guardarLocal(); pintarLista();
-  $('impMsg').textContent = n ? n + ' productos cargados.' : 'No encontré productos en el texto pegado.';
-  if (n) $('importar').value = '';
+  if (!lista.length){ $('impMsg').textContent = 'No encontré productos en el texto pegado.'; return; }
+  $('impMsg').textContent = 'Cargando ' + lista.length + ' productos…';
+  try {
+    aplicar((await api('importar', {productos: lista})).productos);
+    $('impMsg').textContent = lista.length + ' productos cargados.'; $('importar').value = '';
+  } catch(e){ fallo(e); $('impMsg').textContent = 'No se pudo cargar. Revisa el internet e inténtalo de nuevo.'; }
 });
 
-/* ---------- login ---------- */
-const CLAVE = '9915aa31e0167a2e2b5ae6089e429c4fe8dc924204cd2e864fab1166880b0b96';
-async function hash(t){
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-function entrar(){ document.body.classList.add('ok'); iniciar(); }
-let sesion = false; try { sesion = localStorage.getItem('kiosko-sesion') === CLAVE; } catch(e){}
-if (sesion) entrar(); else $('lu').focus();
+/* ---------- login (lo valida el Apps Script) ---------- */
+const SES = 'kiosko-sesion2';
+function entrar(c){ cred = c; document.body.classList.add('ok'); iniciar(); }
+function salir(){ try { localStorage.removeItem(SES); localStorage.removeItem(LS); } catch(e){} location.reload(); }
+let guardada = null; try { guardada = JSON.parse(localStorage.getItem(SES) || 'null'); localStorage.removeItem('kiosko-sesion'); } catch(e){}
+if (guardada && guardada.usuario) entrar(guardada); else $('lu').focus();
 $('lf').addEventListener('submit', async e => {
   e.preventDefault();
-  const h = await hash($('lu').value.trim().toLowerCase() + ':' + $('lp').value);
-  if (h === CLAVE){ try { localStorage.setItem('kiosko-sesion', CLAVE); } catch(e){} $('lp').value = ''; $('lerr').hidden = true; entrar(); }
-  else { $('lerr').hidden = false; $('lp').value = ''; $('lp').focus(); }
+  const c = {usuario: $('lu').value.trim().toLowerCase(), clave: $('lp').value};
+  const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Entrando…';
+  try {
+    await api('login', {}, c);
+    try { localStorage.setItem(SES, JSON.stringify(c)); } catch(err){}
+    $('lp').value = ''; $('lerr').hidden = true; entrar(c);
+  } catch(err){
+    $('lerr').textContent = err.message === 'login' ? 'Usuario o clave incorrectos.' : 'No hay conexión. Revisa el internet.';
+    $('lerr').hidden = false; $('lp').value = ''; $('lp').focus();
+  } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
 });
-$('salir').addEventListener('click', () => { try { localStorage.removeItem('kiosko-sesion'); } catch(e){} location.reload(); });
+$('salir').addEventListener('click', salir);
 }
 </script>
 </body>
