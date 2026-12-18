@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios del quiosco</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1b1210);--card:light-dark(#ffffff,#2a1c19);--ink:light-dark(#241612,#fbefe8);--mut:light-dark(#76655e,#c2ada5);--red:#c8241c;--red2:light-dark(#a61b14,#e8473d);--yel:#ffc928;--line:light-dark(#eadfd5,#45302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+input{font-size:17px;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:50px}
+input:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:10px 18px;font-weight:600}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{position:fixed;inset:0;z-index:50;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px}
+#login form{width:100%;max-width:360px}
+#login h1{font-size:34px;line-height:1.05;margin:0 0 18px;font-weight:800}
+#login label{display:block;font-size:15px;margin:12px 0 4px}
+#login button{width:100%;margin-top:18px;background:var(--yel);color:#241612;font-size:20px;font-weight:800;min-height:56px}
+#login .err{color:#fff;background:rgba(0,0,0,.25);padding:6px 10px;border-radius:8px;margin-top:12px}
+body.ok #login{display:none}
+</style>
+<div id="login">
+  <form id="lf" autocomplete="on">
+    <h1>Precios del quiosco</h1>
+    <label for="lu">Usuario</label>
+    <input id="lu" name="username" autocomplete="username" autocapitalize="none" required>
+    <label for="lp">Clave</label>
+    <input id="lp" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+    <p class="err" id="lerr" hidden>Usuario o clave incorrectos.</p>
+  </form>
+</div>
+
+<style>
+header{background:var(--red);color:#fff;padding:18px 0 26px}
+header h1{font-size:34px;line-height:1.05;margin:0 0 4px;font-weight:800}
+header p{margin:0;opacity:.9;font-size:15px}
+#estado{display:inline-block;margin-top:10px;font-size:13px;background:rgba(0,0,0,.22);padding:3px 10px;border-radius:99px}
+.scan{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;background:var(--yel);color:#241612;border-radius:18px;min-height:96px;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #c99500}
+.scan:active{transform:translateY(3px);box-shadow:0 3px 0 #c99500}
+.scan input{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0;border:0}
+.scan svg{width:44px;height:44px}
+.vivo{display:block;width:100%;margin-top:12px;background:rgba(0,0,0,.22);color:#fff}
+#camBox{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#000}
+#cam{display:block;width:100%;max-height:60vh;object-fit:cover}
+.mira{position:absolute;left:8%;right:8%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 8px #ff3b30}
+.camx{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6)!important;color:#fff!important;border-color:transparent!important}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Precios del quiosco</h1>
+    <p>Saca una foto al código de barras y aparece el precio.</p>
+    <span id="estado">Conectando…</span>
+    <label class="scan" id="scanBtn">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#241612"><rect x="6" y="10" width="3" height="28"/><rect x="12" y="10" width="2" height="28"/><rect x="17" y="10" width="4" height="28"/><rect x="24" y="10" width="2" height="28"/><rect x="29" y="10" width="3" height="28"/><rect x="35" y="10" width="2" height="28"/><rect x="39" y="10" width="3" height="28"/></g><rect x="2" y="23" width="44" height="2.5" fill="#c8241c"/></svg>
+      <span id="scanTxt">Sacar foto al código</span>
+      <input id="foto" type="file" accept="image/*" capture="environment">
+    </label>
+    <button type="button" id="vivoBtn" class="vivo">Usar cámara en vivo</button>
+    <div id="camBox" hidden>
+      <video id="cam" playsinline muted></video>
+      <div class="mira"></div>
+      <button type="button" id="camCerrar" class="sec camx">Cerrar cámara</button>
+    </div>
+  </div>
+</header>
+
+<style>
+#res{margin-top:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.big{font-size:56px;font-weight:800;line-height:1;color:var(--red2);margin:6px 0 4px;letter-spacing:-1px}
+.nom{font-size:22px;font-weight:600;line-height:1.2}
+.cod{color:var(--mut);font-size:14px}
+.msg{color:var(--mut);font-size:15px;margin:10px 0 0}
+.err{color:var(--red2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pri{background:var(--red);color:#fff}
+.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.del{background:transparent;color:var(--red2);border:2px solid currentColor}
+form label{display:block;font-size:15px;color:var(--mut);margin:12px 0 4px}
+form h2{margin:0;font-size:22px}
+</style>
+<main class="wrap">
+  <section id="res" aria-live="polite"></section>
+
+<style>
+.lista h2{font-size:22px;margin:28px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lista h2 small{font-size:14px;color:var(--mut);font-weight:400}
+.tools{display:flex;gap:10px}
+.tools input{flex:1}
+ul{list-style:none;margin:12px 0 0;padding:0}
+li button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;text-align:start;font-weight:500}
+li b{font-size:20px;color:var(--red2);white-space:nowrap}
+li .cod{display:block;font-weight:400}
+.vacio{color:var(--mut);text-align:center;padding:20px 0}
+footer{color:var(--mut);font-size:14px;margin:30px 0 40px}
+footer details{margin-top:10px}
+footer textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px}
+</style>
+  <section class="lista">
+    <h2>Todos los productos <small id="cuenta"></small></h2>
+    <div class="tools">
+      <input id="buscar" type="search" placeholder="Buscar por nombre o código" aria-label="Buscar producto">
+      <button id="nuevo" class="pri" type="button">+ Nuevo</button>
+    </div>
+    <ul id="lista"><li class="vacio">Cargando…</li></ul>
+  </section>
+  <footer>
+    <p>Si la foto no lee el código, escribe los números que aparecen bajo las barras en el buscador.</p>
+    <details>
+      <summary>Respaldo (copiar lista)</summary>
+      <p>La lista se guarda en este teléfono. Copia este respaldo de vez en cuando y guárdalo (por ejemplo en WhatsApp). Formato: código;nombre;precio</p>
+      <textarea id="respaldo" readonly aria-label="Respaldo de productos"></textarea>
+      <div class="row"><button id="copiar" class="sec" type="button">Copiar</button></div>
+    </details>
+    <details>
+      <summary>Pasar lista desde otro teléfono</summary>
+      <p>Pega aquí un respaldo copiado de otro teléfono (código;nombre;precio, uno por línea). Los productos con el mismo código se actualizan.</p>
+      <textarea id="importar" aria-label="Pegar respaldo"></textarea>
+      <div class="row"><button id="btnImportar" class="pri" type="button">Cargar lista</button><button id="salir" class="sec" type="button">Cerrar sesión</button></div>
+      <p class="msg" id="impMsg"></p>
+    </details>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
+const idDe = code => String(code).trim().replace(/[^A-Za-z0-9_-]/g, '_');
+const LS = 'kiosko-productos';
+
+let productos = {};   // id -> {codigo, nombre, precio, actualizado}
+let db = null, nube = false;
+
+/* ---------- almacenamiento ---------- */
+function leerLocal(){ try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch(e){ return {}; } }
+function guardarLocal(){ try { localStorage.setItem(LS, JSON.stringify(productos)); } catch(e){} }
+
+async function guardar(p){
+  const id = idDe(p.codigo);
+  productos[id] = {codigo: String(p.codigo), nombre: p.nombre, precio: p.precio, actualizado: Date.now()};
+  guardarLocal(); pintarLista();
+}
+async function borrar(codigo){
+  delete productos[idDe(codigo)]; guardarLocal(); pintarLista();
+}
+function estado(t){ $('estado').textContent = t; }
+function iniciar(){
+  productos = leerLocal(); pintarLista();
+  try { localStorage.setItem('kiosko-test','1'); estado('Guardado en este teléfono'); }
+  catch(e){ estado('Ojo: este navegador no guarda datos (modo incógnito)'); }
+}
+
+/* ---------- lista ---------- */
+function pintarLista(){
+  const q = $('buscar').value.trim().toLowerCase();
+  const all = Object.values(productos).sort((a,b) => a.nombre.localeCompare(b.nombre, 'es'));
+  const vis = q ? all.filter(p => p.nombre.toLowerCase().includes(q) || String(p.codigo).includes(q)) : all;
+  $('cuenta').textContent = all.length ? all.length + ' en total' : '';
+  if (!vis.length){
+    $('lista').innerHTML = q
+      ? `<li class="vacio">No hay nada con “${esc(q)}”.<br><button class="pri" type="button" data-nuevo="${esc(q)}" style="margin-top:10px">Agregar “${esc(q)}”</button></li>`
+      : '<li class="vacio">Todavía no hay productos. Escanea uno para empezar.</li>';
+  } else {
+    $('lista').innerHTML = vis.map(p => `<li><button type="button" data-id="${esc(idDe(p.codigo))}"><span>${esc(p.nombre)}<span class="cod">${String(p.codigo).startsWith('sin-') ? 'sin código' : esc(p.codigo)}</span></span><b>${esc(clp(p.precio))}</b></button></li>`).join('');
+  }
+  $('respaldo').value = all.map(p => [p.codigo, p.nombre, p.precio].join(';')).join('\n');
+}
+$('lista').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.id){ mostrar(productos[b.dataset.id]); window.scrollTo({top:0, behavior:'smooth'}); }
+  else if (b.dataset.nuevo != null){
+    const t = b.dataset.nuevo;
+    /^\d{6,14}$/.test(t) ? formulario({codigo:t}) : formulario({nombre:t});
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+});
+$('buscar').addEventListener('input', pintarLista);
+$('buscar').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const t = e.target.value.trim();
+  if (/^\d{6,14}$/.test(t)){ buscarCodigo(t); }
+});
+$('nuevo').addEventListener('click', () => formulario({}));
+
+/* ---------- resultado / formulario ---------- */
+function mostrar(p){
+  $('res').innerHTML = `<div class="card">
+    <div class="nom">${esc(p.nombre)}</div>
+    <div class="big">${esc(clp(p.precio))}</div>
+    <div class="cod">${String(p.codigo).startsWith('sin-') ? 'Producto sin código' : 'Código ' + esc(p.codigo)}</div>
+    <div class="row"><button class="sec" type="button" id="editar">Cambiar precio</button><button class="sec" type="button" id="cerrar">Listo</button></div>
+  </div>`;
+  $('editar').onclick = () => formulario(p);
+  $('cerrar').onclick = () => { $('res').innerHTML = ''; };
+}
+
+function formulario(p){
+  const existe = p.codigo && productos[idDe(p.codigo)];
+  $('res').innerHTML = `<form class="card" id="f">
+    <h2>${existe ? 'Editar producto' : 'Producto nuevo'}</h2>
+    ${!existe && p.codigo ? '<p class="msg">Este código no está en la lista. Agrégalo:</p>' : ''}
+    <label for="fNombre">Nombre</label>
+    <input id="fNombre" required autocomplete="off" placeholder="Ej: Coca-Cola 1,5 L">
+    <label for="fPrecio">Precio (pesos)</label>
+    <input id="fPrecio" required inputmode="numeric" pattern="[0-9.]*" autocomplete="off" placeholder="Ej: 1990">
+    <label for="fCodigo">Código de barras (opcional)</label>
+    <input id="fCodigo" inputmode="numeric" autocomplete="off" placeholder="Déjalo vacío si no tiene">
+    <p class="msg err" id="fErr"></p>
+    <div class="row">
+      <button class="pri" type="submit">Guardar</button>
+      <button class="sec" type="button" id="fCancel">Cancelar</button>
+      ${existe ? '<button class="del" type="button" id="fDel">Borrar</button>' : ''}
+    </div>
+  </form>`;
+  $('fNombre').value = p.nombre || '';
+  $('fPrecio').value = p.precio != null ? p.precio : '';
+  $('fCodigo').value = p.codigo && !String(p.codigo).startsWith('sin-') ? p.codigo : '';
+  if (existe) $('fCodigo').readOnly = true;
+  (p.nombre ? $('fPrecio') : $('fNombre')).focus();
+  $('fCancel').onclick = () => { existe ? mostrar(existe) : ($('res').innerHTML = ''); };
+  if (existe) $('fDel').onclick = e => {
+    if (e.target.dataset.ok){ borrar(p.codigo).catch(() => {}); $('res').innerHTML = ''; return; }
+    e.target.dataset.ok = 1; e.target.textContent = '¿Seguro? Toca otra vez';
+  };
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    const nombre = $('fNombre').value.trim();
+    const precio = parseInt($('fPrecio').value.replace(/\D/g, ''), 10);
+    let codigo = $('fCodigo').value.trim() || (existe ? p.codigo : 'sin-' + Date.now().toString(36));
+    if (!nombre){ $('fErr').textContent = 'Falta el nombre.'; return; }
+    if (!(precio >= 0)){ $('fErr').textContent = 'Escribe el precio solo con números, por ejemplo 1990.'; return; }
+    if (!existe && productos[idDe(codigo)]){ $('fErr').textContent = 'Ese código ya existe: ' + productos[idDe(codigo)].nombre + '.'; return; }
+    const doc = {codigo, nombre, precio};
+    mostrar(doc);
+    try { await guardar(doc); }
+    catch(err){}
+  };
+}
+
+function buscarCodigo(code){
+  const p = productos[idDe(code)];
+  p ? mostrar(p) : formulario({codigo: code});
+}
+
+/* ---------- escaneo por foto ---------- */
+function cargarImagen(file){
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { ok(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('img')); };
+    img.src = url;
+  });
+}
+function lienzo(img, max){
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+let lector = null;
+function zx(){
+  if (lector || !window.ZXing) return lector;
+  const h = new Map();
+  const F = ZXing.BarcodeFormat;
+  h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF]);
+  h.set(ZXing.DecodeHintType.TRY_HARDER, true);
+  lector = new ZXing.MultiFormatReader(); lector.setHints(h);
+  return lector;
+}
+function leerZX(c){
+  const r = zx(); if (!r) return null;
+  try {
+    const src = new ZXing.HTMLCanvasElementLuminanceSource(c);
+    const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(src));
+    return r.decode(bmp).getText();
+  } catch(e){ return null; }
+}
+async function leerNativo(c){
+  if (!('BarcodeDetector' in window)) return null;
+  try {
+    const d = new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf']});
+    const r = await d.detect(c);
+    return r[0]?.rawValue || null;
+  } catch(e){ return null; }
+}
+$('foto').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  $('scanTxt').textContent = 'Leyendo código…';
+  let code = null;
+  try {
+    const img = await cargarImagen(file);
+    for (const max of [1600, 1000, 2400]){
+      const c = lienzo(img, max);
+      code = await leerNativo(c) || leerZX(c);
+      if (code) break;
+    }
+    URL.revokeObjectURL(img.src);
+  } catch(err){}
+  $('scanTxt').textContent = 'Escanear producto';
+  if (code){ buscarCodigo(code); }
+  else {
+    $('res').innerHTML = `<div class="card"><div class="nom">No pude leer el código</div>
+      <p class="msg">Prueba otra foto más cerca, con buena luz y el código derecho. O escribe los números del código en el buscador de abajo y presiona Enter.</p>
+      <div class="row"><button class="sec" type="button" id="cerrar">Cerrar</button></div></div>`;
+    $('cerrar').onclick = () => { $('res').innerHTML = ''; };
+  }
+});
+
+$('copiar').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText($('respaldo').value); e.target.textContent = 'Copiado ✓'; }
+  catch(err){ $('respaldo').select(); e.target.textContent = 'Selecciónalo y copia'; }
+});
+
+/* ---------- cámara en vivo ---------- */
+let stream = null, loop = null, ocupado = false;
+const lc = document.createElement('canvas');
+function cerrarCam(){
+  clearInterval(loop); loop = null;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $('camBox').hidden = true; $('vivoBtn').hidden = false;
+}
+$('vivoBtn').addEventListener('click', async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}}, audio:false});
+  } catch(e){
+    $('res').innerHTML = '<div class="card"><div class="nom">No se pudo abrir la cámara</div><p class="msg">Revisa que el navegador tenga permiso para usar la cámara, o usa el botón amarillo para sacar una foto.</p></div>';
+    return;
+  }
+  const v = $('cam'); v.srcObject = stream; await v.play().catch(() => {});
+  $('camBox').hidden = false; $('vivoBtn').hidden = true; $('res').innerHTML = '';
+  loop = setInterval(async () => {
+    if (ocupado || !v.videoWidth) return;
+    ocupado = true;
+    const s = Math.min(1, 1000 / v.videoWidth);
+    lc.width = Math.round(v.videoWidth * s); lc.height = Math.round(v.videoHeight * s);
+    lc.getContext('2d').drawImage(v, 0, 0, lc.width, lc.height);
+    const code = await leerNativo(lc) || leerZX(lc);
+    ocupado = false;
+    if (code && loop){ try { navigator.vibrate?.(80); } catch(e){} cerrarCam(); buscarCodigo(code); }
+  }, 300);
+});
+$('camCerrar').addEventListener('click', cerrarCam);
+document.addEventListener('visibilitychange', () => { if (document.hidden && stream) cerrarCam(); });
+
+/* ---------- importar ---------- */
+$('btnImportar').addEventListener('click', () => {
+  let n = 0;
+  for (const linea of $('importar').value.split(/\r?\n/)){
+    const [codigo, nombre, precio] = linea.split(';').map(x => (x || '').trim());
+    const pr = parseInt(String(precio).replace(/\D/g, ''), 10);
+    if (!codigo || !nombre || !(pr >= 0)) continue;
+    productos[idDe(codigo)] = {codigo, nombre, precio: pr, actualizado: Date.now()}; n++;
+  }
+  guardarLocal(); pintarLista();
+  $('impMsg').textContent = n ? n + ' productos cargados.' : 'No encontré productos en el texto pegado.';
+  if (n) $('importar').value = '';
+});
+
+/* ---------- login ---------- */
+const CLAVE = '9915aa31e0167a2e2b5ae6089e429c4fe8dc924204cd2e864fab1166880b0b96';
+async function hash(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function entrar(){ document.body.classList.add('ok'); iniciar(); }
+let sesion = false; try { sesion = localStorage.getItem('kiosko-sesion') === CLAVE; } catch(e){}
+if (sesion) entrar(); else $('lu').focus();
+$('lf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const h = await hash($('lu').value.trim().toLowerCase() + ':' + $('lp').value);
+  if (h === CLAVE){ try { localStorage.setItem('kiosko-sesion', CLAVE); } catch(e){} $('lp').value = ''; $('lerr').hidden = true; entrar(); }
+  else { $('lerr').hidden = false; $('lp').value = ''; $('lp').focus(); }
+});
+$('salir').addEventListener('click', () => { try { localStorage.removeItem('kiosko-sesion'); } catch(e){} location.reload(); });
+}
+</script>
+</body>
+</html>
