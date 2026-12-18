@@ -48,30 +48,28 @@ header{background:var(--red);color:#fff;padding:18px 0 26px}
 header h1{font-size:34px;line-height:1.05;margin:0 0 4px;font-weight:800}
 header p{margin:0;opacity:.9;font-size:15px}
 #estado{display:inline-block;margin-top:10px;font-size:13px;background:rgba(0,0,0,.22);padding:3px 10px;border-radius:99px}
-.scan{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;background:var(--yel);color:#241612;border-radius:18px;min-height:96px;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #c99500}
+.scan{width:100%;border:0;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;background:var(--yel);color:#241612;border-radius:18px;min-height:96px;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #c99500}
 .scan:active{transform:translateY(3px);box-shadow:0 3px 0 #c99500}
-.scan input{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0;border:0}
 .scan svg{width:44px;height:44px}
-.vivo{display:block;width:100%;margin-top:12px;background:rgba(0,0,0,.22);color:#fff}
 #camBox{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#000}
 #cam{display:block;width:100%;max-height:60vh;object-fit:cover}
-.mira{position:absolute;left:8%;right:8%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 8px #ff3b30}
+.mira{position:absolute;inset:18% 12%;border:3px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.ayuda{position:absolute;left:0;right:0;top:8px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 3px #000}
 .camx{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6)!important;color:#fff!important;border-color:transparent!important}
 </style>
 <header>
   <div class="wrap">
     <h1>Precios del quiosco</h1>
-    <p>Saca una foto al código de barras y aparece el precio.</p>
+    <p>Apunta la cámara al código de barras y aparece el precio.</p>
     <span id="estado">Conectando…</span>
-    <label class="scan" id="scanBtn">
+    <button type="button" class="scan" id="vivoBtn">
       <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#241612"><rect x="6" y="10" width="3" height="28"/><rect x="12" y="10" width="2" height="28"/><rect x="17" y="10" width="4" height="28"/><rect x="24" y="10" width="2" height="28"/><rect x="29" y="10" width="3" height="28"/><rect x="35" y="10" width="2" height="28"/><rect x="39" y="10" width="3" height="28"/></g><rect x="2" y="23" width="44" height="2.5" fill="#c8241c"/></svg>
-      <span id="scanTxt">Sacar foto al código</span>
-      <input id="foto" type="file" accept="image/*" capture="environment">
-    </label>
-    <button type="button" id="vivoBtn" class="vivo">Usar cámara en vivo</button>
+      <span>Escanear producto</span>
+    </button>
+    <input id="foto" type="file" accept="image/*" capture="environment" hidden>
     <div id="camBox" hidden>
       <video id="cam" playsinline muted></video>
-      <div class="mira"></div>
+      <div class="mira"></div><div class="ayuda">En cualquier dirección: derecho, de lado o inclinado</div>
       <button type="button" id="camCerrar" class="sec camx">Cerrar cámara</button>
     </div>
   </div>
@@ -118,7 +116,7 @@ footer textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace
     <ul id="lista"><li class="vacio">Cargando…</li></ul>
   </section>
   <footer>
-    <p>Si la foto no lee el código, escribe los números que aparecen bajo las barras en el buscador.</p>
+    <p>Si la cámara no lee el código, escribe los números que aparecen bajo las barras en el buscador.</p>
     <details>
       <summary>Respaldo (copiar lista)</summary>
       <p>La lista se guarda en línea y la ven todos los teléfonos. Este respaldo es solo por si acaso. Formato: código;nombre;precio</p>
@@ -316,6 +314,22 @@ function zx(){
   lector = new ZXing.MultiFormatReader(); lector.setHints(h);
   return lector;
 }
+const rc = document.createElement('canvas');
+function rotado(c, grados){
+  const a = grados * Math.PI / 180, w = c.width, h = c.height;
+  const W = Math.ceil(Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a)));
+  const H = Math.ceil(Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a)));
+  rc.width = W; rc.height = H;
+  const x = rc.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  x.translate(W / 2, H / 2); x.rotate(a); x.drawImage(c, -w / 2, -h / 2);
+  return rc;
+}
+// ZXing only reads bars that run roughly up-down; other angles need a rotated copy
+function leerZXangulos(c, angulos){
+  for (const g of angulos){ const r = leerZX(g ? rotado(c, g) : c); if (r) return r; }
+  return null;
+}
 function leerZX(c){
   const r = zx(); if (!r) return null;
   try {
@@ -324,10 +338,11 @@ function leerZX(c){
     return r.decode(bmp).getText();
   } catch(e){ return null; }
 }
+let detector = null;
 async function leerNativo(c){
   if (!('BarcodeDetector' in window)) return null;
   try {
-    const d = new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf']});
+    const d = detector || (detector = new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf']}));
     const r = await d.detect(c);
     return r[0]?.rawValue || null;
   } catch(e){ return null; }
@@ -335,22 +350,22 @@ async function leerNativo(c){
 $('foto').addEventListener('change', async e => {
   const file = e.target.files[0]; e.target.value = '';
   if (!file) return;
-  $('scanTxt').textContent = 'Leyendo código…';
+  $('res').innerHTML = '<div class="card"><div class="nom">Leyendo código…</div></div>';
   let code = null;
   try {
     const img = await cargarImagen(file);
     for (const max of [1600, 1000, 2400]){
       const c = lienzo(img, max);
-      code = await leerNativo(c) || leerZX(c);
+      code = await leerNativo(c) || leerZXangulos(c, [0, 90, 45, -45]);
       if (code) break;
     }
     URL.revokeObjectURL(img.src);
   } catch(err){}
-  $('scanTxt').textContent = 'Escanear producto';
+  $('res').innerHTML = '';
   if (code){ buscarCodigo(code); }
   else {
     $('res').innerHTML = `<div class="card"><div class="nom">No pude leer el código</div>
-      <p class="msg">Prueba otra foto más cerca, con buena luz y el código derecho. O escribe los números del código en el buscador de abajo y presiona Enter.</p>
+      <p class="msg">Prueba otra foto más cerca y con buena luz. O escribe los números del código en el buscador de abajo y presiona Enter.</p>
       <div class="row"><button class="sec" type="button" id="cerrar">Cerrar</button></div></div>`;
     $('cerrar').onclick = () => { $('res').innerHTML = ''; };
   }
@@ -362,18 +377,20 @@ $('copiar').addEventListener('click', async e => {
 });
 
 /* ---------- cámara en vivo ---------- */
-let stream = null, loop = null, ocupado = false;
+let stream = null, loop = null, ocupado = false, vuelta = 0;
+const ANG = [[0], [90], [45], [0], [-45], [90]];
 const lc = document.createElement('canvas');
 function cerrarCam(){
   clearInterval(loop); loop = null;
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; $('camBox').hidden = true; $('vivoBtn').hidden = false;
+  $('vivoBtn').focus();
 }
 $('vivoBtn').addEventListener('click', async () => {
   try {
     stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}}, audio:false});
   } catch(e){
-    $('res').innerHTML = '<div class="card"><div class="nom">No se pudo abrir la cámara</div><p class="msg">Revisa que el navegador tenga permiso para usar la cámara, o usa el botón amarillo para sacar una foto.</p></div>';
+    $('res').innerHTML = '<div class="card"><div class="nom">No se pudo abrir la cámara</div><p class="msg">Revisa que el navegador tenga permiso para usar la cámara. También puedes sacarle una foto al código.</p><div class="row"><label class="pri" for="foto" style="display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:12px;font-weight:600;cursor:pointer">Sacar foto</label></div></div>';
     return;
   }
   const v = $('cam'); v.srcObject = stream; await v.play().catch(() => {});
@@ -384,7 +401,7 @@ $('vivoBtn').addEventListener('click', async () => {
     const s = Math.min(1, 1000 / v.videoWidth);
     lc.width = Math.round(v.videoWidth * s); lc.height = Math.round(v.videoHeight * s);
     lc.getContext('2d').drawImage(v, 0, 0, lc.width, lc.height);
-    const code = await leerNativo(lc) || leerZX(lc);
+    const code = await leerNativo(lc) || leerZXangulos(lc, ANG[vuelta++ % ANG.length]);
     ocupado = false;
     if (code && loop){ try { navigator.vibrate?.(80); } catch(e){} cerrarCam(); buscarCodigo(code); }
   }, 300);
