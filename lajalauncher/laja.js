@@ -99,6 +99,7 @@
       var top = f.svg.getBoundingClientRect().top;
       if (top > innerHeight + 10 || top < -280) return;
       var grown = still ? .8 : clamp((innerHeight - top) / (innerHeight * .95), 0, 1), d = "";
+      if (innerWidth < 960 && f.svg.parentNode.id === "tabletop") grown *= .5; // That section's heading sits higher.
       for (var i = 0; i < count; i++) {
         // One slow wave with a small ripple, short where the alphabet is.
         var x = (i + .5) / count, wave = .5 + .5 * Math.sin(x * (5 + f.seed % 3) + f.seed), long = 24 + 150 * wave * wave + (i % 2 ? 16 : 0);
@@ -219,13 +220,12 @@
   });
   new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); pair(true); } }, { threshold: .5 }).observe(split);
 
-  // ── Tabletop: folds as it comes into view, or by hand ──
-  var phoneOnTable = $(".stand"), bender = $("#bend"), bent = false;
-  bender.addEventListener("input", function () { bent = true; phoneOnTable.style.setProperty("--bend", bender.value / 100); });
+  // ── Tabletop: scrolling through the section folds the phone ──
+  var tabletop = $("#tabletop"), onTable = $(".stand");
   function stand() {
-    if (bent) return;
-    var v = clamp((innerHeight * .9 - $(".table").getBoundingClientRect().top) / (innerHeight * .55), 0, 1);
-    v = still ? 1 : v * v * (3 - 2 * v); bender.value = v * 100; phoneOnTable.style.setProperty("--bend", v);
+    var box = tabletop.getBoundingClientRect(); if (!still && (box.top > innerHeight || box.bottom < 0)) return;
+    var v = still ? 1 : clamp((-box.top / (box.height - innerHeight) - .1) / .68, 0, 1);
+    v = v * v * (3 - 2 * v); onTable.style.setProperty("--bend", v.toFixed(4)); onTable.classList.toggle("standing", v > .6);
   }
   var keys = $$(".keys button"), track = $(".track i"), played = 37, playing = true;
   var icon = { pause: "M6 4h4v16H6zm8 0h4v16h-4z", play: "M7 4v16l13-8z" };

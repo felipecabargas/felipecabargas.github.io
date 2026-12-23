@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/laja-narrow-medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="laja.css?v=434a9c8c">
+  <link rel="stylesheet" href="laja.css?v=eec2fe8d">
   <script>try{var q=new URLSearchParams(location.search).get("lang"),k=q||localStorage.getItem("laja-lang")||(/^es/i.test(navigator.language)?"es":"en");if(k==="es")location.replace("es/"+location.hash)}catch(e){}</script>
-  <script src="/js/analytics.js?v=434a9c8c" data-ga="G-LCHNL5N7R4" defer></script>
+  <script src="/js/analytics.js?v=eec2fe8d" data-ga="G-LCHNL5N7R4" defer></script>
 </head>
 <body>
 
@@ -158,18 +158,27 @@
 
 <section class="entry" id="tabletop">
   <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
-  <div class="letter" aria-hidden="true">T</div>
+  <div class="pin">
+  <div><div class="letter" aria-hidden="true">T</div>
   <h2>Tabletop</h2>
+    <p class="say">Unfolded, it’s your home screen. Stand it half open on the table and it becomes a clock and a player. The upright half is for looking, the flat half for touching.</p></div>
   <div class="body">
-    <p class="say">Stand your phone half open on the table. The upright half is for looking: the time, what’s next and what’s playing. The flat half is for touching.</p>
-    <div class="table"><div class="stand" style="--bend:1">
-      <div class="up"><div><b class="time"></b><span class="date"></span><em>11:00 Coffee with Ana</em></div><span class="song"></span></div>
-      <div class="flat"><p><strong>Slow River</strong>The Paper Boats</p><div class="track"><i></i></div>
-        <div class="keys"><button type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button><button type="button" class="go" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button></div>
-        <div class="dock" aria-hidden="true"><svg viewBox="0 0 24 24" style="--c:#2FA35A" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg><svg viewBox="0 0 24 24" style="--c:#3D7BE0" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><svg viewBox="0 0 24 24" style="--c:#2E9E6B" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><svg viewBox="0 0 24 24" style="--c:#D9534A" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg><svg viewBox="0 0 24 24" style="--c:#7A56C4" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div></div>
+    <div class="table"><div class="stand" style="--bend:0">
+      <div class="up">
+        <b class="time"></b><div class="under"><span class="date"></span><em>11:00 Coffee with Ana</em></div>
+        <div class="card player"><div><strong>Slow River</strong>The Paper Boats</div><span class="mini"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></span></div>
+        <span class="song"></span>
+        <div class="card water"><div><strong>5/8</strong>Glasses today</div></div>
+      </div>
+      <div class="flat">
+        <div class="row" aria-hidden="true" style="--c0:0;--r0:0;--k:0"><svg viewBox="0 0 24 24" style="--c:#2FA35A" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg><span>Phone</span></div><div class="row" aria-hidden="true" style="--c0:0;--r0:1;--k:1"><svg viewBox="0 0 24 24" style="--c:#3D7BE0" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span>Messages</span></div><div class="row" aria-hidden="true" style="--c0:0;--r0:2;--k:2"><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Mail</span></div><div class="row" aria-hidden="true" style="--c0:0;--r0:3;--k:3"><svg viewBox="0 0 24 24" style="--c:#2E9E6B" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>Maps</span></div><div class="row" aria-hidden="true" style="--c0:1;--r0:0;--k:4"><svg viewBox="0 0 24 24" style="--c:#D9534A" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg><span>Calendar</span></div><div class="row" aria-hidden="true" style="--c0:1;--r0:1;--k:5"><svg viewBox="0 0 24 24" style="--c:#7A56C4" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg><span>Photos</span></div>
+        <div class="row gone" aria-hidden="true" style="--c0:1;--r0:2;--k:3"><span class="pair"><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><svg viewBox="0 0 24 24" style="--c:#D9534A" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></span><span>Mail + Calendar</span></div>
+        <div class="row gone" aria-hidden="true" style="--c0:1;--r0:3;--k:4"><svg viewBox="0 0 24 24" style="--c:#C79A22" aria-hidden="true"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg><span>Notes</span></div>
+        <div class="deck"><p><strong>Slow River</strong>The Paper Boats</p><div class="track"><i></i></div>
+          <div class="keys"><button type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button><button type="button" class="go" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button></div></div>
+      </div>
     </div></div>
-    <label class="unfold">Fold<input id="bend" type="range" min="0" max="100" value="100"></label>
-  </div>
+  </div></div>
 </section>
 
 <section class="entry" id="widgets">
@@ -199,6 +208,6 @@
 <nav class="rail" aria-label="Alphabet. Slide to jump to a letter."><svg><path/></svg><a href="#alphabet" style="top:4.55%" aria-label="Alphabet">A</a><a href="#describe" style="top:13.64%" aria-label="Describe">D</a><a href="#fade" style="top:22.73%" aria-label="Fade">F</a><a href="#foldables" style="top:31.82%" aria-label="Foldables">F</a><a href="#icons" style="top:40.91%" aria-label="Icons">I</a><a href="#nothing" style="top:50.00%" aria-label="Nothing">N</a><a href="#price" style="top:59.09%" aria-label="Price">P</a><a href="#root" style="top:68.18%" aria-label="Root">R</a><a href="#pairs" style="top:77.27%" aria-label="Side by side">S</a><a href="#tabletop" style="top:86.36%" aria-label="Tabletop">T</a><a href="#widgets" style="top:95.45%" aria-label="Widgets">W</a><span class="bubble" aria-hidden="true"></span></nav>
 
 <script type="application/json" id="words">{"glasses":"Glasses today","less":"One less","more":"One more","year":"of {y} is gone","todo":["Move","Read","Call someone"],"size":"Resize the widget, now {x} by {y}. Use the arrow keys."}</script>
-<script src="laja.js?v=434a9c8c"></script>
+<script src="laja.js?v=eec2fe8d"></script>
 </body>
 </html>
