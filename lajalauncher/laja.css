@@ -140,6 +140,14 @@ footer .last { font-size: clamp(1.9rem, 4.4vw, 4.2rem); line-height: 1.06; font-
 .tell { display: inline-block; margin-top: 2rem; background: var(--foam); color: var(--deep); font-weight: 600; font-size: 1.25rem; padding: .95rem 1.5rem; border-radius: 1rem; text-decoration: none; } .tell:hover { background: var(--mint); }
 footer .fine { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; margin-top: clamp(5rem, 16vh, 10rem); font-size: 1rem; } footer .fine p { max-width: 30em; } footer nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 
+/* Analytics choice, shown in Europe only. The markup comes from /js/analytics.js. */
+.consent-bar { position: fixed; z-index: 6; left: var(--edge); bottom: 1.25rem; width: min(34rem, calc(100vw - var(--edge) - var(--rail) - .5rem)); display: flex; flex-wrap: wrap; gap: .9rem 1.5rem; align-items: center; justify-content: space-between; padding: 1.1rem 1.35rem; border-radius: 1.4rem; background: var(--foam); color: var(--night); font-size: 1rem; line-height: 1.4; }
+.consent-bar[hidden] { display: none; } .consent-bar p { flex: 1 1 15rem; } .consent-actions { display: flex; gap: .6rem; }
+.consent-actions button { min-height: 2.75rem; padding: 0 1.1rem; border-radius: .9rem; font-weight: 600; background: var(--mint); color: var(--night); }
+@media (min-width: 88rem) { .consent-bar { left: 57%; translate: -50% 0; bottom: clamp(1.75rem, 5vh, 3.5rem); } }
+@media (max-width: 87.99rem) { body:has(.consent-bar:not([hidden])) .hero .line { bottom: 8.5rem; } }
+@media (max-width: 40rem) { body:has(.consent-bar:not([hidden])) .hero .line { bottom: 13.5rem; } body:has(.consent-bar:not([hidden])) .hero .line p:last-child { display: none; } }
+
 /* The alphabet. Same behaviour as in the app. */
 .rail { position: fixed; z-index: 5; right: 0; top: 13svh; bottom: 13svh; width: var(--rail); color: var(--rail-ink, var(--foam)); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .rail svg { position: absolute; right: 0; top: 0; width: 16rem; height: 100%; overflow: visible; pointer-events: none; } .rail path { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .7; }

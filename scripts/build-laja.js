@@ -3,6 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 const out = path.join(__dirname, "..", "lajalauncher");
+// Changes with the files, so browsers fetch new versions right away.
+const version = require("crypto").createHash("sha1").update(["lajalauncher/laja.css", "lajalauncher/laja.js", "js/analytics.js"].map((f) => fs.readFileSync(path.join(__dirname, "..", f))).join("")).digest("hex").slice(0, 8);
 
 const glyphs = {
   phone: ["#2FA35A", "M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"],
@@ -42,7 +44,7 @@ const en = {
   words: { glasses: "Glasses today", less: "One less", more: "One more", year: "of {y} is gone", todo: ["Move", "Read", "Call someone"], size: "Resize the widget, now {x} by {y}. Use the arrow keys." },
   gone: "of the year is gone", song: "Slow River", band: "The Paper Boats", next: "Coffee with Ana",
   last: "Laja comes out on Google Play soon.", tell: "Tell me when it’s out", subject: "Tell me when Laja is out",
-  origin: "Named after Salto del Laja, a waterfall in southern Chile.", privacy: "Privacy", by: "Made by Felipe Cabargas", handle: "Resize",
+  origin: "Named after Salto del Laja, a waterfall in southern Chile.", privacy: "App privacy", sitePrivacy: "Site privacy", cookies: "Cookie settings", by: "Made by Felipe Cabargas", handle: "Resize",
 };
 const es = {
   lang: "es", url: "https://cabargas.com/lajalauncher/es/", base: "../",
@@ -70,7 +72,7 @@ const es = {
   words: { glasses: "Vasos hoy", less: "Uno menos", more: "Uno más", year: "de {y} ya pasó", todo: ["Moverme", "Leer", "Llamar a alguien"], size: "Cambia el tamaño del widget, ahora {x} por {y}. Usa las flechas." },
   gone: "del año ya pasó", song: "Río lento", band: "Los Barcos de Papel", next: "Café con Ana",
   last: "Laja llega pronto a Google Play.", tell: "Avísame cuando salga", subject: "Avísame cuando salga Laja",
-  origin: "Se llama así por el Salto del Laja, una cascada en el sur de Chile.", privacy: "Privacidad (en inglés)", by: "Hecho por Felipe Cabargas", handle: "Cambiar tamaño",
+  origin: "Se llama así por el Salto del Laja, una cascada en el sur de Chile.", privacy: "Privacidad de la app (en inglés)", sitePrivacy: "Privacidad del sitio", cookies: "Cookies", by: "Hecho por Felipe Cabargas", handle: "Cambiar tamaño",
 };
 
 const fall = `<svg class="fall" aria-hidden="true"><path fill="none"/></svg>`;
@@ -149,8 +151,9 @@ function page(t) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${t.base}icon.svg" type="image/svg+xml">
   <link rel="preload" href="${t.base}fonts/laja-narrow-medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${t.base}laja.css">
-${t.lang === "en" ? `  <script>try{var q=new URLSearchParams(location.search).get("lang"),k=q||localStorage.getItem("laja-lang")||(/^es/i.test(navigator.language)?"es":"en");if(k==="es")location.replace("es/"+location.hash)}catch(e){}</script>\n` : ""}</head>
+  <link rel="stylesheet" href="${t.base}laja.css?v=${version}">
+${t.lang === "en" ? `  <script>try{var q=new URLSearchParams(location.search).get("lang"),k=q||localStorage.getItem("laja-lang")||(/^es/i.test(navigator.language)?"es":"en");if(k==="es")location.replace("es/"+location.hash)}catch(e){}</script>\n` : ""}  <script src="/js/analytics.js?v=${version}" data-ga="G-LCHNL5N7R4" defer></script>
+</head>
 <body>
 
 <header class="hero">
@@ -179,14 +182,14 @@ ${order.map((k) => `
   ${fall}
   <p class="last">${t.last}</p>
   <a class="tell" href="mailto:apps@cabargas.com?subject=${encodeURIComponent(t.subject)}">${t.tell}</a>
-  <div class="fine"><p>${t.origin}</p><nav><a href="/laja/privacy.html">${t.privacy}</a><a href="mailto:apps@cabargas.com">apps@cabargas.com</a><a href="/">${t.by}</a></nav></div>
+  <div class="fine"><p>${t.origin}</p><nav><a href="/laja/privacy.html">${t.privacy}</a><a href="/privacy${t.lang === "es" ? "?lang=es" : ""}">${t.sitePrivacy}</a><a href="#" data-consent-settings>${t.cookies}</a><a href="mailto:apps@cabargas.com">apps@cabargas.com</a><a href="/">${t.by}</a></nav></div>
 </footer>
 
 <div class="index" aria-hidden="true"><ol>${order.map((k) => `<li><b>${letter(k)}</b><span>${t.names[k]}</span></li>`).join("")}</ol></div>
 <nav class="rail" aria-label="${t.alphabet}"><svg><path/></svg>${order.map((k, i) => `<a href="#${k}" style="top:${((i + 0.5) / order.length * 100).toFixed(2)}%" aria-label="${t.names[k]}">${letter(k)}</a>`).join("")}<span class="bubble" aria-hidden="true"></span></nav>
 
 <script type="application/json" id="words">${JSON.stringify(t.words)}</script>
-<script src="${t.base}laja.js"></script>
+<script src="${t.base}laja.js?v=${version}"></script>
 </body>
 </html>
 `;

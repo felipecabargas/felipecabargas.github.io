@@ -66,3 +66,7 @@ The `<!-- ARTICLES START --> ... <!-- ARTICLES END -->` block in `index.html` is
 ### `originalLang` flag
 
 Set `originalLang: es` in `en.md` when the article was originally written in Spanish (e.g., `product-teams-losing-the-ai-race`). This causes the English article page to show "Originally written in Spanish. English translation by AI." and suppresses the notice on the Spanish side.
+
+### Laja Launcher site (`/lajalauncher/`)
+
+`lajalauncher/index.html` and `lajalauncher/es/index.html` are generated. Edit the words in `scripts/build-laja.js` and run `node scripts/build-laja.js`, then commit the result; CI doesn't build them. The page is an A–Z list, so each language has its own order. Run the script after changing `laja.css`, `laja.js` or `js/analytics.js` too, because it updates their `?v=` hash. `laja/privacy.html` is the Android app's own privacy policy, and the app links to it, so keep that address.
