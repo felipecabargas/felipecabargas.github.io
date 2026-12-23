@@ -23,14 +23,17 @@ const en = {
   title: "Laja, the superuser’s minimalist launcher", desc: "An Android home screen that’s one clean list, with nearly everything about it yours to change.",
   tag: "The superuser’s minimalist launcher", soon: "Coming to Google Play", alphabet: "Alphabet. Slide to jump to a letter.",
   apps: { phone: "Phone", messages: "Messages", mail: "Mail", maps: "Maps", music: "Music", calendar: "Calendar", photos: "Photos", notes: "Notes" },
-  names: { alphabet: "Alphabet", describe: "Describe", fade: "Fade", foldables: "Foldables", icons: "Icons", nothing: "Nothing", price: "Price", root: "Root", widgets: "Widgets" },
+  names: { alphabet: "Alphabet", describe: "Describe", fade: "Fade", foldables: "Foldables", icons: "Icons", nothing: "Nothing", price: "Price", root: "Root", pairs: "Side by side", tabletop: "Tabletop", widgets: "Widgets" },
   say: {
     alphabet: ["Every app you have is one slide away. Put your thumb on the edge and run it along the letters. Your apps follow. Stop, and tap the one you want.", "This page works the same way. Try the edge."],
     shot: "Laja’s app list with the alphabet bending around a finger at the letter M",
     describe: ["Need a widget nobody makes? Say what it should do."],
     describeNote: "Laja builds it with the AI model inside your phone, so what you type stays there. Your phone needs to support that model. If it doesn’t, there are ready-made widgets.",
     fade: ["Your wallpaper, as loud or as quiet as you like. Set it once for light mode and once for dark."],
-    foldables: ["Unfold, and the list becomes two columns.", "Each screen can have its own setup. Two apps can share one row and open side by side. Stand it half open on a desk and it’s a clock."],
+    foldables: ["Unfold, and the list becomes two columns.", "Each screen can have its own setup, with different apps, widgets, icons and text size. Fold the phone and the other one is waiting."],
+    pairs: ["Some apps belong together. Put two in one row, tap it, and they open side by side."],
+    pairsNote: "Press and hold an app, then choose “Pair with another app”. You need Android 12L or newer.",
+    tabletop: ["Stand your phone half open on the table. The upright half is for looking: the time, what’s next and what’s playing. The flat half is for touching."],
     icons: ["Full color, one color, or no icons at all. Bring your own font, too."],
     nothing: ["That’s everything Laja adds to your home screen. No ads, no feed, no account."],
     price: ["Everything is free for 30 days. After that you buy it once, and that’s it. No subscription, and nothing is charged on its own.", "If you don’t buy it, your home screen locks, but you can still open your apps from it or switch to another launcher."],
@@ -44,21 +47,25 @@ const en = {
   words: { glasses: "Glasses today", less: "One less", more: "One more", year: "of {y} is gone", todo: ["Move", "Read", "Call someone"], size: "Resize the widget, now {x} by {y}. Use the arrow keys." },
   gone: "of the year is gone", song: "Slow River", band: "The Paper Boats", next: "Coffee with Ana",
   last: "Laja comes out on Google Play soon.", tell: "Tell me when it’s out", subject: "Tell me when Laja is out",
-  origin: "Named after Salto del Laja, a waterfall in southern Chile.", privacy: "App privacy", sitePrivacy: "Site privacy", cookies: "Cookie settings", by: "Made by Felipe Cabargas", handle: "Resize",
+  origin: "Named after Salto del Laja, a waterfall in southern Chile.", privacy: "App privacy", sitePrivacy: "Site privacy", cookies: "Cookie settings", by: "Made by Felipe Cabargas", handle: "Resize", swap: "Swap sides", bend: "Fold", play: "Play or pause", prev: "Previous", skip: "Next",
+  inbox: [["Ana", "Coffee at eleven?"], ["Tomás", "Photos from the falls"], ["Library", "Your book is ready"], ["Mom", "Call me when you can"]], day: [["09:30", "Stand-up"], ["11:00", "Coffee with Ana"], ["15:00", "Dentist"]],
 };
 const es = {
   lang: "es", url: "https://cabargas.com/lajalauncher/es/", base: "../",
   title: "Laja, el launcher minimalista para superusuarios", desc: "Una pantalla de inicio para Android que es una sola lista limpia, y casi todo en ella se puede cambiar.",
   tag: "El launcher minimalista para superusuarios", soon: "Pronto en Google Play", alphabet: "Abecedario. Desliza para saltar a una letra.",
   apps: { phone: "Teléfono", messages: "Mensajes", mail: "Correo", maps: "Mapas", music: "Música", calendar: "Calendario", photos: "Fotos", notes: "Notas" },
-  names: { alphabet: "Abecedario", describe: "Describe", fade: "Fondo", foldables: "Plegables", icons: "Íconos", nothing: "Nada", price: "Precio", root: "Root", widgets: "Widgets" },
+  names: { alphabet: "Abecedario", describe: "Describe", fade: "Fondo", foldables: "Plegables", icons: "Íconos", nothing: "Nada", price: "Precio", root: "Root", pairs: "Lado a lado", tabletop: "Sobremesa", widgets: "Widgets" },
   say: {
     alphabet: ["Todas tus apps están a un deslizamiento. Pon el pulgar en el borde y recorre las letras. Tus apps te siguen. Detente y toca la que buscas.", "Esta página funciona igual. Prueba el borde."],
     shot: "La lista de apps de Laja con el abecedario curvándose alrededor del dedo en la letra M",
     describe: ["¿Necesitas un widget que nadie hace? Di qué debería hacer."],
     describeNote: "Laja lo crea con el modelo de IA que vive en tu teléfono, así que lo que escribes no sale de ahí. Tu teléfono tiene que ser compatible con ese modelo. Si no lo es, hay widgets ya hechos.",
     fade: ["Tu fondo de pantalla, tan intenso o tan discreto como quieras. Lo ajustas una vez para el modo claro y otra para el oscuro."],
-    foldables: ["Abres el teléfono y la lista pasa a dos columnas.", "Cada pantalla puede tener su propia configuración. Dos apps pueden compartir una fila y abrirse lado a lado. Déjalo a medio abrir sobre el escritorio y es un reloj."],
+    foldables: ["Abres el teléfono y la lista pasa a dos columnas.", "Cada pantalla puede tener su propia configuración, con otras apps, widgets, íconos y tamaño de texto. Cierras el teléfono y la otra te espera."],
+    pairs: ["Hay apps que van juntas. Pon dos en una fila, tócala y se abren lado a lado."],
+    pairsNote: "Mantén presionada una app y elige “Pair with another app”. Necesitas Android 12L o posterior.",
+    tabletop: ["Deja el teléfono a medio abrir sobre la mesa. La mitad de arriba es para mirar: la hora, lo que viene y lo que suena. La de abajo es para tocar."],
     icons: ["A todo color, de un solo color o sin íconos. También puedes usar tu propia tipografía."],
     nothing: ["Es todo lo que Laja agrega a tu pantalla de inicio. Sin anuncios, sin noticias, sin cuenta."],
     price: ["Todo es gratis por 30 días. Después lo compras una vez y listo. No es una suscripción y nada se cobra solo.", "Si no lo compras, la pantalla de inicio se bloquea, pero igual puedes abrir tus apps desde ahí o cambiar a otro launcher."],
@@ -72,7 +79,8 @@ const es = {
   words: { glasses: "Vasos hoy", less: "Uno menos", more: "Uno más", year: "de {y} ya pasó", todo: ["Moverme", "Leer", "Llamar a alguien"], size: "Cambia el tamaño del widget, ahora {x} por {y}. Usa las flechas." },
   gone: "del año ya pasó", song: "Río lento", band: "Los Barcos de Papel", next: "Café con Ana",
   last: "Laja llega pronto a Google Play.", tell: "Avísame cuando salga", subject: "Avísame cuando salga Laja",
-  origin: "Se llama así por el Salto del Laja, una cascada en el sur de Chile.", privacy: "Privacidad de la app (en inglés)", sitePrivacy: "Privacidad del sitio", cookies: "Cookies", by: "Hecho por Felipe Cabargas", handle: "Cambiar tamaño",
+  origin: "Se llama así por el Salto del Laja, una cascada en el sur de Chile.", privacy: "Privacidad de la app (en inglés)", sitePrivacy: "Privacidad del sitio", cookies: "Cookies", by: "Hecho por Felipe Cabargas", handle: "Cambiar tamaño", swap: "Cambiar de lado", bend: "Doblar", play: "Reproducir o pausar", prev: "Anterior", skip: "Siguiente",
+  inbox: [["Ana", "¿Café a las once?"], ["Tomás", "Fotos del salto"], ["Biblioteca", "Tu libro está listo"], ["Mamá", "Llámame cuando puedas"]], day: [["09:30", "Reunión"], ["11:00", "Café con Ana"], ["15:00", "Dentista"]],
 };
 
 const fall = `<svg class="fall" aria-hidden="true"><path fill="none"/></svg>`;
@@ -120,6 +128,22 @@ const bodies = {
     ${say(t.say.price)}
     <p class="quiet">${t.say.priceNote}</p>`,
   root: (t) => say(t.say.root),
+  pairs: (t) => `${say(t.say.pairs)}
+    <button class="duo" type="button" aria-expanded="false" aria-controls="split"><span class="pair">${glyph("mail")}${glyph("calendar")}</span><span>${t.apps.mail} + ${t.apps.calendar}</span></button>
+    <div class="split" id="split">
+      <div class="half"><h3>${t.apps.mail}</h3><ul>${t.inbox.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div>
+      <div class="half day"><h3>${t.apps.calendar}</h3><ul>${t.day.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div>
+    </div>
+    <p class="quiet"><button class="swap" type="button">${t.swap}</button></p>
+    <p class="quiet">${t.say.pairsNote}</p>`,
+  tabletop: (t) => `${say(t.say.tabletop)}
+    <div class="table"><div class="stand" style="--bend:1">
+      <div class="up"><div><b class="time"></b><span class="date"></span><em>11:00 ${t.next}</em></div><span class="song"></span></div>
+      <div class="flat"><p><strong>${t.song}</strong>${t.band}</p><div class="track"><i></i></div>
+        <div class="keys"><button type="button" aria-label="${t.prev}"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button><button type="button" class="go" aria-label="${t.play}"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><button type="button" aria-label="${t.skip}"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button></div>
+        <div class="dock" aria-hidden="true">${["phone", "messages", "mail", "maps", "calendar", "photos"].map(glyph).join("")}</div></div>
+    </div></div>
+    <label class="unfold">${t.bend}<input id="bend" type="range" min="0" max="100" value="100"></label>`,
   widgets: (t) => `${say(t.say.widgets)}
     <div class="grid">
       <div class="w you"><div><b id="gone"></b><small>${t.gone}</small></div>${ring}<button class="grip" type="button" aria-label="${t.words.size.replace("{x}", 2).replace("{y}", 2)}"></button></div>

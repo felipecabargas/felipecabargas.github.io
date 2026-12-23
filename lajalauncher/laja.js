@@ -12,9 +12,9 @@
   // ── Clock ──
   (function tick() {
     var now = new Date();
-    $("#time").textContent = now.toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit", hour12: false });
+    $$("#time, .up .time").forEach(function (el) { el.textContent = now.toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit", hour12: false }); });
     var day = now.toLocaleDateString(lang === "en" ? "en-GB" : lang, { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
-    $("#date").textContent = day.charAt(0).toUpperCase() + day.slice(1);
+    $$("#date, .up .date").forEach(function (el) { el.textContent = day.charAt(0).toUpperCase() + day.slice(1); });
     setTimeout(tick, 60000 - now % 60000);
   })();
 
@@ -162,7 +162,7 @@
     if (at !== current) { current = at; links.forEach(function (a, n) { if (n === at) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
   }
   var queued = false;
-  function scrolled() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; spill(); where(); unfold(); }); } }
+  function scrolled() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; spill(); where(); unfold(); stand(); }); } }
   addEventListener("scroll", scrolled, { passive: true });
   addEventListener("resize", function () { shape(); scrolled(); });
 
@@ -203,6 +203,35 @@
     var box = phone.getBoundingClientRect(), v = clamp((innerHeight * .92 - box.top) / (innerHeight * .62), 0, 1);
     v = still ? 1 : v * v * (3 - 2 * v); crease.value = v * 100; open(v);
   }
+
+  // ── Side by side: opens when it comes into view, then on every tap ──
+  var duo = $(".duo"), split = $(".split");
+  function pair(open) { split.classList.toggle("open", open); duo.setAttribute("aria-expanded", open); }
+  duo.addEventListener("click", function () { pair(!split.classList.contains("open")); });
+  $(".swap").addEventListener("click", function () {
+    pair(false);
+    setTimeout(function () {
+      split.classList.toggle("swapped");
+      var icons = $(".pair", duo), names = duo.lastElementChild;
+      icons.appendChild(icons.firstElementChild); names.textContent = names.textContent.split(" + ").reverse().join(" + ");
+      setTimeout(function () { pair(true); }, 60);
+    }, still ? 0 : 450);
+  });
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); pair(true); } }, { threshold: .5 }).observe(split);
+
+  // ── Tabletop: folds as it comes into view, or by hand ──
+  var phoneOnTable = $(".stand"), bender = $("#bend"), bent = false;
+  bender.addEventListener("input", function () { bent = true; phoneOnTable.style.setProperty("--bend", bender.value / 100); });
+  function stand() {
+    if (bent) return;
+    var v = clamp((innerHeight * .9 - $(".table").getBoundingClientRect().top) / (innerHeight * .55), 0, 1);
+    v = still ? 1 : v * v * (3 - 2 * v); bender.value = v * 100; phoneOnTable.style.setProperty("--bend", v);
+  }
+  var keys = $$(".keys button"), track = $(".track i"), played = 37, playing = true;
+  var icon = { pause: "M6 4h4v16H6zm8 0h4v16h-4z", play: "M7 4v16l13-8z" };
+  keys[0].onclick = function () { played = 0; }; keys[2].onclick = function () { played = 0; };
+  keys[1].onclick = function () { playing = !playing; $("path", keys[1]).setAttribute("d", playing ? icon.pause : icon.play); };
+  setInterval(function () { if (playing && !still) played = (played + .12) % 100; track.style.width = played + "%"; }, 250);
 
   // ── Icons ──
   var look = $(".look");

@@ -123,6 +123,30 @@ input[type=range]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0
 /* R */
 #root { --bg: var(--night); --ink: var(--foam); --hot: var(--mint); min-height: 78svh; }
 
+/* S: a pair, and what it opens */
+#pairs { --bg: #f2a3bd; --ink: #35091d; --hot: #8d1546; }
+.duo { display: flex; align-items: center; gap: .35em; margin-top: clamp(1.5rem, 5vh, 3rem); font-size: clamp(2rem, 6.4vw, 5.75rem); line-height: 1.1; letter-spacing: -.02em; text-align: left; }
+.duo .pair { width: 1.12em; height: 1.12em; } .duo .pair svg { background: var(--c); fill: #fff; border-radius: 28%; padding: .14em; } .duo .pair svg + svg { box-shadow: 0 0 0 .04em var(--bg); }
+.duo:hover span:last-child { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 62rem; height: clamp(17rem, 40vh, 24rem); margin-top: clamp(1.5rem, 4vh, 2.5rem); overflow: hidden; border-radius: 2rem; }
+.half { background: #fff6f3; border-radius: 1rem; padding: clamp(1rem, 2.4vw, 2rem); overflow: hidden; transform: translateX(-104%); transition: transform .7s cubic-bezier(.2, .85, .2, 1); }
+.half.day { background: #35091d; color: #ffe9ef; transform: translateX(104%); } .split.open .half { transform: none; } .split.swapped .half:first-child { order: 2; transform: translateX(104%); } .split.swapped .half.day { transform: translateX(-104%); } .split.swapped.open .half { transform: none; }
+.half h3 { font: 300 clamp(2rem, 4vw, 3.4rem)/1 "Laja Narrow"; margin-bottom: 1.1rem; } .half ul { list-style: none; padding: 0; display: grid; gap: .8rem; font-size: clamp(.95rem, 1.3vw, 1.125rem); line-height: 1.3; } .half b { display: block; font-weight: 600; }
+.swap { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; font-weight: 600; font-size: 1.125rem; padding: .3rem 0; }
+
+/* T: the phone standing on the table. The upright half looks at you and the other lies flat. */
+#tabletop { --bg: #f0c140; --ink: #2a1f02; --hot: #7a5200; overflow: clip; }
+.table { perspective: 1400px; perspective-origin: 50% 20%; margin: clamp(2rem, 6vh, 4rem) auto 0; --u: min(42rem, 100%); width: var(--u); font-size: clamp(.5rem, .95vw, .82rem); }
+.stand { transform-style: preserve-3d; color: var(--foam); }
+.up, .flat { background: #123233; height: 27em; padding: 2.6em 3em; overflow: hidden; backface-visibility: hidden; }
+.up { border-radius: 2.4em 2.4em 0 0; background: linear-gradient(#1c4247, #123233); transform-origin: 50% 100%; transform: rotateX(calc(var(--bend) * 7deg)); display: flex; justify-content: space-between; align-items: center; gap: 2em; }
+.up b { display: block; font: 300 12.5em/.86 "Laja Narrow"; } .up span.date { display: block; font-size: 1.75em; margin-top: .5em; } .up em { display: block; font-style: normal; font-size: 1.5em; color: var(--mint); margin-top: .3em; } .up .song { width: min(17em, 36%); } .up > div { min-width: 0; } @media (max-width: 40rem) { .up { padding: 2em 2.2em; gap: 1.4em; } .up b { font-size: 10.5em; } }
+.flat { border-radius: 0 0 2.4em 2.4em; background: linear-gradient(#0c2526, #17393b); transform-origin: 50% 0; transform: rotateX(calc(var(--bend) * 56deg)); display: grid; justify-items: center; align-content: space-between; box-shadow: 0 calc(var(--bend) * 2.2em) 0 #c99a1f; }
+.flat p { text-align: center; font-size: 1.35em; line-height: 1.3; } .flat strong { display: block; font-size: 1.5em; font-weight: 500; }
+.track { width: 74%; height: .5em; border-radius: 1em; background: #2f5456; overflow: hidden; } .track i { display: block; height: 100%; width: 37%; background: var(--mint); border-radius: 1em; }
+.keys { display: flex; gap: 3em; align-items: center; } .keys button { width: 5em; height: 5em; display: grid; place-items: center; border-radius: 50%; } .keys svg { width: 2.8em; fill: var(--foam); } .keys .go { background: var(--mint); width: 6em; height: 6em; } .keys .go svg { fill: var(--deep); }
+.dock { display: flex; gap: 1.8em; } .dock svg { width: 3.8em; height: 3.8em; border-radius: 28%; background: var(--c); fill: #fff; padding: .75em; }
+
 /* W */
 #widgets { --bg: #2c2044; --ink: #f7efe9; --hot: #f0a868; }
 .grid { --cell: clamp(4.4rem, 11.5vw, 9.5rem); display: grid; grid-template-columns: repeat(4, var(--cell)); grid-auto-rows: var(--cell); grid-auto-flow: dense; gap: .75rem; margin-top: clamp(2.5rem, 7vh, 5rem); user-select: none; -webkit-user-select: none; }

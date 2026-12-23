@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/laja-narrow-medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="laja.css?v=74b630a2">
+  <link rel="stylesheet" href="laja.css?v=434a9c8c">
   <script>try{var q=new URLSearchParams(location.search).get("lang"),k=q||localStorage.getItem("laja-lang")||(/^es/i.test(navigator.language)?"es":"en");if(k==="es")location.replace("es/"+location.hash)}catch(e){}</script>
-  <script src="/js/analytics.js?v=74b630a2" data-ga="G-LCHNL5N7R4" defer></script>
+  <script src="/js/analytics.js?v=434a9c8c" data-ga="G-LCHNL5N7R4" defer></script>
 </head>
 <body>
 
@@ -83,7 +83,7 @@
     <div class="bench">
       <div>
         <p class="say">Unfold, and the list becomes two columns.</p>
-    <p class="say">Each screen can have its own setup. Two apps can share one row and open side by side. Stand it half open on a desk and it’s a clock.</p>
+    <p class="say">Each screen can have its own setup, with different apps, widgets, icons and text size. Fold the phone and the other one is waiting.</p>
         <label class="unfold">Unfold<input id="crease" type="range" min="0" max="100" value="100"></label>
       </div>
       <div class="stage" aria-hidden="true"><div class="phone" style="--open:1">
@@ -140,6 +140,38 @@
   </div>
 </section>
 
+<section class="entry" id="pairs">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">S</div>
+  <h2>Side by side</h2>
+  <div class="body">
+    <p class="say">Some apps belong together. Put two in one row, tap it, and they open side by side.</p>
+    <button class="duo" type="button" aria-expanded="false" aria-controls="split"><span class="pair"><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><svg viewBox="0 0 24 24" style="--c:#D9534A" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></span><span>Mail + Calendar</span></button>
+    <div class="split" id="split">
+      <div class="half"><h3>Mail</h3><ul><li><b>Ana</b>Coffee at eleven?</li><li><b>Tomás</b>Photos from the falls</li><li><b>Library</b>Your book is ready</li><li><b>Mom</b>Call me when you can</li></ul></div>
+      <div class="half day"><h3>Calendar</h3><ul><li><b>09:30</b>Stand-up</li><li><b>11:00</b>Coffee with Ana</li><li><b>15:00</b>Dentist</li></ul></div>
+    </div>
+    <p class="quiet"><button class="swap" type="button">Swap sides</button></p>
+    <p class="quiet">Press and hold an app, then choose “Pair with another app”. You need Android 12L or newer.</p>
+  </div>
+</section>
+
+<section class="entry" id="tabletop">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">T</div>
+  <h2>Tabletop</h2>
+  <div class="body">
+    <p class="say">Stand your phone half open on the table. The upright half is for looking: the time, what’s next and what’s playing. The flat half is for touching.</p>
+    <div class="table"><div class="stand" style="--bend:1">
+      <div class="up"><div><b class="time"></b><span class="date"></span><em>11:00 Coffee with Ana</em></div><span class="song"></span></div>
+      <div class="flat"><p><strong>Slow River</strong>The Paper Boats</p><div class="track"><i></i></div>
+        <div class="keys"><button type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button><button type="button" class="go" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button></div>
+        <div class="dock" aria-hidden="true"><svg viewBox="0 0 24 24" style="--c:#2FA35A" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg><svg viewBox="0 0 24 24" style="--c:#3D7BE0" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><svg viewBox="0 0 24 24" style="--c:#2E9E6B" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><svg viewBox="0 0 24 24" style="--c:#D9534A" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg><svg viewBox="0 0 24 24" style="--c:#7A56C4" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div></div>
+    </div></div>
+    <label class="unfold">Fold<input id="bend" type="range" min="0" max="100" value="100"></label>
+  </div>
+</section>
+
 <section class="entry" id="widgets">
   <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
   <div class="letter" aria-hidden="true">W</div>
@@ -163,10 +195,10 @@
   <div class="fine"><p>Named after Salto del Laja, a waterfall in southern Chile.</p><nav><a href="/laja/privacy.html">App privacy</a><a href="/privacy">Site privacy</a><a href="#" data-consent-settings>Cookie settings</a><a href="mailto:apps@cabargas.com">apps@cabargas.com</a><a href="/">Made by Felipe Cabargas</a></nav></div>
 </footer>
 
-<div class="index" aria-hidden="true"><ol><li><b>A</b><span>Alphabet</span></li><li><b>D</b><span>Describe</span></li><li><b>F</b><span>Fade</span></li><li><b>F</b><span>Foldables</span></li><li><b>I</b><span>Icons</span></li><li><b>N</b><span>Nothing</span></li><li><b>P</b><span>Price</span></li><li><b>R</b><span>Root</span></li><li><b>W</b><span>Widgets</span></li></ol></div>
-<nav class="rail" aria-label="Alphabet. Slide to jump to a letter."><svg><path/></svg><a href="#alphabet" style="top:5.56%" aria-label="Alphabet">A</a><a href="#describe" style="top:16.67%" aria-label="Describe">D</a><a href="#fade" style="top:27.78%" aria-label="Fade">F</a><a href="#foldables" style="top:38.89%" aria-label="Foldables">F</a><a href="#icons" style="top:50.00%" aria-label="Icons">I</a><a href="#nothing" style="top:61.11%" aria-label="Nothing">N</a><a href="#price" style="top:72.22%" aria-label="Price">P</a><a href="#root" style="top:83.33%" aria-label="Root">R</a><a href="#widgets" style="top:94.44%" aria-label="Widgets">W</a><span class="bubble" aria-hidden="true"></span></nav>
+<div class="index" aria-hidden="true"><ol><li><b>A</b><span>Alphabet</span></li><li><b>D</b><span>Describe</span></li><li><b>F</b><span>Fade</span></li><li><b>F</b><span>Foldables</span></li><li><b>I</b><span>Icons</span></li><li><b>N</b><span>Nothing</span></li><li><b>P</b><span>Price</span></li><li><b>R</b><span>Root</span></li><li><b>S</b><span>Side by side</span></li><li><b>T</b><span>Tabletop</span></li><li><b>W</b><span>Widgets</span></li></ol></div>
+<nav class="rail" aria-label="Alphabet. Slide to jump to a letter."><svg><path/></svg><a href="#alphabet" style="top:4.55%" aria-label="Alphabet">A</a><a href="#describe" style="top:13.64%" aria-label="Describe">D</a><a href="#fade" style="top:22.73%" aria-label="Fade">F</a><a href="#foldables" style="top:31.82%" aria-label="Foldables">F</a><a href="#icons" style="top:40.91%" aria-label="Icons">I</a><a href="#nothing" style="top:50.00%" aria-label="Nothing">N</a><a href="#price" style="top:59.09%" aria-label="Price">P</a><a href="#root" style="top:68.18%" aria-label="Root">R</a><a href="#pairs" style="top:77.27%" aria-label="Side by side">S</a><a href="#tabletop" style="top:86.36%" aria-label="Tabletop">T</a><a href="#widgets" style="top:95.45%" aria-label="Widgets">W</a><span class="bubble" aria-hidden="true"></span></nav>
 
 <script type="application/json" id="words">{"glasses":"Glasses today","less":"One less","more":"One more","year":"of {y} is gone","todo":["Move","Read","Call someone"],"size":"Resize the widget, now {x} by {y}. Use the arrow keys."}</script>
-<script src="laja.js?v=74b630a2"></script>
+<script src="laja.js?v=434a9c8c"></script>
 </body>
 </html>
