@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laja, el launcher minimalista para superusuarios</title>
+  <meta name="description" content="Una pantalla de inicio para Android que es una sola lista limpia, y casi todo en ella se puede cambiar.">
+  <meta name="theme-color" content="#0e3b3a">
+  <link rel="canonical" href="https://cabargas.com/lajalauncher/es/">
+  <link rel="alternate" hreflang="en" href="https://cabargas.com/lajalauncher/">
+  <link rel="alternate" hreflang="es" href="https://cabargas.com/lajalauncher/es/">
+  <meta property="og:title" content="Laja, el launcher minimalista para superusuarios">
+  <meta property="og:description" content="Una pantalla de inicio para Android que es una sola lista limpia, y casi todo en ella se puede cambiar.">
+  <meta property="og:image" content="https://cabargas.com/lajalauncher/img/share.png">
+  <meta property="og:url" content="https://cabargas.com/lajalauncher/es/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/laja-narrow-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../laja.css">
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <h1 class="sr">Laja</h1>
+  <div class="top">
+    <div class="clock"><span id="time"></span><small id="date"></small></div>
+    <nav class="langs" aria-label="Idioma"><a href="../" hreflang="en" lang="en">English</a><a href="./" hreflang="es" lang="es" aria-current="true">Español</a></nav>
+  </div>
+  <div class="line"><p>El launcher minimalista para superusuarios</p><p>Pronto en Google Play</p></div>
+</header>
+
+<main>
+
+<section class="entry" id="alphabet">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">A</div>
+  <h2>Abecedario</h2>
+  <div class="body">
+    <p class="say">Todas tus apps están a un deslizamiento. Pon el pulgar en el borde y recorre las letras. Tus apps te siguen. Detente y toca la que buscas.</p>
+    <p class="say">Esta página funciona igual. Prueba el borde.</p>
+    <img class="shot" src="../img/alphabet.webp" width="1080" height="1920" alt="La lista de apps de Laja con el abecedario curvándose alrededor del dedo en la letra M" loading="lazy">
+  </div>
+</section>
+
+<section class="entry" id="describe">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">D</div>
+  <h2>Describe</h2>
+  <div class="body">
+    <p class="say">¿Necesitas un widget que nadie hace? Di qué debería hacer.</p>
+    <div class="ask">
+      <div>
+        <p class="typed" aria-live="polite">Cuenta mis vasos de agua</p>
+        <div class="asks"><button type="button" data-make="water" aria-pressed="true">Cuenta mis vasos de agua</button><button type="button" data-make="year" aria-pressed="false">Cuánto del año ya pasó</button><button type="button" data-make="today" aria-pressed="false">Tres cosas para hacer hoy</button></div>
+      </div>
+      <div class="made"></div>
+    </div>
+    <p class="quiet">Laja lo crea con el modelo de IA que vive en tu teléfono, así que lo que escribes no sale de ahí. Tu teléfono tiene que ser compatible con ese modelo. Si no lo es, hay widgets ya hechos.</p>
+  </div>
+</section>
+
+<section class="entry" id="fade" data-mode="dark">
+  <svg class="hills" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3a3560"/><stop offset=".7" stop-color="#e39a6b"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h1000v1000H0z"/><path fill="#7a4a62" d="M0 520C160 470 260 610 430 580S700 440 1000 520V1000H0z"/><path fill="#4a3150" d="M0 700C180 640 300 640 470 720S800 800 1000 680V1000H0z"/><path fill="#271d38" d="M0 830C200 900 360 780 560 830S840 920 1000 850V1000H0z"/></svg><div class="veil"></div><svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">F</div>
+  <h2>Fondo</h2>
+  <div class="body">
+    <p class="say">Tu fondo de pantalla, tan intenso o tan discreto como quieras. Lo ajustas una vez para el modo claro y otra para el oscuro.</p>
+    <div class="dials">
+      <label><span>Claro</span><output>20%</output><input type="range" min="0" max="100" value="20" data-mode="light"></label>
+      <label><span>Oscuro</span><output>35%</output><input type="range" min="0" max="100" value="35" data-mode="dark"></label>
+    </div>
+  </div>
+</section>
+
+<section class="entry" id="icons">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">I</div>
+  <h2>Íconos</h2>
+  <div class="body">
+    <p class="say">A todo color, de un solo color o sin íconos. También puedes usar tu propia tipografía.</p>
+    <ul class="look" data-icons="color"><li><span class="i" style="--c:#2FA35A"><svg viewBox="0 0 24 24" style="--c:#2FA35A" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></span>Teléfono</li><li><span class="i" style="--c:#C2417C"><svg viewBox="0 0 24 24" style="--c:#C2417C" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>Música</li><li><span class="i" style="--c:#2E9E6B"><svg viewBox="0 0 24 24" style="--c:#2E9E6B" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>Mapas</li><li><span class="i" style="--c:#C79A22"><svg viewBox="0 0 24 24" style="--c:#C79A22" aria-hidden="true"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg></span>Notas</li></ul>
+    <div class="pick"><button type="button" data-icons="color" aria-pressed="true">Color</button><button type="button" data-icons="accent" aria-pressed="false">Acento</button><button type="button" data-icons="gray" aria-pressed="false">Gris</button><button type="button" data-icons="dot" aria-pressed="false">Punto</button><button type="button" data-icons="none" aria-pressed="false">Ninguno</button></div>
+    <div class="dials"><label><span>Tamaño del texto</span><output>100%</output><input id="size" type="range" min="80" max="150" value="100"></label></div>
+  </div>
+</section>
+
+<section class="entry" id="nothing">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">N</div>
+  <h2>Nada</h2>
+  <div class="body">
+    <p class="say">Es todo lo que Laja agrega a tu pantalla de inicio. Sin anuncios, sin noticias, sin cuenta.</p>
+  </div>
+</section>
+
+<section class="entry" id="foldables">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">P</div>
+  <h2>Plegables</h2>
+  <div class="body">
+    <div class="bench">
+      <div>
+        <p class="say">Abres el teléfono y la lista pasa a dos columnas.</p>
+    <p class="say">Cada pantalla puede tener su propia configuración. Dos apps pueden compartir una fila y abrirse lado a lado. Déjalo a medio abrir sobre el escritorio y es un reloj.</p>
+        <label class="unfold">Abrir<input id="crease" type="range" min="0" max="100" value="100"></label>
+      </div>
+      <div class="stage" aria-hidden="true"><div class="phone" style="--open:1">
+        <div class="pane left"><div class="big">9:41</div>Café con Ana<ul class="apps"><li><svg viewBox="0 0 24 24" style="--c:#2FA35A" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>Teléfono</li><li><svg viewBox="0 0 24 24" style="--c:#3D7BE0" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Mensajes</li><li><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Correo</li><li><svg viewBox="0 0 24 24" style="--c:#2E9E6B" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Mapas</li><li><svg viewBox="0 0 24 24" style="--c:#C2417C" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>Música</li></ul></div>
+        <div class="pane right">
+          <div class="tiles"><div><span>Vasos hoy</span><b>5/8</b></div><div><span>Río lento</span><b>▸</b></div></div>
+          <ul class="apps"><li><svg viewBox="0 0 24 24" style="--c:#D9534A" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>Calendario</li><li><svg viewBox="0 0 24 24" style="--c:#7A56C4" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>Fotos</li><li><span class="pair"><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><svg viewBox="0 0 24 24" style="--c:#D9534A" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></span>Correo + Calendario</li><li><svg viewBox="0 0 24 24" style="--c:#C79A22" aria-hidden="true"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg>Notas</li></ul>
+          <div class="cover"><div class="big">9:41</div>Café con Ana<ul class="apps"><li><svg viewBox="0 0 24 24" style="--c:#2FA35A" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>Teléfono</li><li><svg viewBox="0 0 24 24" style="--c:#3D7BE0" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Mensajes</li><li><svg viewBox="0 0 24 24" style="--c:#D8802A" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Correo</li><li><svg viewBox="0 0 24 24" style="--c:#2E9E6B" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Mapas</li><li><svg viewBox="0 0 24 24" style="--c:#C2417C" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>Música</li></ul></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="entry" id="price">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">P</div>
+  <h2>Precio</h2>
+  <div class="body">
+    <p class="cost"><sup>US$</sup>4,99</p>
+    <p class="say">Todo es gratis por 30 días. Después lo compras una vez y listo. No es una suscripción y nada se cobra solo.</p>
+    <p class="say">Si no lo compras, la pantalla de inicio se bloquea, pero igual puedes abrir tus apps desde ahí o cambiar a otro launcher.</p>
+    <p class="quiet">El precio en tu país puede ser distinto.</p>
+  </div>
+</section>
+
+<section class="entry" id="root">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">R</div>
+  <h2>Root</h2>
+  <div class="body">
+    <p class="say">No hace falta. Lo de “superusuario” es por ti, no por tu teléfono.</p>
+  </div>
+</section>
+
+<section class="entry" id="widgets">
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <div class="letter" aria-hidden="true">W</div>
+  <h2>Widgets</h2>
+  <div class="body">
+    <p class="say">Trae widgets de tus apps, mézclalos con los de Laja y dale a cada uno el tamaño que quieras. Arrastra la esquina.</p>
+    <div class="grid">
+      <div class="w you"><div><b id="gone"></b><small>del año ya pasó</small></div><svg viewBox="0 0 100 100"></svg><button class="grip" type="button" aria-label="Cambia el tamaño del widget, ahora 2 por 2. Usa las flechas."></button></div>
+      <div class="w"><div><b>5/8</b><small>Vasos hoy</small></div></div>
+      <div class="w"><div><b>11:00</b><small>Café con Ana</small></div></div>
+      <div class="w" style="--x:4"><span class="song"></span><div style="flex:1"><small style="font-weight:600">Río lento</small><small style="opacity:.75">Los Barcos de Papel</small></div><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="fall" aria-hidden="true"><path fill="none"/></svg>
+  <p class="last">Laja llega pronto a Google Play.</p>
+  <a class="tell" href="mailto:apps@cabargas.com?subject=Av%C3%ADsame%20cuando%20salga%20Laja">Avísame cuando salga</a>
+  <div class="fine"><p>Se llama así por el Salto del Laja, una cascada en el sur de Chile.</p><nav><a href="/laja/privacy.html">Privacidad (en inglés)</a><a href="mailto:apps@cabargas.com">apps@cabargas.com</a><a href="/">Hecho por Felipe Cabargas</a></nav></div>
+</footer>
+
+<div class="index" aria-hidden="true"><ol><li><b>A</b><span>Abecedario</span></li><li><b>D</b><span>Describe</span></li><li><b>F</b><span>Fondo</span></li><li><b>I</b><span>Íconos</span></li><li><b>N</b><span>Nada</span></li><li><b>P</b><span>Plegables</span></li><li><b>P</b><span>Precio</span></li><li><b>R</b><span>Root</span></li><li><b>W</b><span>Widgets</span></li></ol></div>
+<nav class="rail" aria-label="Abecedario. Desliza para saltar a una letra."><svg><path/></svg><a href="#alphabet" style="top:5.56%" aria-label="Abecedario">A</a><a href="#describe" style="top:16.67%" aria-label="Describe">D</a><a href="#fade" style="top:27.78%" aria-label="Fondo">F</a><a href="#icons" style="top:38.89%" aria-label="Íconos">I</a><a href="#nothing" style="top:50.00%" aria-label="Nada">N</a><a href="#foldables" style="top:61.11%" aria-label="Plegables">P</a><a href="#price" style="top:72.22%" aria-label="Precio">P</a><a href="#root" style="top:83.33%" aria-label="Root">R</a><a href="#widgets" style="top:94.44%" aria-label="Widgets">W</a><span class="bubble" aria-hidden="true"></span></nav>
+
+<script type="application/json" id="words">{"glasses":"Vasos hoy","less":"Uno menos","more":"Uno más","year":"de {y} ya pasó","todo":["Moverme","Leer","Llamar a alguien"],"size":"Cambia el tamaño del widget, ahora {x} por {y}. Usa las flechas."}</script>
+<script src="../laja.js"></script>
+</body>
+</html>

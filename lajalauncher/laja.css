@@ -1,0 +1,155 @@
+@font-face { font-family: "Laja Narrow"; src: url(fonts/laja-narrow-light.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Laja Narrow"; src: url(fonts/laja-narrow-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Laja Sans"; src: url(fonts/laja-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Laja Sans"; src: url(fonts/laja-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Laja Sans"; src: url(fonts/laja-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --deep: #0e3b3a; --foam: #f1f6f4; --mint: #7ec8bd; --night: #0b2a29;
+  --edge: clamp(1.25rem, 4.5vw, 4.5rem);
+  --rail: clamp(3.25rem, 7vw, 6.5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.5 "Laja Sans", system-ui, sans-serif; background: var(--deep); color: var(--foam); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Hero: the waterfall, and the clock every home screen has. */
+.hero { position: relative; height: 100svh; min-height: 34rem; background: var(--deep); overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.hero.plain h1 { position: absolute; inset: 0; width: auto; height: auto; clip-path: none; display: grid; place-items: center; font: 500 min(38vw, 60svh)/1 "Laja Narrow"; }
+.hero .top { position: absolute; inset: 1.5rem calc(var(--rail) + .5rem) auto var(--edge); display: flex; justify-content: space-between; align-items: flex-start; }
+.clock { font: 300 clamp(2.75rem, 6vw, 4.5rem)/.9 "Laja Narrow"; }
+.clock small { display: block; font: 500 .95rem/1.4 "Laja Sans"; margin-top: .6rem; white-space: nowrap; }
+.langs { display: flex; gap: 1rem; font-weight: 500; }
+.langs a { text-decoration: none; opacity: .6; padding: .25rem 0; }
+.langs a[aria-current] { opacity: 1; box-shadow: 0 2px 0 currentColor; }
+.hero .line { position: absolute; left: var(--edge); right: calc(var(--rail) + 1rem); bottom: clamp(1.75rem, 5vh, 3.5rem); display: flex; flex-wrap: wrap; gap: .75rem 3rem; justify-content: space-between; align-items: end; }
+.hero .line p:first-child { font-size: clamp(1.6rem, 3.3vw, 3rem); line-height: 1.08; font-weight: 500; max-width: 13em; letter-spacing: -.015em; text-wrap: balance; }
+
+/* One entry in the list. The letter always sits in the same place; everything else is the entry's own. */
+.entry { position: relative; min-height: 100svh; padding: clamp(8.5rem, 23vh, 14rem) calc(var(--rail) + 1rem) clamp(6rem, 16vh, 10rem) var(--edge); background: var(--bg); color: var(--ink); }
+.fall { position: absolute; inset: -1px 0 auto; width: 100%; height: 16rem; pointer-events: none; display: block; }
+.letter { font: 500 clamp(1.9rem, 3.2vw, 2.75rem)/1 "Laja Narrow"; color: var(--hot); }
+h2 { font: 300 clamp(4.5rem, 15.5vw, 15rem)/.86 "Laja Narrow"; letter-spacing: -.02em; margin: .08em 0 .22em -.03em; }
+.say { font-size: clamp(1.2rem, 1.75vw, 1.6rem); line-height: 1.36; max-width: 27em; text-wrap: pretty; }
+.say + .say { margin-top: 1em; }
+.quiet { font-size: 1rem; line-height: 1.45; max-width: 32em; margin-top: 1.5rem; opacity: .82; }
+
+/* A */
+#alphabet { --bg: var(--mint); --ink: var(--night); --hot: #0b5a55; overflow: clip; }
+#alphabet .shot { height: auto; position: absolute; right: calc(var(--rail) + 4vw); bottom: -7rem; width: clamp(15rem, 25vw, 24rem); border-radius: 2.25rem 2.25rem 0 0; display: block; }
+@media (max-width: 60rem) { #alphabet { padding-bottom: 0; } #alphabet .shot { position: static; width: min(17rem, 72%); margin: 3.5rem 0 -6rem auto; } }
+
+/* D */
+#describe { --bg: #b32743; --ink: #fff3f1; --hot: #ffc2b8; }
+.ask { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 1fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(2.5rem, 7vh, 5rem); }
+.typed { font-size: clamp(1.9rem, 4.1vw, 4rem); line-height: 1.08; font-weight: 500; letter-spacing: -.02em; min-height: 3.3em; text-wrap: balance; }
+.typed::after { content: ""; display: inline-block; width: .07em; height: .95em; background: var(--hot); margin-left: .08em; vertical-align: -.12em; animation: blink 1.1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.asks { display: grid; gap: .35rem; justify-items: start; margin-top: 1.75rem; }
+.asks button { text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; padding: .3rem 0; }
+.asks button[aria-pressed=true] { text-decoration-thickness: 3px; font-weight: 600; }
+.made { background: #2b0d15; border-radius: 2.2rem; padding: 2rem; min-height: 15rem; display: grid; align-content: center; }
+.made .n { font: 300 6.5rem/.85 "Laja Narrow"; } .made .n i { font-style: normal; opacity: .55; font-size: .55em; }
+.made .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.made .pm { display: flex; gap: .6rem; } .made .pm button { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #54222f; font-size: 1.7rem; line-height: 1; } .made .pm button:last-child { background: #ffc2b8; color: #2b0d15; }
+.bars { display: grid; grid-auto-flow: column; gap: .35rem; margin-top: 1.4rem; } .bars i { height: .5rem; border-radius: 1rem; background: #54222f; } .bars i.on { background: #ffc2b8; }
+.ring { width: 8.5rem; height: 8.5rem; transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 9; stroke: #54222f; } .ring circle + circle { stroke: #ffc2b8; stroke-linecap: round; }
+.made label { display: flex; gap: .9rem; align-items: center; font-size: 1.35rem; padding: .5rem 0; cursor: pointer; } .made input { appearance: none; width: 1.7rem; height: 1.7rem; border: 2px solid #ffc2b8; border-radius: 50%; cursor: pointer; } .made input:checked { background: #ffc2b8; box-shadow: inset 0 0 0 5px #2b0d15; } .made input:checked + span { opacity: .55; text-decoration: line-through; }
+@media (max-width: 52rem) { .ask { grid-template-columns: minmax(0, 1fr); } .typed { min-height: 2.3em; } }
+
+/* F: the section is the wallpaper. */
+#fade { --bg: #3a3560; --hot: currentColor; --ink: #fbf3ee; transition: color .35s; overflow: clip; }
+#fade[data-mode=light] { --ink: #1b1424; }
+#fade > svg.hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+#fade .veil { position: absolute; inset: 0; background: #17101f; opacity: var(--amount, .35); }
+#fade[data-mode=light] .veil { background: #f7f1ec; }
+#fade > :not(.hills, .veil, .fall) { position: relative; }
+.dials { display: grid; gap: 1.5rem; max-width: 34rem; margin-top: clamp(2.5rem, 8vh, 6rem); }
+.dials label { display: grid; grid-template-columns: 1fr auto; font-size: 1.35rem; font-weight: 500; cursor: pointer; }
+input[type=range] { grid-column: 1 / -1; appearance: none; width: 100%; height: 2.75rem; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: currentColor; }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 4px; background: currentColor; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; margin-top: calc(2px - .875rem); border-radius: 50%; background: currentColor; }
+input[type=range]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 50%; background: currentColor; }
+
+/* Foldables */
+#foldables { --bg: #e08a2e; --ink: #2a1504; --hot: #7a2f05; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; }
+.stage { perspective: 1500px; width: calc(2 * var(--w)); --w: clamp(9.2rem, 19vw, 17rem); justify-self: end; margin-top: clamp(-19rem, -17vw, -9rem); }
+.phone { position: relative; width: var(--w); height: calc(var(--w) * 2); margin-left: calc(var(--w) * (.5 + .5 * var(--open))); transform-style: preserve-3d; font-size: calc(var(--w) / 15.5); }
+.pane { position: absolute; inset: 0; background: linear-gradient(#27484f, #123233); color: var(--foam); border-radius: 0 1.7em 1.7em 0; padding: 1.7em 1.3em; overflow: hidden; }
+.pane.left { border-radius: 1.7em 0 0 1.7em; transform-origin: 100% 50%; transform: translateX(-100%) rotateY(calc((1 - var(--open)) * 180deg)); backface-visibility: hidden; }
+.pane.right { border-radius: calc((1 - var(--open)) * 1.7em) 1.7em 1.7em calc((1 - var(--open)) * 1.7em); }
+.pane .big { font: 300 4.6em/.9 "Laja Narrow"; }
+.apps { list-style: none; padding: 0; position: absolute; left: 1.3em; right: 1em; bottom: 1.5em; display: grid; gap: .72em; }
+.apps li { display: flex; align-items: center; gap: .7em; font-size: 1.02em; white-space: nowrap; }
+.apps svg, .pair { width: 2.1em; height: 2.1em; flex: none; } .apps svg { border-radius: 30%; background: var(--c); fill: #fff; padding: .43em; }
+.pair { position: relative; } .pair svg { position: absolute; width: 66%; height: 66%; padding: .28em; } .pair svg + svg { right: 0; bottom: 0; }
+.tiles { display: grid; gap: .6em; } .tiles div { background: #1b3334; border-radius: 1.3em; padding: 1em; font-size: 1em; display: flex; align-items: center; justify-content: space-between; } .tiles b { font: 300 2.2em/1 "Laja Narrow"; }
+.cover { position: absolute; inset: 0; padding: inherit; background: inherit; opacity: calc((.6 - var(--open)) * 8); pointer-events: none; }
+.unfold { margin-top: 2rem; max-width: 22rem; display: block; font-weight: 500; }
+@media (max-width: 60rem) { .bench { grid-template-columns: minmax(0, 1fr); } .stage { justify-self: center; margin-top: 0; --w: min(37vw, 15rem); } }
+
+/* I */
+#icons { --bg: #1f4ea8; --ink: #f3f6ff; --hot: #ffd27a; }
+.look { list-style: none; padding: 0; margin: clamp(2rem, 6vh, 4rem) 0; display: grid; gap: .16em; font-size: calc(clamp(2.6rem, 8.2vw, 7.5rem) * var(--size, 1)); line-height: 1.08; letter-spacing: -.02em; overflow: hidden; }
+.look li { display: flex; align-items: center; gap: .3em; white-space: nowrap; }
+.look span.i { width: .92em; height: .92em; flex: none; border-radius: 27%; background: var(--c); display: grid; place-items: center; transition: background .25s, width .25s, border-radius .25s; }
+.look svg { width: 58%; fill: #fff; transition: fill .25s; }
+.look[data-icons=accent] .i { background: #ffd27a; } .look[data-icons=accent] svg { fill: #1f3a75; }
+.look[data-icons=gray] .i { background: #c5cbd8; } .look[data-icons=gray] svg { fill: #323a4b; }
+.look[data-icons=dot] .i { width: .2em; height: .2em; border-radius: 50%; background: #ffd27a; } .look[data-icons=dot] svg { display: none; }
+.look[data-icons=none] .i { display: none; }
+.pick { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: 1.35rem; font-weight: 500; border: 0; padding: 0; }
+.pick button { padding: .3rem 0; opacity: .72; } .pick button[aria-pressed=true] { opacity: 1; box-shadow: 0 3px 0 var(--hot); }
+#icons .dials { margin-top: 2rem; }
+
+/* N: the entry that isn't there. */
+#nothing { --bg: var(--foam); --ink: var(--night); --hot: #0b5a55; display: flex; flex-direction: column; }
+#nothing .say { margin-top: auto; }
+
+/* P */
+#price { --bg: #6f9a3e; --ink: #12200a; --hot: #22400c; }
+#price h2 { margin-bottom: .06em; } .cost { font: 300 clamp(6rem, 29vw, 30rem)/.8 "Laja Narrow"; letter-spacing: -.03em; margin: 0 0 .2em -.02em; white-space: nowrap; }
+.cost sup { font-size: .3em; vertical-align: 1.35em; letter-spacing: 0; margin-right: .12em; line-height: 0; }
+
+/* R */
+#root { --bg: var(--night); --ink: var(--foam); --hot: var(--mint); min-height: 78svh; }
+
+/* W */
+#widgets { --bg: #2c2044; --ink: #f7efe9; --hot: #f0a868; }
+.grid { --cell: clamp(4.4rem, 11.5vw, 9.5rem); display: grid; grid-template-columns: repeat(4, var(--cell)); grid-auto-rows: var(--cell); grid-auto-flow: dense; gap: .75rem; margin-top: clamp(2.5rem, 7vh, 5rem); user-select: none; -webkit-user-select: none; }
+.w { position: relative; background: #46355f; border-radius: 1.6rem; padding: clamp(.7rem, 1.6vw, 1.35rem); display: flex; align-items: center; justify-content: space-between; gap: .75rem; overflow: hidden; grid-column: span var(--x, 2); grid-row: span var(--y, 1); }
+.w b { font: 300 clamp(2.2rem, 5vw, 4.2rem)/.9 "Laja Narrow"; } .w small { font-size: clamp(.8rem, 1.2vw, 1rem); line-height: 1.25; display: block; }
+.w.you { background: #f0a868; color: #2c1606; --x: 2; --y: 2; } .w.you svg { width: min(58%, calc(var(--cell) * 1.15)); aspect-ratio: 1; transform: rotate(-90deg); flex: none; } .w.you circle { fill: none; stroke: #c9803f; stroke-width: 10; } .w.you circle + circle { stroke: #2c1606; stroke-linecap: round; }
+.w.you[data-tall] { flex-direction: column; align-items: flex-start; } .w.you[data-tiny] { justify-content: center; } .w.you[data-tiny] svg { width: 88%; } .w.you[data-tiny] > div { display: none; }
+.grip { position: absolute; right: .3rem; bottom: .3rem; width: 2.75rem; height: 2.75rem; cursor: nwse-resize; touch-action: none; border-radius: 1.2rem; } .grip::after { content: ""; position: absolute; right: .65rem; bottom: .65rem; width: 1rem; height: 1rem; border: solid currentColor; border-width: 0 4px 4px 0; border-radius: 0 0 .7rem 0; }
+.song { width: clamp(2.6rem, 6vw, 5rem); aspect-ratio: 1; border-radius: 24%; flex: none; background: linear-gradient(#1d4e5f, #1d4e5f) bottom / 100% 38% no-repeat, radial-gradient(circle at 50% 42%, #d9534a 27%, #e9b44c 28%); }
+.play { width: clamp(2.6rem, 5vw, 4rem); aspect-ratio: 1; border-radius: 50%; background: #f0a868; display: grid; place-items: center; flex: none; } .play svg { width: 42%; fill: #2c1606; }
+
+/* Footer */
+footer { background: var(--deep); position: relative; padding: clamp(11rem, 32vh, 18rem) calc(var(--rail) + 1rem) 3rem var(--edge); }
+footer .last { font-size: clamp(1.9rem, 4.4vw, 4.2rem); line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 15em; text-wrap: balance; }
+.tell { display: inline-block; margin-top: 2rem; background: var(--foam); color: var(--deep); font-weight: 600; font-size: 1.25rem; padding: .95rem 1.5rem; border-radius: 1rem; text-decoration: none; } .tell:hover { background: var(--mint); }
+footer .fine { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; margin-top: clamp(5rem, 16vh, 10rem); font-size: 1rem; } footer .fine p { max-width: 30em; } footer nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+/* The alphabet. Same behaviour as in the app. */
+.rail { position: fixed; z-index: 5; right: 0; top: 13svh; bottom: 13svh; width: var(--rail); color: var(--rail-ink, var(--foam)); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.rail svg { position: absolute; right: 0; top: 0; width: 16rem; height: 100%; overflow: visible; pointer-events: none; } .rail path { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .7; }
+.rail a { color: var(--here, currentColor); position: absolute; right: clamp(1.35rem, 2.6vw, 2.4rem); width: 2rem; height: 2rem; margin: -1rem -.5rem 0 0; display: grid; place-items: center; text-decoration: none; font-weight: 600; font-size: 1.0625rem; -webkit-user-drag: none; } .rail a[aria-current] { box-shadow: inset 0 -2px 0 currentColor; border-radius: 0; }
+.rail .bubble { position: absolute; right: 13.5rem; top: 0; font: 300 6rem/1 "Laja Narrow"; margin-top: -3rem; opacity: 0; pointer-events: none; }
+.held .rail { cursor: grabbing; color: var(--foam); } .held .rail a { color: var(--foam); } .held .rail .bubble { opacity: 1; color: var(--mint); }
+.index { position: fixed; inset: 0; z-index: 4; background: var(--night); color: var(--foam); padding-left: var(--edge); overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+.held .index { visibility: visible; opacity: 1; }
+.index ol { list-style: none; padding: 0; position: absolute; top: 34svh; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+.index li { padding-bottom: 2.2rem; opacity: .2; transition: opacity .15s; } .index li.on { opacity: 1; }
+.index b { display: block; font: 500 2.4rem/1 "Laja Narrow"; color: var(--mint); margin-bottom: .5rem; } .index span { display: block; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.3; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
