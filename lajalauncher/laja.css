@@ -161,6 +161,14 @@ input[type=range]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0
 @media (max-width: 60rem) { .pin { grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(1.5rem, 5svh, 3.5rem); } .pin h2, :lang(es) .pin h2 { font-size: clamp(3.75rem, 11svh, 7rem); } .table { --u: min(calc(100vw - var(--edge) - var(--rail) - 1rem), 50svh); justify-self: center; } #tabletop .body { display: grid; } .pin .say { font-size: clamp(1.05rem, 2.3svh, 1.35rem); } }
 @media (prefers-reduced-motion: reduce) { #tabletop { height: auto; } .pin { position: relative; } }
 
+/* Wallpapers */
+#wallpapers { --bg: #9cc9dc; --ink: #0d2733; --hot: #17506a; }
+.skies { list-style: none; padding: 0; margin-top: clamp(2.5rem, 7vh, 5rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); max-width: 68rem; }
+.sky { display: block; border-radius: 2rem; overflow: hidden; } .sky img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2, .8, .2, 1); } .sky:hover img { transform: scale(1.04); }
+.skies h3 { font: 300 clamp(2.4rem, 4.2vw, 3.75rem)/1 "Laja Narrow"; margin: 1.1rem 0 .5rem; }
+.skies div a { display: block; width: fit-content; padding: .4rem 0; font-weight: 500; }
+@media (max-width: 52rem) { .skies { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .skies li { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: 1.25rem; align-items: end; } .sky { border-radius: 1.4rem; } .skies h3 { margin-top: 0; } }
+
 /* W */
 #widgets { --bg: #2c2044; --ink: #f7efe9; --hot: #f0a868; }
 .grid { --cell: clamp(4.4rem, 11.5vw, 9.5rem); display: grid; grid-template-columns: repeat(4, var(--cell)); grid-auto-rows: var(--cell); grid-auto-flow: dense; gap: .75rem; margin-top: clamp(2.5rem, 7vh, 5rem); user-select: none; -webkit-user-select: none; }

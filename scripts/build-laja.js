@@ -23,7 +23,7 @@ const en = {
   title: "Laja, the superuser’s minimalist launcher", desc: "An Android home screen that’s one clean list, with nearly everything about it yours to change.",
   tag: "The superuser’s minimalist launcher", soon: "Coming to Google Play", alphabet: "Alphabet. Slide to jump to a letter.",
   apps: { phone: "Phone", messages: "Messages", mail: "Mail", maps: "Maps", music: "Music", calendar: "Calendar", photos: "Photos", notes: "Notes" },
-  names: { alphabet: "Alphabet", describe: "Describe", fade: "Fade", foldables: "Foldables", icons: "Icons", nothing: "Nothing", price: "Price", root: "Root", pairs: "Side by side", tabletop: "Tabletop", widgets: "Widgets" },
+  names: { alphabet: "Alphabet", describe: "Describe", fade: "Fade", foldables: "Foldables", icons: "Icons", nothing: "Nothing", price: "Price", root: "Root", pairs: "Side by side", tabletop: "Tabletop", wallpapers: "Wallpapers", widgets: "Widgets" },
   say: {
     alphabet: ["Every app you have is one slide away. Put your thumb on the edge and run it along the letters. Your apps follow. Stop, and tap the one you want.", "This page works the same way. Try the edge."],
     shot: "Laja’s app list with the alphabet bending around a finger at the letter M",
@@ -39,12 +39,14 @@ const en = {
     price: ["Everything is free for 14 days. After that you buy it once, and that’s it. No subscription, and nothing is charged on its own.", "If you don’t buy it, your home screen locks, but you can still open your apps from it or switch to another launcher."],
     priceNote: "The price in your country may differ.",
     root: ["Not needed. “Superuser” is about you, not your phone."],
+    wallpapers: ["The hills from our pictures, for your own screen. They’re free, with Laja or without it."],
     widgets: ["Bring widgets from your apps, mix them with Laja’s own, and make each one the size you want. Drag the corner."],
   },
   cost: "4.99", light: "Light", dark: "Dark", fold: "Unfold", size: "Text size",
   looks: { color: "Color", accent: "Accent", gray: "Gray", dot: "Dot", none: "None" },
   asks: { water: "Count my glasses of water", year: "How much of the year is gone", today: "Three things to do today" },
   words: { glasses: "Glasses today", less: "One less", more: "One more", year: "of {y} is gone", todo: ["Move", "Read", "Call someone"], size: "Resize the widget, now {x} by {y}. Use the arrow keys." },
+  skies: { day: "Day", dusk: "Dusk", mist: "Mist" }, sizes: { phone: "Phone", unfolded: "Unfolded or tablet", computer: "Computer" }, download: "Download {sky} for {size}",
   gone: "of the year is gone", song: "Slow River", band: "The Paper Boats", next: "Coffee with Ana",
   last: "Laja comes out on Google Play soon.", tell: "Tell me when it’s out", subject: "Tell me when Laja is out",
   origin: "Named after Salto del Laja, a waterfall in southern Chile.", privacy: "App privacy", sitePrivacy: "Site privacy", cookies: "Cookie settings", by: "Made by Felipe Cabargas", handle: "Resize", swap: "Swap sides", play: "Play or pause", prev: "Previous", skip: "Next",
@@ -55,7 +57,7 @@ const es = {
   title: "Laja, el launcher minimalista para superusuarios", desc: "Una pantalla de inicio para Android que es una sola lista limpia, y casi todo en ella se puede cambiar.",
   tag: "El launcher minimalista para superusuarios", soon: "Pronto en Google Play", alphabet: "Abecedario. Desliza para saltar a una letra.",
   apps: { phone: "Teléfono", messages: "Mensajes", mail: "Correo", maps: "Mapas", music: "Música", calendar: "Calendario", photos: "Fotos", notes: "Notas" },
-  names: { alphabet: "Abecedario", describe: "Describe", fade: "Fondo", foldables: "Plegables", icons: "Íconos", nothing: "Nada", price: "Precio", root: "Root", pairs: "Lado a lado", tabletop: "Sobremesa", widgets: "Widgets" },
+  names: { alphabet: "Abecedario", describe: "Describe", fade: "Fondo", foldables: "Plegables", icons: "Íconos", nothing: "Nada", price: "Precio", root: "Root", pairs: "Lado a lado", tabletop: "Sobremesa", wallpapers: "Paisajes", widgets: "Widgets" },
   say: {
     alphabet: ["Todas tus apps están a un deslizamiento. Pon el pulgar en el borde y recorre las letras. Tus apps te siguen. Detente y toca la que buscas.", "Esta página funciona igual. Prueba el borde."],
     shot: "La lista de apps de Laja con el abecedario curvándose alrededor del dedo en la letra M",
@@ -71,12 +73,14 @@ const es = {
     price: ["Todo es gratis por 14 días. Después lo compras una vez y listo. No es una suscripción y nada se cobra solo.", "Si no lo compras, la pantalla de inicio se bloquea, pero igual puedes abrir tus apps desde ahí o cambiar a otro launcher."],
     priceNote: "El precio en tu país puede ser distinto.",
     root: ["No hace falta. Lo de “superusuario” es por ti, no por tu teléfono."],
+    wallpapers: ["Las colinas de nuestras imágenes, como fondo para tu pantalla. Son gratis, con Laja o sin Laja."],
     widgets: ["Trae widgets de tus apps, mézclalos con los de Laja y dale a cada uno el tamaño que quieras. Arrastra la esquina."],
   },
   cost: "4,99", light: "Claro", dark: "Oscuro", fold: "Abrir", size: "Tamaño del texto",
   looks: { color: "Color", accent: "Acento", gray: "Gris", dot: "Punto", none: "Ninguno" },
   asks: { water: "Cuenta mis vasos de agua", year: "Cuánto del año ya pasó", today: "Tres cosas para hacer hoy" },
   words: { glasses: "Vasos hoy", less: "Uno menos", more: "Uno más", year: "de {y} ya pasó", todo: ["Moverme", "Leer", "Llamar a alguien"], size: "Cambia el tamaño del widget, ahora {x} por {y}. Usa las flechas." },
+  skies: { day: "Día", dusk: "Atardecer", mist: "Neblina" }, sizes: { phone: "Teléfono", unfolded: "Plegable abierto o tablet", computer: "Computador" }, download: "Descargar {sky} para {size}",
   gone: "del año ya pasó", song: "Río lento", band: "Los Barcos de Papel", next: "Café con Ana",
   last: "Laja llega pronto a Google Play.", tell: "Avísame cuando salga", subject: "Avísame cuando salga Laja",
   origin: "Se llama así por el Salto del Laja, una cascada en el sur de Chile.", privacy: "Privacidad de la app (en inglés)", sitePrivacy: "Privacidad del sitio", cookies: "Cookies", by: "Hecho por Felipe Cabargas", handle: "Cambiar tamaño", swap: "Cambiar de lado", play: "Reproducir o pausar", prev: "Anterior", skip: "Siguiente",
@@ -155,6 +159,12 @@ const bodies = {
       </div>
     </div></div>`;
   },
+  // The pictures come from scripts/laja-wallpapers.py.
+  wallpapers: (t) => `${say(t.say.wallpapers)}
+    <ul class="skies">${Object.entries(t.skies).map(([k, name]) => `
+      <li><a class="sky" href="${t.base}wallpapers/laja-${k}-phone.jpg" download tabindex="-1" aria-hidden="true"><img src="${t.base}wallpapers/${k}.webp" width="540" height="1200" alt="" loading="lazy"></a>
+        <div><h3>${name}</h3>${Object.entries(t.sizes).map(([z, label]) => `<a href="${t.base}wallpapers/laja-${k}-${z}.jpg" download aria-label="${t.download.replace("{sky}", name).replace("{size}", label.toLowerCase())}">${label}</a>`).join("")}</div></li>`).join("")}
+    </ul>`,
   widgets: (t) => `${say(t.say.widgets)}
     <div class="grid">
       <div class="w you"><div><b id="gone"></b><small>${t.gone}</small></div>${ring}<button class="grip" type="button" aria-label="${t.words.size.replace("{x}", 2).replace("{y}", 2)}"></button></div>

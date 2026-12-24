@@ -69,4 +69,4 @@ Set `originalLang: es` in `en.md` when the article was originally written in Spa
 
 ### Laja Launcher site (`/lajalauncher/`)
 
-`lajalauncher/index.html` and `lajalauncher/es/index.html` are generated. Edit the words in `scripts/build-laja.js` and run `node scripts/build-laja.js`, then commit the result; CI doesn't build them. The page is an A–Z list, so each language has its own order. Run the script after changing `laja.css`, `laja.js` or `js/analytics.js` too, because it updates their `?v=` hash. `laja/privacy.html` is the Android app's own privacy policy, and the app links to it, so keep that address.
+`lajalauncher/index.html` and `lajalauncher/es/index.html` are generated. Edit the words in `scripts/build-laja.js` and run `node scripts/build-laja.js`, then commit the result; CI doesn't build them. The page is an A–Z list, so each language has its own order. Run the script after changing `laja.css`, `laja.js` or `js/analytics.js` too, because it updates their `?v=` hash. The wallpapers come from `scripts/laja-wallpapers.py`. `laja/privacy.html` is the Android app's own privacy policy, and the app links to it, so keep that address.
