@@ -21,7 +21,7 @@ const glyph = (n) => `<svg viewBox="0 0 24 24" style="--c:${glyphs[n][0]}" aria-
 const en = {
   lang: "en", url: "https://cabargas.com/lajalauncher/", base: "",
   title: "Laja, the superuser’s minimalist launcher", desc: "An Android home screen that’s one clean list, with nearly everything about it yours to change.",
-  tag: "The superuser’s minimalist launcher", soon: "Coming to Google Play", alphabet: "Alphabet. Slide to jump to a letter.",
+  tag: "The superuser’s minimalist launcher", badge: "Get it on Google Play", alphabet: "Alphabet. Slide to jump to a letter.",
   apps: { phone: "Phone", messages: "Messages", mail: "Mail", maps: "Maps", music: "Music", calendar: "Calendar", photos: "Photos", notes: "Notes" },
   names: { alphabet: "Alphabet", describe: "Describe", fade: "Fade", foldables: "Foldables", icons: "Icons", nothing: "Nothing", price: "Price", root: "Root", pairs: "Side by side", tabletop: "Tabletop", wallpapers: "Wallpapers", widgets: "Widgets" },
   say: {
@@ -48,14 +48,14 @@ const en = {
   words: { glasses: "Glasses today", less: "One less", more: "One more", year: "of {y} is gone", todo: ["Move", "Read", "Call someone"], size: "Resize the widget, now {x} by {y}. Use the arrow keys." },
   skies: { day: "Day", dusk: "Dusk", mist: "Mist" }, sizes: { phone: "Phone", unfolded: "Unfolded or tablet", computer: "Computer" }, download: "Download {sky} for {size}",
   gone: "of the year is gone", song: "Slow River", band: "The Paper Boats", next: "Coffee with Ana",
-  last: "Laja comes out on Google Play soon.", tell: "Tell me when it’s out", subject: "Tell me when Laja is out",
+  last: "Laja is on Google Play.", needs: "Free for 14 days, then US$4.99 once. For phones and tablets with Android 8 or newer.", marks: "Google Play and the Google Play logo are trademarks of Google LLC.",
   origin: "Named after Salto del Laja, a waterfall in southern Chile.", privacy: "App privacy", sitePrivacy: "Site privacy", cookies: "Cookie settings", by: "Made by Felipe Cabargas", handle: "Resize", swap: "Swap sides", play: "Play or pause", prev: "Previous", skip: "Next",
   inbox: [["Ana", "Coffee at eleven?"], ["Tomás", "Photos from the falls"], ["Library", "Your book is ready"], ["Mom", "Call me when you can"]], day: [["09:30", "Stand-up"], ["11:00", "Coffee with Ana"], ["15:00", "Dentist"]],
 };
 const es = {
   lang: "es", url: "https://cabargas.com/lajalauncher/es/", base: "../",
   title: "Laja, el launcher minimalista para superusuarios", desc: "Una pantalla de inicio para Android que es una sola lista limpia, y casi todo en ella se puede cambiar.",
-  tag: "El launcher minimalista para superusuarios", soon: "Pronto en Google Play", alphabet: "Abecedario. Desliza para saltar a una letra.",
+  tag: "El launcher minimalista para superusuarios", badge: "Descargar en Google Play", alphabet: "Abecedario. Desliza para saltar a una letra.",
   apps: { phone: "Teléfono", messages: "Mensajes", mail: "Correo", maps: "Mapas", music: "Música", calendar: "Calendario", photos: "Fotos", notes: "Notas" },
   names: { alphabet: "Abecedario", describe: "Describe", fade: "Fondo", foldables: "Plegables", icons: "Íconos", nothing: "Nada", price: "Precio", root: "Root", pairs: "Lado a lado", tabletop: "Sobremesa", wallpapers: "Paisajes", widgets: "Widgets" },
   say: {
@@ -82,11 +82,14 @@ const es = {
   words: { glasses: "Vasos hoy", less: "Uno menos", more: "Uno más", year: "de {y} ya pasó", todo: ["Moverme", "Leer", "Llamar a alguien"], size: "Cambia el tamaño del widget, ahora {x} por {y}. Usa las flechas." },
   skies: { day: "Día", dusk: "Atardecer", mist: "Neblina" }, sizes: { phone: "Teléfono", unfolded: "Plegable abierto o tablet", computer: "Computador" }, download: "Descargar {sky} para {size}",
   gone: "del año ya pasó", song: "Río lento", band: "Los Barcos de Papel", next: "Café con Ana",
-  last: "Laja llega pronto a Google Play.", tell: "Avísame cuando salga", subject: "Avísame cuando salga Laja",
+  last: "Laja ya está en Google Play.", needs: "Gratis por 14 días, después US$4,99 una sola vez. Para teléfonos y tablets con Android 8 o posterior.", marks: "Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.",
   origin: "Se llama así por el Salto del Laja, una cascada en el sur de Chile.", privacy: "Privacidad de la app (en inglés)", sitePrivacy: "Privacidad del sitio", cookies: "Cookies", by: "Hecho por Felipe Cabargas", handle: "Cambiar tamaño", swap: "Cambiar de lado", play: "Reproducir o pausar", prev: "Anterior", skip: "Siguiente",
   inbox: [["Ana", "¿Café a las once?"], ["Tomás", "Fotos del salto"], ["Biblioteca", "Tu libro está listo"], ["Mamá", "Llámame cuando puedas"]], day: [["09:30", "Reunión"], ["11:00", "Café con Ana"], ["15:00", "Dentista"]],
 };
 
+// Google's own badge, unchanged but for its empty margin. The referrer shows up in Play Console's acquisition reports.
+const badges = { en: [564, 168], es: [646, 192] };
+const play = (t, from) => `<a class="play-badge" href="https://play.google.com/store/apps/details?id=com.cabargas.laja&amp;hl=${t.lang}&amp;referrer=utm_source%3Dcabargas.com%26utm_medium%3D${from}"><img src="${t.base}img/google-play-${t.lang}.png" width="${badges[t.lang][0]}" height="${badges[t.lang][1]}" alt="${t.badge}"></a>`;
 const fall = `<svg class="fall" aria-hidden="true"><path fill="none"/></svg>`;
 const li = (t, n) => `<li>${glyph(n)}${t.apps[n]}</li>`;
 const say = (a) => a.map((p) => `<p class="say">${p}</p>`).join("\n    ");
@@ -208,7 +211,7 @@ ${t.lang === "en" ? `  <script>try{var q=new URLSearchParams(location.search).ge
     <div class="clock"><span id="time"></span><small id="date"></small></div>
     <nav class="langs" aria-label="${t.lang === "en" ? "Language" : "Idioma"}"><a href="${t.lang === "en" ? "./" : "../"}" hreflang="en" lang="en"${t.lang === "en" ? ' aria-current="true"' : ""}>English</a><a href="${t.lang === "en" ? "es/" : "./"}" hreflang="es" lang="es"${t.lang === "es" ? ' aria-current="true"' : ""}>Español</a></nav>
   </div>
-  <div class="line"><p>${t.tag}</p><p>${t.soon}</p></div>
+  <div class="line"><p>${t.tag}</p>${play(t, "hero")}</div>
 </header>
 
 <main>
@@ -226,8 +229,9 @@ ${order.map((k) => `
 <footer>
   ${fall}
   <p class="last">${t.last}</p>
-  <a class="tell" href="mailto:apps@cabargas.com?subject=${encodeURIComponent(t.subject)}">${t.tell}</a>
-  <div class="fine"><p>${t.origin}</p><nav><a href="/laja/privacy.html">${t.privacy}</a><a href="/privacy${t.lang === "es" ? "?lang=es" : ""}">${t.sitePrivacy}</a><a href="#" data-consent-settings>${t.cookies}</a><a href="mailto:apps@cabargas.com">apps@cabargas.com</a><a href="/">${t.by}</a></nav></div>
+  <p class="quiet">${t.needs}</p>
+  ${play(t, "footer")}
+  <div class="fine"><p>${t.origin} ${t.marks}</p><nav><a href="/laja/privacy.html">${t.privacy}</a><a href="/privacy${t.lang === "es" ? "?lang=es" : ""}">${t.sitePrivacy}</a><a href="#" data-consent-settings>${t.cookies}</a><a href="mailto:apps@cabargas.com">apps@cabargas.com</a><a href="/">${t.by}</a></nav></div>
 </footer>
 
 <div class="index" aria-hidden="true"><ol>${order.map((k) => `<li><b>${letter(k)}</b><span>${t.names[k]}</span></li>`).join("")}</ol></div>

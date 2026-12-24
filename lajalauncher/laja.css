@@ -183,7 +183,7 @@ input[type=range]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0
 /* Footer */
 footer { background: var(--deep); position: relative; padding: clamp(11rem, 32vh, 18rem) calc(var(--rail) + 1rem) 3rem var(--edge); }
 footer .last { font-size: clamp(1.9rem, 4.4vw, 4.2rem); line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 15em; text-wrap: balance; }
-.tell { display: inline-block; margin-top: 2rem; background: var(--foam); color: var(--deep); font-weight: 600; font-size: 1.25rem; padding: .95rem 1.5rem; border-radius: 1rem; text-decoration: none; } .tell:hover { background: var(--mint); }
+.play-badge { display: inline-block; border-radius: .6rem; } .play-badge img { display: block; height: clamp(3.25rem, 4.6vw, 4.25rem); width: auto; } footer .play-badge { margin-top: 1.75rem; }
 footer .fine { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; margin-top: clamp(5rem, 16vh, 10rem); font-size: 1rem; } footer .fine p { max-width: 30em; } footer nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 
 /* Analytics choice, shown in Europe only. The markup comes from /js/analytics.js. */
@@ -192,7 +192,7 @@ footer .fine { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content
 .consent-actions button { min-height: 2.75rem; padding: 0 1.1rem; border-radius: .9rem; font-weight: 600; background: var(--mint); color: var(--night); }
 @media (min-width: 88rem) { .consent-bar { left: 57%; translate: -50% 0; bottom: clamp(1.75rem, 5vh, 3.5rem); } }
 @media (max-width: 87.99rem) { body:has(.consent-bar:not([hidden])) .hero .line { bottom: 8.5rem; } }
-@media (max-width: 40rem) { body:has(.consent-bar:not([hidden])) .hero .line { bottom: 13.5rem; } body:has(.consent-bar:not([hidden])) .hero .line p:last-child { display: none; } }
+@media (max-width: 40rem) { body:has(.consent-bar:not([hidden])) .hero .line { bottom: 13.5rem; } body:has(.consent-bar:not([hidden])) .hero .line p { display: none; } }
 
 /* The alphabet. Same behaviour as in the app. */
 .rail { position: fixed; z-index: 5; right: 0; top: 13svh; bottom: 13svh; width: var(--rail); color: var(--rail-ink, var(--foam)); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
