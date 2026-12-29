@@ -256,10 +256,11 @@ html { scroll-behavior: smooth; }
   var ROUNDS = [['TT', 'Dos tríos'], ['TE', 'Trío + escala'], ['EE', 'Dos escalas'], ['TTT', '3 tríos'], ['TTE', '2 tríos + 1 escala'],
     ['EET', '2 escalas + 1 trío'], ['TTTT', '4 tríos'], ['EEE', '3 escalas'], ['ER', 'Escala Real'], ['EO', 'Escala Ordinaria']];
   var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'], SUITS = ['♥', '♠', '♦', '♣'];
+  var ANY = [1, 1, 0, 3, 2, 2, 2, 0, 3, 1, 0, 0, 3]; // Escala Ordinaria: any suits, so no pattern
   var TRIOS = ['7', 'Q', '3', '10'], RUNS = [[3, 0], [8, 1], [1, 3]], PEOPLE = ['Ana', 'Beto', 'Caro', 'Dani'];
   var box = document.getElementById('round'), band = document.getElementById('quetoca'), at = 0;
   function hand(type) {
-    if (type === 'ER' || type === 'EO') return [RANKS.map(function (r, i) { return [r, type === 'ER' ? 0 : i * 3 % 4]; })];
+    if (type === 'ER' || type === 'EO') return [RANKS.map(function (r, i) { return [r, type === 'ER' ? 0 : ANY[i]]; })];
     var t = 0, e = 0;
     return type.split('').map(function (k) {
       if (k === 'T') { var n = t++; return [0, 1, 2].map(function (i) { return [TRIOS[n], (n + i) % 4]; }); }
