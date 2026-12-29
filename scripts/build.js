@@ -180,6 +180,7 @@ function buildPageHTML(slug, enData, esData) {
   <a class="site-name" href="/">Felipe Cabargas</a>
   <div class="nav-links">
     <a href="/#writing" class="back-link">← All writing</a>
+    <a href="/apps/">Apps</a>
     <a href="/about">About</a>
     <a class="consulting-link" href="https://cabargas.consulting" target="_blank" rel="noopener">Consulting ↗</a>${langSwitcher}
     <button class="theme-btn" type="button"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button>
@@ -365,7 +366,7 @@ function updateIndex(articles) {
       `<!-- FEATURED START -->\n    ${buildFeatured(articles[0])}\n    <!-- FEATURED END -->`);
   }
   fs.writeFileSync(INDEX_HTML, versionAssets(html));
-  ['about.html', 'projects.html', 'privacy.html', '404.html'].forEach(f => {
+  ['about.html', 'projects.html', 'privacy.html', '404.html', 'apps/index.html', 'apps/quetoca/privacy.html'].forEach(f => {
     const fp = path.join(ROOT, f);
     if (fs.existsSync(fp)) fs.writeFileSync(fp, versionAssets(fs.readFileSync(fp, 'utf8')));
   });
